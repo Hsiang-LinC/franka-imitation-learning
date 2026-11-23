@@ -10,6 +10,11 @@
 #   sbatch --job-name=lift-eval --output="$HPCWORK/franka-il/runs/logs/%x-%j.out" jobs/eval_cpu.sh lift 5824723 "20 40"
 #   sbatch ... jobs/eval_cpu.sh lift 5824723 200 1    # report the selected epoch on a fresh seed
 #   sbatch ... jobs/eval_cpu.sh lift 5824723 180 0 5  # re-run and film only episode 5 (failure review)
+# Job array: one checkpoint per array task, so all checkpoints run at once. Task i takes the
+# i-th epoch of the list (all saved checkpoints, by epoch, if the list is empty); each task
+# writes its own folder <ARRAY_JOB>_<i>. jobs/collect_eval.py merges them and checks pairing.
+#   sbatch -p c23ms -t 00:30:00 --array=0-19 --job-name=square-eval \
+#       --output="$HPCWORK/franka-il/runs/logs/%x-%A_%a.out" jobs/eval_cpu.sh square 5957224 "" 0
 #SBATCH --job-name=eval
 #SBATCH --partition=devel
 #SBATCH --cpus-per-task=2
@@ -36,11 +41,17 @@ if [[ -n "$EPOCHS" ]]; then
     MODELS=()
     for e in $EPOCHS; do MODELS+=("${MODEL_DIR[0]}/model_epoch_${e}.pth"); done
 else
-    MODELS=("${MODEL_DIR[0]}"/model_epoch_*.pth)
+    mapfile -t MODELS < <(ls "${MODEL_DIR[0]}"/model_epoch_*.pth | sort -V)   # by epoch
 fi
-OUT="$HPCWORK/franka-il/runs/${TASK}_eval/${SLURM_JOB_ID:-local}"
+RUN_ID="${SLURM_JOB_ID:-local}"
+if [[ -n "${SLURM_ARRAY_TASK_ID:-}" ]]; then
+    (( SLURM_ARRAY_TASK_ID < ${#MODELS[@]} )) || { echo "array task $SLURM_ARRAY_TASK_ID: only ${#MODELS[@]} checkpoints"; exit 1; }
+    MODELS=("${MODELS[$SLURM_ARRAY_TASK_ID]}")
+    RUN_ID="${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}"
+fi
+OUT="$HPCWORK/franka-il/runs/${TASK}_eval/${RUN_ID}"
 mkdir -p "$OUT"
-echo "task $TASK | env $SIM | job ${SLURM_JOB_ID:-local} on $(hostname) | repo $(git rev-parse --short HEAD) | train job $TRAIN_JOB | seed $SEED | videos ${VIDEO_LIST:-first 3} | ${#MODELS[@]} checkpoints | out $OUT"
+echo "task $TASK | env $SIM | job $RUN_ID on $(hostname) | repo $(git rev-parse --short HEAD) | train job $TRAIN_JOB | seed $SEED | videos ${VIDEO_LIST:-first 3} | ${#MODELS[@]} checkpoints | out $OUT"
 
 # Evaluation settings (Lift 0.4 design):
 #   50 rollouts (paper): 45/50 still leaves a 95% Wilson interval of 79-96%, so differences
