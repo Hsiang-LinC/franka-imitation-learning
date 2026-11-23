@@ -77,11 +77,22 @@ def load_policy_and_env(ckpt_path: Path, seed: int, render_offscreen: bool):
         ckpt_path=str(ckpt_path), device=torch.device("cpu"), verbose=False
     )  # RolloutPolicy: policy(ob=obs) -> 7-D action; start_episode() resets the LSTM state
     # env_metadata is the dataset's env_args; env_kwargs are passed to the robosuite env (Lift, ...),
-    # which seeds its own placement generator at construction.
+    # which seeds its own placement generator at construction (robosuite 1.5.2).
+    # robosuite 1.5.1 (Square pin, DECISIONS D6): NutAssembly has no `seed` argument and places
+    # the nut with the global np.random, which evaluate_checkpoint() seeds after construction.
     ckpt_dict["env_metadata"]["env_kwargs"]["seed"] = seed
-    env, _ = FileUtils.env_from_checkpoint(
-        ckpt_dict=ckpt_dict, render=False, render_offscreen=render_offscreen, verbose=False
-    )
+    try:
+        env, _ = FileUtils.env_from_checkpoint(
+            ckpt_dict=ckpt_dict, render=False, render_offscreen=render_offscreen, verbose=False
+        )
+    except TypeError as err:
+        if "'seed'" not in str(err):
+            raise
+        del ckpt_dict["env_metadata"]["env_kwargs"]["seed"]
+        print(f"env takes no seed argument ({err}); initial states come from np.random.seed({seed})")
+        env, _ = FileUtils.env_from_checkpoint(
+            ckpt_dict=ckpt_dict, render=False, render_offscreen=render_offscreen, verbose=False
+        )
     return policy, env
 
 
@@ -137,7 +148,8 @@ def evaluate_checkpoint(ckpt_path: Path, args) -> dict:
     write_video = args.video_dir is not None and bool(record)
     policy, env = load_policy_and_env(ckpt_path, args.seed, render_offscreen=write_video)
     # Policy-side randomness (GMM mode sampling) uses torch; reseed per checkpoint so episode i
-    # draws the same random numbers for every checkpoint.
+    # draws the same random numbers for every checkpoint. np.random also drives object placement
+    # on robosuite 1.5.1 (see load_policy_and_env); check_paired() verifies the result.
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
 
