@@ -7,6 +7,8 @@ Validated: `replay.sh` (replay check + MP4, CPU job 5813465; Square uses the `si
 `eval_cpu.sh TASK` + `eval_checkpoints.py` (paired closed-loop checkpoint evaluation in the task's pinned sim env;
 jobs 5844550–5844612, 5856229; failure videos 5863826/5863827).
 `make_run_config.py` writes a run's resolved robomimic config from a committed one.
+`compare_replay.py REF CAND` pairs two `replay_check.py` reports per demo (exact McNemar, flip-rate
+bound, always-fail check); container acceptance (D9, #28): job 6002369 vs 5929426.
 Jobs invoke upstream training/replay/rollout entry points with an explicit environment,
 configuration and external output location.
 
