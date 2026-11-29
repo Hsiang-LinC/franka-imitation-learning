@@ -1,23 +1,23 @@
-seed,episode,plateau_failures_of_14,mode,note,clip
-0,3,11,1_grasp,nut never lifted; arm leaves,runs/square_clips_epoch1100/s0_ep03.gif
-0,5,10,2_insert,"carried to peg, falls beside the peg base",runs/square_clips_epoch1100/s0_ep05.gif
-0,7,4,2_insert,"released at peg, rests tilted on peg top",runs/square_clips_epoch1100/s0_ep07.gif
-0,10,6,2_insert,"released at peg, rests across peg top",runs/square_clips_epoch1100/s0_ep10.gif
-0,13,5,2_insert,"jams tilted on peg, gripper stays on it to horizon",runs/square_clips_epoch1100/s0_ep13.gif
-0,22,7,2_insert,"jams tilted on peg, arm stays near",runs/square_clips_epoch1100/s0_ep22.gif
-0,32,14,2_insert,"first grasp fumbles and pushes nut, second grasp works; falls beside peg (check)",runs/square_clips_epoch1100/s0_ep32.gif
-0,34,8,2_insert,"released at peg, nut ends on its edge beside peg",runs/square_clips_epoch1100/s0_ep34.gif
-0,38,7,2_insert,"released at peg, rests tilted on peg",runs/square_clips_epoch1100/s0_ep38.gif
-1,1,,2_insert,"released at peg, rests across peg top",runs/square_clips_epoch1100/s1_ep01.gif
-1,6,,2_insert,"jams tilted on peg, gripper stays on it to horizon",runs/square_clips_epoch1100/s1_ep06.gif
-1,10,,1_grasp,nut never lifted; gripper keeps hovering/re-trying over it,runs/square_clips_epoch1100/s1_ep10.gif
-1,13,,1_grasp,nut never lifted; gripper stays over it,runs/square_clips_epoch1100/s1_ep13.gif
-1,18,,1_grasp,"lifted briefly, slips back to table; arm leaves",runs/square_clips_epoch1100/s1_ep18.gif
-1,20,,2_insert,"released at peg, rests tilted on peg",runs/square_clips_epoch1100/s1_ep20.gif
-1,22,,2_insert,"jams tilted on peg, arm stays near",runs/square_clips_epoch1100/s1_ep22.gif
-1,27,,1_grasp,"nut never lifted, nudged; arm wanders",runs/square_clips_epoch1100/s1_ep27.gif
-1,29,,2_insert,"released at peg, rests tilted on peg",runs/square_clips_epoch1100/s1_ep29.gif
-1,34,,1_grasp,nut never lifted; gripper keeps hovering/re-trying over it,runs/square_clips_epoch1100/s1_ep34.gif
-1,40,,2_insert,"released at peg, rests across peg top",runs/square_clips_epoch1100/s1_ep40.gif
-1,42,,2_insert,"released at peg, rests tilted on peg",runs/square_clips_epoch1100/s1_ep42.gif
-1,43,,2_insert,"released at peg, leans on peg",runs/square_clips_epoch1100/s1_ep43.gif
+seed,episode,plateau_failures_of_14,mode,submode,note,clip
+0,3,11,1_grasp,never_lifted,nut never lifted; arm leaves,runs/square_eval/clips_epoch1100/s0_ep03.gif
+0,5,10,2_insert,beside_peg,"carried to peg, falls beside the peg base",runs/square_eval/clips_epoch1100/s0_ep05.gif
+0,7,4,2_insert,rests_on_peg,"released at peg, rests tilted on peg top",runs/square_eval/clips_epoch1100/s0_ep07.gif
+0,10,6,2_insert,rests_on_peg,"released at peg, rests across peg top",runs/square_eval/clips_epoch1100/s0_ep10.gif
+0,13,5,2_insert,jammed_on_peg,"jams tilted on peg, gripper stays on it to horizon",runs/square_eval/clips_epoch1100/s0_ep13.gif
+0,22,7,2_insert,jammed_on_peg,"jams tilted on peg, arm stays near",runs/square_eval/clips_epoch1100/s0_ep22.gif
+0,32,14,2_insert,beside_peg,"first grasp fumbles and pushes nut, second grasp works; falls beside peg (check)",runs/square_eval/clips_epoch1100/s0_ep32.gif
+0,34,8,2_insert,beside_peg,"released at peg, nut ends on its edge beside peg",runs/square_eval/clips_epoch1100/s0_ep34.gif
+0,38,7,2_insert,rests_on_peg,"released at peg, rests tilted on peg",runs/square_eval/clips_epoch1100/s0_ep38.gif
+1,1,,2_insert,rests_on_peg,"released at peg, rests across peg top",runs/square_eval/clips_epoch1100/s1_ep01.gif
+1,6,,2_insert,jammed_on_peg,"jams tilted on peg, gripper stays on it to horizon",runs/square_eval/clips_epoch1100/s1_ep06.gif
+1,10,,1_grasp,never_lifted,nut never lifted; gripper keeps hovering/re-trying over it,runs/square_eval/clips_epoch1100/s1_ep10.gif
+1,13,,1_grasp,never_lifted,nut never lifted; gripper stays over it,runs/square_eval/clips_epoch1100/s1_ep13.gif
+1,18,,1_grasp,slipped_after_lift,"lifted briefly, slips back to table; arm leaves",runs/square_eval/clips_epoch1100/s1_ep18.gif
+1,20,,2_insert,rests_on_peg,"released at peg, rests tilted on peg",runs/square_eval/clips_epoch1100/s1_ep20.gif
+1,22,,2_insert,jammed_on_peg,"jams tilted on peg, arm stays near",runs/square_eval/clips_epoch1100/s1_ep22.gif
+1,27,,1_grasp,never_lifted,"nut never lifted, nudged; arm wanders",runs/square_eval/clips_epoch1100/s1_ep27.gif
+1,29,,2_insert,rests_on_peg,"released at peg, rests tilted on peg",runs/square_eval/clips_epoch1100/s1_ep29.gif
+1,34,,1_grasp,never_lifted,nut never lifted; gripper keeps hovering/re-trying over it,runs/square_eval/clips_epoch1100/s1_ep34.gif
+1,40,,2_insert,rests_on_peg,"released at peg, rests across peg top",runs/square_eval/clips_epoch1100/s1_ep40.gif
+1,42,,2_insert,rests_on_peg,"released at peg, rests tilted on peg",runs/square_eval/clips_epoch1100/s1_ep42.gif
+1,43,,2_insert,rests_on_peg,"released at peg, leans on peg",runs/square_eval/clips_epoch1100/s1_ep43.gif

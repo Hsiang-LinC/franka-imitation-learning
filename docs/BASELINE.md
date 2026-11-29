@@ -183,6 +183,60 @@ c23ms), seed 1 = report (job 5950799).
   ![success vs epoch](figures/can_eval_success.png)
   ![paired outcomes](figures/can_eval_paired.png)
 
+### Square BC-RNN baseline (phase 1, state-based)
+
+Training job 5957224 (smoke run 5957222): `jobs/bc_rnn_cpu.sh square` on c23ms (4 CPUs), paper
+config `configs/square/bc_rnn_low_dim.json`, 2000 epochs, 3 h 52 min, checkpoint every 100
+epochs (SHA256 in the job log; epoch 1100 `69f2815c…dcd44a`). Train NLL −17.7 (epoch 500) →
+−21.7 (epoch 2000), still falling.
+Evaluation: `jobs/eval_cpu.sh square 5957224` on `sim-square` (robosuite 1.5.1, MuJoCo 3.2.7),
+50 rollouts, horizon 400; seed 0 = selection (array job 5963956, one checkpoint per task,
+paired across all 20), seed 1 = report (job 5968298). robosuite 1.5.1's NutAssembly takes no
+`seed` argument, so `jobs/eval_checkpoints.py` seeds `np.random` after building the env;
+pairing is checked by the initial-state hash.
+
+| Epoch | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Successes / 50 | 0 | 6 | 13 | 26 | 27 | 28 | 37 | 35 | 40 | 36 |
+
+| Epoch | 1100 | 1200 | 1300 | 1400 | 1500 | 1600 | 1700 | 1800 | 1900 | 2000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Successes / 50 | 41 | 34 | 37 | 35 | 35 | 36 | 36 | 28 | 27 | 37 |
+
+- Early, low plateau from epoch 700 (34–41/50) while the training loss keeps falling.
+  Against epoch 1100 (exact McNemar), epochs 700–1700 and 2000 do not differ; 400–600 are
+  worse, and so are the late epochs 1800 (p = 0.004) and 1900 (p = 0.001). Unlike Can,
+  adjacent checkpoints differ on the same 50 starts, so a "last checkpoint" report is luck
+  (37/50 at 2000, 27/50 at 1900).
+- Selected: epoch 1100 (most successes on seed 0, 41/50).
+- **Report, fresh seed 1**: epoch 1100 **37/50 (74%, 95% Wilson 60–84%)**; Can's report
+  interval (84–98%) does not overlap. The robomimic paper reports 84.0% for BC-RNN low-dim
+  Square ph (Table 1: best online evaluation over 2000 epochs, mean of 3 training seeds), an
+  oracle selection comparable to our seed-0 maximum (82%); 84% lies inside our report
+  interval.
+- Starts differ in difficulty: over the 14 plateau checkpoints, seed-0 episode 32 always
+  fails and 11 starts never fail (an equal-difficulty model expects 0.4). Nut x varies by
+  0.5 cm and y shows no trend; the nut yaw (full 360°) is not logged.
+- Failure modes (all 22 failures of epoch 1100 filmed by re-runs 5976301 / 5976302, which
+  reproduced their eval rows; `results/square_failure_modes.csv`): 16 at insertion (8 per
+  seed), 13 of them with the nut at the peg: released misaligned and resting on the peg top
+  (9) or wedged (4); 3 end beside the peg. 6 grasp failures (seed 0: 1, seed 1: 5; Fisher
+  exact p = 0.20). Only one failure (seed 0, episode 32) shows a retry; as on Can, the ph
+  demos contain no recovery.
+- The 9 seed-0 failures fail more often in the other 13 plateau checkpoints than the 41
+  solved starts (mean 7.0 vs 3.3; one-sided permutation p = 0.007, Mann-Whitney U
+  p = 0.003), but only 4 of them fail in ≥ 7 of 13, and some of the hardest starts succeed:
+  start difficulty is probabilistic.
+- Open, not checked: whether nut yaw (mod 90°) explains the start difficulty, and whether
+  some insertion failures are simulator-consistency effects (replay fails 19/200 demos,
+  all post-contact).
+- Analysis: `notebooks/02_bc_rnn_baseline.ipynb` sections 6–6b from
+  `results/square_eval_episodes.csv` (`jobs/collect_eval.py`); clips in
+  `docs/media/square_*.gif` →
+  ![success vs epoch](figures/square_eval_success.png)
+  ![paired outcomes](figures/square_eval_paired.png)
+  ![failure modes](figures/square_failure_modes.png)
+
 ### Known install issue: egl_probe (robomimic dependency)
 
 `egl_probe` 1.0.2 declares `cmake_minimum_required(VERSION 2.8.12)`, which CMake ≥4 rejects,
