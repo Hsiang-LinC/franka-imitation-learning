@@ -7,6 +7,7 @@ the script checks this against the eval CSV (x, y) before writing.
 
 Usage (sim venv for Lift/Can, sim-square for Square; seconds, no rendering):
     python jobs/eval_init_states.py can results/can_eval_episodes.csv results/can_eval_init_states.csv 0 1
+    python jobs/eval_init_states.py square results/square_eval_episodes.csv results/square_eval_init_states.csv 0 1
 """
 import csv
 import json
@@ -32,8 +33,16 @@ with h5py.File(data, "r") as f:
 rows = []
 for seed in seeds:
     meta["env_kwargs"]["seed"] = seed      # a fresh env per seed, as in the eval job
-    env = EnvUtils.create_env_from_metadata(env_meta=meta, render=False, render_offscreen=False,
-                                            use_image_obs=False)
+    try:
+        env = EnvUtils.create_env_from_metadata(env_meta=meta, render=False, render_offscreen=False,
+                                                use_image_obs=False)
+    except TypeError as err:               # robosuite 1.5.1 NutAssembly (Square pin): no `seed`;
+        if "'seed'" not in str(err):       # it places the nut with the global np.random, which
+            raise                          # eval_checkpoints.py seeds after building the env
+        del meta["env_kwargs"]["seed"]
+        env = EnvUtils.create_env_from_metadata(env_meta=meta, render=False, render_offscreen=False,
+                                                use_image_obs=False)
+        np.random.seed(seed)
     with eval_csv.open() as fh:
         ref = {int(r["episode"]): (float(r["obj_x"]), float(r["obj_y"]))
                for r in csv.DictReader(fh) if int(r["seed"]) == seed}

@@ -23,8 +23,9 @@ Optional: M1 Gymnasium #3–4, M2 FK/IK #5–7. Stretch after the portfolio: LIB
 2. Can and Square: inspect observations/actions; freeze episode splits
    (`notebooks/01_can_square_data.ipynb`, `results/data_manifest.json`).
    Can BC-RNN (2000 epochs, job 5929929) and its failure analysis are in PR #26.
-   Square BC-RNN follows the same jobs; its evidence is not yet pushed, so steps 3–5
-   stay open here.
+   Square BC-RNN followed the same jobs (steps 3–5 done; 37/50 at epoch 1100, evidence in
+   [BASELINE](BASELINE.md) and PR #26). Phase 1 closes when PR #26 is merged and #12, #15
+   are closed.
    Optional check: do policy failures cluster where replay fails (peg jam)? If so, train
    on the 181 replay-consistent demos vs all 200 and compare on the same reset seeds.
 3. Build the BC-RNN low-dim config from robomimic's templates; smoke run; reload check.

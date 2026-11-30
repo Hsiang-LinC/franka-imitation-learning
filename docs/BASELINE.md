@@ -216,7 +216,7 @@ pairing is checked by the initial-state hash.
   interval.
 - Starts differ in difficulty: over the 14 plateau checkpoints, seed-0 episode 32 always
   fails and 11 starts never fail (an equal-difficulty model expects 0.4). Nut x varies by
-  0.5 cm and y shows no trend; the nut yaw (full 360°) is not logged.
+  0.5 cm and y shows no trend (yaw: see below).
 - Failure modes (all 22 failures of epoch 1100 filmed by re-runs 5976301 / 5976302, which
   reproduced their eval rows; `results/square_failure_modes.csv`): 16 at insertion (8 per
   seed), 13 of them with the nut at the peg: released misaligned and resting on the peg top
@@ -227,15 +227,22 @@ pairing is checked by the initial-state hash.
   solved starts (mean 7.0 vs 3.3; one-sided permutation p = 0.007, Mann-Whitney U
   p = 0.003), but only 4 of them fail in ≥ 7 of 13, and some of the hardest starts succeed:
   start difficulty is probabilistic.
-- Open, not checked: whether nut yaw (mod 90°) explains the start difficulty, and whether
-  some insertion failures are simulator-consistency effects (replay fails 19/200 demos,
-  all post-contact).
-- Analysis: `notebooks/02_bc_rnn_baseline.ipynb` sections 6–6b from
+- Nut yaw (recovered per start by `jobs/eval_init_states.py`, full-state hash matches
+  100/100; `results/square_eval_init_states.csv`). Pre-registered test: yaw mod 90° vs
+  plateau failure count on seed 0, R² = 0.40, permutation p = 3e-05. Not reproduced on
+  held-out seed 1 (one-sided Mann-Whitney p = 0.26, simulated power ≈ 0.96 if the seed-0
+  curve were true). Yaw is probably related to difficulty, but the mod-90 form does not
+  generalize. Exploratory: starts in the hard mod-90 range are easy when the handle points
+  into [90°, 180°) (mean 2.2 vs 7–9 failures), so handle direction may matter; untested.
+- Open, not checked: whether some insertion failures are simulator-consistency effects
+  (replay fails 19/200 demos, all post-contact).
+- Analysis: `notebooks/02_bc_rnn_baseline.ipynb` sections 6–6c from
   `results/square_eval_episodes.csv` (`jobs/collect_eval.py`); clips in
   `docs/media/square_*.gif` →
   ![success vs epoch](figures/square_eval_success.png)
   ![paired outcomes](figures/square_eval_paired.png)
   ![failure modes](figures/square_failure_modes.png)
+  ![nut yaw](figures/square_yaw.png)
 
 ### Known install issue: egl_probe (robomimic dependency)
 
