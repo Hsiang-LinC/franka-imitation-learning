@@ -24,8 +24,8 @@ Optional: M1 Gymnasium #3–4, M2 FK/IK #5–7. Stretch after the portfolio: LIB
    (`notebooks/01_can_square_data.ipynb`, `results/data_manifest.json`).
    Can BC-RNN (2000 epochs, job 5929929) and its failure analysis are in PR #26.
    Square BC-RNN followed the same jobs (steps 3–5 done; 37/50 at epoch 1100, evidence in
-   [BASELINE](BASELINE.md) and PR #26). Phase 1 closes when PR #26 is merged and #12, #15
-   are closed.
+   [BASELINE](BASELINE.md) and PR #26). Phase 1 done: PR #26 merged (42714f7), #12 and #15
+   closed with evidence.
    Optional check: do policy failures cluster where replay fails (peg jam)? If so, train
    on the 181 replay-consistent demos vs all 200 and compare on the same reset seeds.
 3. Build the BC-RNN low-dim config from robomimic's templates; smoke run; reload check.
@@ -39,23 +39,26 @@ Rough schedule: steps 2–5 about one week; 6–8 about two; 9 about two; 10 two
 11 about one. Re-plan after the step-8 pilot.
 
 6. Container image (D9), built by GitHub Actions; acceptance: Square replay in it statistically consistent with
-   `sim-square` (D9).
+   `sim-square` (D9). Done: 181/200 with the same failures on CLAIX (#28).
 7. Render 84×84 images from Square states (the Hub has no Square image file), convert to
    LeRobotDataset (images, lossless) and push to the Hub (D10). Tests: alignment,
-   round-trip and pairing per the protocol. Open: normalization stats per budget from
-   training episodes only (check LeRobot support; else one dataset revision per budget).
-   Robosuite evaluation adapter for LeRobot policies.
-8. Cloud setup (D11): sign up, quota, budget kill-switch; Lift image pilot that
-   resumes after preemption; measure cost per training step and size the sweeps.
-9. Freeze the benchmark (#14); train ACT and DP on Square RGB + proprioception,
-   3 seeds; evaluate on CLAIX (phase-2 exit).
+   round-trip and pairing per the protocol (#16). Rendering on CLAIX CPU (`sim-square`),
+   with a pixel check against the container's renderer. Normalization: LeRobot 0.7.0 uses the
+   dataset-wide `meta/stats.json` even when training on an episode subset (source read, not
+   run). Proposed (pending approval): each budget gets a Hub branch whose stats are aggregated from its training
+   episodes. The robosuite evaluation adapter for LeRobot policies belongs to #14.
+8. GPU setup (D11, #29): Colab pilot on the Square dataset (step time, peak memory, resume);
+   RunPod Secure Cloud account with prepaid cap; replay check on the GPU host (D9); measure
+   cost per training step and size the sweeps.
+9. Freeze the benchmark and the action horizons (#14, D9); train ACT and DP on Square
+   RGB + proprioception, 3 seeds; evaluate on the GPU host (phase-2 exit).
 10. Pretrained VLA vs from scratch on Square across demonstration budgets (D8 arms),
     with inference latency; execution-horizon sweep.
 11. Project page and README (D12).
 
 Track B (D5) is paused until after phase 2. Layout added only as steps need it:
 `containers/`, `pyproject.toml` + `src/franka_il/` (conversion, rollout adapter),
-`tests/`, `cloud/` (Vertex job specs, billing kill-switch).
+`tests/`, `cloud/` (RunPod pod config and container entrypoint).
 
 A short training run proves integration, not task competence. The Lift warm-up has no
 dedicated legacy issue yet.

@@ -267,8 +267,9 @@ before installing robomimic. On nodes without a GPU, `get_available_devices()` r
 
 ```text
 Hub raw data -> CLAIX CPU: replay check, render images, convert -> Hub dataset (private)
-  -> training: CLAIX CPU (BC-RNN low-dim) | Vertex Spot L4 (ACT, DP, SmolVLA; GCS in-run ckpts)
-  -> CLAIX CPU (Apptainer): checkpoint selection, frozen evaluation
+  -> training: CLAIX CPU (BC-RNN low-dim) | RunPod Secure Cloud GPU (ACT, DP, SmolVLA;
+     every checkpoint -> private Hub repo, metrics -> Trackio Space)
+  -> same GPU host (container, OSMesa): checkpoint selection, frozen evaluation
   -> selected checkpoint -> Hub model repo; episode logs + videos -> $HPCWORK
   -> analysis notebooks -> project page (D12); run evidence -> issue
 ```
@@ -277,11 +278,11 @@ Hub raw data -> CLAIX CPU: replay check, render images, convert -> Hub dataset (
 |---|---|---|---|
 | Replay check | CLAIX CPU, `sim-square` venv | Per-demo outcomes; BASELINE | 181/200 (done) |
 | Inspect, split | Notebook | Train/val episode lists, nested budget subsets; Git manifest | No demo in two splits |
-| Render images | CLAIX CPU, `sim-square`, `dataset_states_to_obs` | 84×84 agentview + wrist hdf5; `$HPCWORK`, SHA256 in Git | Low-dim obs match source; spot-checked frames |
+| Render images | CLAIX CPU, `sim-square`, `dataset_states_to_obs` | 84×84 agentview + wrist hdf5; `$HPCWORK`, SHA256 in Git | Low-dim obs match source; pixels match the container's renderer; spot-checked frames |
 | Convert | CLAIX CPU, container | LeRobotDataset v3; Hub, revision in Git | Alignment tests; converted-action replay gives the same per-demo outcomes as the container replay |
-| Train | CLAIX CPU (robomimic) or Vertex (container) | Checkpoints; `$HPCWORK` or GCS | Resumes after preemption |
-| Select | CLAIX CPU, container | Chosen checkpoint to Hub with model card (run ID, commit, image digest, dataset revision, seed) | Selection seeds only |
-| Evaluate | CLAIX CPU, container | Episode logs, videos; `$HPCWORK` | Report seeds once; Wilson CI, McNemar |
+| Train | CLAIX CPU (robomimic) or RunPod GPU (container) | Checkpoints; `$HPCWORK`, or private Hub repo (`--save_checkpoint_to_hub`) | Resumes from the latest checkpoint |
+| Select | RunPod GPU, container | Chosen checkpoint to Hub with model card (run ID, commit, image digest, dataset revision, seed, GPU and CPU model) | Selection seeds only |
+| Evaluate | RunPod GPU, container, `MUJOCO_GL=osmesa` | Episode logs, videos; `$HPCWORK` | Replay check passed on this host type (D9); report seeds once; Wilson CI, McNemar |
 | Analyse | Notebook on Mac | Figures, failure taxonomy, clips | Each failure type has a clip |
 
 Run IDs name task, method, budget and seed (e.g. `sq-dp-b50-s0`). Training reads only

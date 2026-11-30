@@ -1,38 +1,34 @@
 # Session handoff
 
-## Current state (2026-11-25)
+## Current state (2026-11-30)
 
-- Phase 1, step 0: **Lift warm-up** (D4) on route B. Sim venv installed and pins
-  validated by full Lift ph replay (docs/BASELINE.md). Dataset inspection notebook
-  `notebooks/00_lift_warmup.ipynb` done (covers most of 0.2).
-- 0.3 done: trainer venv + 200-epoch BC-RNN low-dim Lift run on CPU (jobs 5824723/5824724,
-  checkpoints every 20 epochs). Compute: low-dim on CLAIX CPU, image/VLA on cloud GPUs (D1).
-- 0.4 done: paired rollout evaluation of all 10 checkpoints (seed 0, selection) and the
-  selected epoch 200 on fresh seed 1: 49/50 (state-based; docs/BASELINE.md).
-  Failure review done: missed grasps are never recovered (ph demos contain no recovery).
-- Phase 1 step 1 (Can/Square replay): per-dataset simulator pins chosen by a MuJoCo
-  version sweep (D6): Lift/Can on `sim` (MuJoCo 3.9.0), Square on `sim-square` (3.2.7).
-  Square replays 181/200 at best; evidence in docs/BASELINE.md.
-- PR #26 (`phase1/can-bc-rnn`): task-generic BC-RNN jobs, Can/Square data notebook,
-  Can BC-RNN 2000 epochs (job 5929929) with evaluation and failure cross-check. main was
-  merged into it on 2026-11-25 (no history rewrite). Further work sat unpushed on CLAIX,
-  which was in maintenance on 2026-11-25. Next: on CLAIX `git pull` that branch, then
-  push the rest, finish Square BC-RNN, record evidence in #12/#15.
-- Phases 2–3 planned 2026-11-25 (PR #27): LeRobot + container (D9), Hub artifacts (D10),
-  GCP Vertex Spot with €50 cap (D11), project page (D12), VLA arms on Square (D8).
-- GPU: account `default` reaches `c23g`. The IT Center (2026-06) states a default of 10 GPU-h/month;
-  the repo previously recorded 3 (unverified which applies). Image/VLA training moves to cloud (D11).
-- CLAIX account remains valid for about one more year (user, 2026-11-25).
-- Teaching mode: Claude writes a tested skeleton; the user fills TODOs at learning points.
-  The user runs CLAIX jobs and approves every cloud provisioning step.
-- Two learning tracks agreed (D5); Track B paused until after phase 2. ACT comes from LeRobot (D9).
-- Lift warm-up is issue #23. Legacy issues #8–#21 still name MimicGen/stack_three;
-  #22 still reads "optional stretch" (now D8, phase 3).
+- Phase 1 done: Lift warm-up (#23), Can and Square BC-RNN state-based baselines (#12, #15),
+  PR #26 merged (42714f7). Results: docs/BASELINE.md. Optional open questions (not phase-2
+  prerequisites): (a) are some Square insertion failures simulator-consistency effects
+  (replay fails 19/200 demos post-contact)? (b) nut yaw: mod-90 effect did not replicate on
+  seed 1; full handle direction is an untested hypothesis needing a fresh seed.
+- Container image accepted on CLAIX (#28): replay 181/200, same failures as `sim-square`.
+- Phase 2, roadmap step 7 (#16) on branch `phase2/square-lerobot-dataset`: render Square
+  84×84 images on CLAIX CPU (`sim-square`, option A: pixel check against the container's
+  renderer; rebuild the image with matplotlib only if pixels differ), convert to
+  LeRobotDataset, tests, Hub push after approval. Next: 5-demo render trial on devel.
+- Compute rule (D1, D11, revised 2026-11-30): GPU-bound work on rented GPUs (Colab free pilot,
+  then RunPod Secure Cloud, prepaid cap ≤ €50 own money); CPU-bound work on CLAIX. GCP and
+  Azure for Students gave no usable GPU credit or quota.
+- Action horizons: LeRobot defaults differ from the papers; the aligned proposal (both execute
+  8 steps) is frozen with the benchmark (D9, #14).
+- Teaching mode: Claude writes the code; the user decides designs, predicts results before
+  seeing them, runs CLAIX jobs and approves every spend and publication.
+- Track B (D5) paused until after phase 2. ACT, DP and SmolVLA come from LeRobot 0.7.0 (D9).
 
 ## Environment facts
 
 - CLAIX: no Anaconda/Conda; use `venv` + `python -m pip`; uv not required. Upstream
   sources are cloned outside the repo, checked out at the pin, then `pip install -e .`.
+- CLAIX student quota: 500 core-h and 3 GPU-h per month (`r_wlm_usage -q`, 2026-11-30).
+- Container: `ghcr.io/hsiang-linc/franka-il-lerobot-square@sha256:2089b656…`, SIF in
+  `$HPCWORK/franka-il/images/`; it lacks matplotlib, so robomimic's `file_utils` (and
+  `dataset_states_to_obs.py`) cannot import inside it.
 - Available modules: `Python/3.11.5`, `Python/3.12.3` (default). System Python 3.9.25.
 - Rendering: no system libOSMesa. `module load GCCcore/13.3.0 Python/3.11.5 Mesa/24.1.3`
   loads together (login node, 2026-11-15) and Mesa provides `libOSMesa.so.8`.
@@ -57,3 +53,6 @@
 Issues/milestones follow the three phases with native dependencies
 (#15 <- #12; #14/#16 <- #15; #17/#21 <- #14, #16; #8 blocked by #2). GitHub Project
 layout/ordering is unsynchronized: the CLI token lacks `read:project`.
+Decisions live in docs/DECISIONS.md, also while tentative; issues hold evidence. The cloud
+switch of 2026-11-26 was recorded only in #29 and left D11 stale until 2026-11-30.
+#10 and #11 are still open although step 2 is done (evidence not yet posted).

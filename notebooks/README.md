@@ -35,8 +35,8 @@ on a run-storage path is for local review only; clear such outputs before commit
 
 ## GPU hosts
 
-GPU training runs as containerised Vertex AI jobs (DECISIONS D9, D11), never from a
-notebook. Colab is not used (quota insufficient). Jobs read the dataset from the Hub by
+GPU training runs as containerised RunPod jobs (DECISIONS D9, D11), never from a
+notebook. Colab (free T4) is used only for the GPU pilot, not for reported runs. Jobs read the dataset from the Hub by
 revision, and selected checkpoints go to the Hub (D10). Small result files are copied
 into `results/`. Analysis chapters stay unchanged whatever host produced the results.
 

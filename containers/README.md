@@ -1,8 +1,8 @@
 # Containers
 
 `lerobot-square/` is the single environment for phases 2–3 (DECISIONS D9). It is used for
-dataset conversion and evaluation on CLAIX (Apptainer, CPU, OSMesa) and for training on
-Vertex AI (Docker, GPU). The image holds only the environment. Project code is
+dataset conversion on CLAIX (Apptainer, CPU, OSMesa) and for training and evaluation on
+RunPod (Docker, GPU; evaluation still renders with OSMesa). The image holds only the environment. Project code is
 bind-mounted on CLAIX.
 
 | Component | Pin | Source |

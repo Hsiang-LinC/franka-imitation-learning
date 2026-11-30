@@ -3,7 +3,7 @@
 Current decisions only. Superseded options (an earlier Isaac Lab/Isaac Sim route,
 exercise-first ordering, optional BC-RNN) are kept in Git history.
 
-## D1 · Simulator, task and compute split (revised 2026-11-25)
+## D1 · Simulator, task and compute split (revised 2026-11-30)
 
 Current stack: robosuite v1.5.x + MuJoCo 3.x + robomimic v0.5+, with robomimic's
 v1.5 Franka datasets. Task ladder: Lift (warm-up) → Can → **Square** (main task);
@@ -14,13 +14,15 @@ pin blocked modern MuJoCo and robomimic's Diffusion Policy. Phase-2/3 policies t
 LeRobot (D9).
 
 MuJoCo needs no RTX GPU (unlike Isaac Sim): physics runs on CPU and rendering uses
-OpenGL via OSMesa (CPU) or EGL. **CLAIX CPU** runs simulation, replay, low-dim training,
-rollout evaluation and analysis. **Rented cloud GPUs** run image-based and VLA training
-(D11). CLAIX GPUs are used only for short checks. Reasons: BC-RNN low-dim Lift trains at
-≈5.5 s/epoch on CPU and does not speed up beyond ~2 cores (docs/BASELINE.md), so a full
-2000-epoch run costs ≈13 core-h; the default CLAIX GPU quota (10 GPU-h/month per the IT
-Center, 2026-06; repo previously recorded 3) and queue times cannot cover image training,
-and Colab quota was checked and is insufficient.
+OpenGL via OSMesa (CPU) or EGL. Rule: work that a GPU speeds up substantially runs on
+**rented GPUs** (D11); CPU-bound work stays on **CLAIX CPU**. CLAIX CPU runs replay, image
+rendering, dataset conversion, low-dim training and analysis. Rented GPUs run image-based and
+VLA training and the evaluation of LeRobot policies (Diffusion Policy and VLA inference is
+GPU-bound; the simulator runs on the same host's CPU). CLAIX GPUs are used only for short
+checks. Reasons: BC-RNN low-dim Lift trains at ≈5.5 s/epoch on CPU and does not speed up
+beyond ~2 cores (docs/BASELINE.md), so a full 2000-epoch run costs ≈13 core-h; the student
+CLAIX GPU quota is 3 GPU-h/month (`r_wlm_usage -q`, 2026-11-30). RWTH computing-time
+projects are not pursued for now.
 
 ## D2 · Baseline first, upstream code reused
 
@@ -83,12 +85,12 @@ trained on the same demonstration subsets:
 Question: does cross-embodiment robot pretraining help on a new robot and task? Robot
 pretraining has been measured on the real SO100 only, and π0 on Meta-World did not
 benefit, so either outcome is informative. All arms use 84×84 inputs (SmolVLA upsamples;
-reported as a limitation). Budgets and seeds are sized after the cloud pilot (D11).
+reported as a limitation). Budgets and seeds are sized after the GPU pilot (D11).
 Rejected: LIBERO for phase 3. It would need a second simulator pin (robosuite 1.4.0) and
 benchmark, its main suites are near ceiling, and LeRobot ACT/DP are not
 language-conditioned. LIBERO is a stretch after the portfolio.
 
-## D9 · LeRobot hosts phase-2/3 policies, run from one container (2026-11-25)
+## D9 · LeRobot hosts phase-2/3 policies, run from one container (revised 2026-11-30)
 
 ACT, Diffusion Policy and SmolVLA train in LeRobot (v0.7.0, pinned by commit). One dataset
 conversion serves all three, ACT and DP share the ResNet18 encoder at native 84×84
@@ -108,11 +110,23 @@ that fail on every MuJoCo version (D6) also fail in the container. All phase 2�
 evaluated in this image, so they stay mutually comparable; BC-RNN keeps `sim-square` and is
 not compared directly with RGB methods (D7). If the check fails, split simulator and policy
 into separate processes instead. GitHub Actions builds the image once and pushes the same digest
-to ghcr.io (CLAIX pulls it) and to Artifact Registry (Vertex documents only that source). The existing venvs stay for robomimic work.
+to ghcr.io; CLAIX and the GPU host pull it by digest. The existing venvs stay for robomimic work.
+Every new evaluation host type repeats this replay check: physics outcomes can depend on the
+CPU (demo_188 succeeds on a Mac and fails on CLAIX, #28). Evaluation renders with
+`MUJOCO_GL=osmesa` on every host, so evaluation frames come from the same renderer type as the
+training images (pixel agreement is tested, #16).
 
-Phase 2 uses each method's recommended hyperparameters. The chunk length is studied in
-the phase-3 execution-horizon sweep. Tracking uses LeRobot's built-in Trackio (v0.7.0
-removed W&B). Track B is paused until after phase 2.
+Phase 2 uses each method's paper settings, with action horizons expressed for Square's 20 Hz
+control rate (median demo 150 steps = 7.5 s). LeRobot 0.7.0 defaults differ: Diffusion
+Policy 2/64/32 (observation/prediction/executed steps, tuned on PushT) and ACT chunk 100,
+executed 100 (5 s, two thirds of a demo). A different executed horizon changes closed-loop
+reactivity, so it would confound the method comparison. Proposal, frozen with the benchmark
+(#14, roadmap step 9): both methods execute 8 steps (0.4 s) before re-planning; prediction
+length keeps each paper's duration (Diffusion Policy 16 steps, as in the robomimic template;
+ACT 40 steps = the paper's 2 s); observation steps are method-specific (DP 2, ACT 1); ACT
+temporal ensembling off. The robomimic Diffusion Policy check uses the same 2/16/8. The
+executed horizon is varied in the phase-3 sweep. Tracking uses LeRobot's built-in Trackio
+(v0.7.0 removed W&B). Track B is paused until after phase 2.
 
 ## D10 · Hugging Face Hub is the artifact hub (2026-11-25)
 
@@ -123,7 +137,7 @@ Every artifact has exactly one home:
 | Upstream raw datasets | `robomimic/robomimic_datasets` on the Hub, pinned revision + SHA256 (unchanged, read-only) |
 | Derived datasets (rendered images, LeRobotDataset conversion) | Own private Hub dataset repo |
 | Checkpoints behind a reported result, from any trainer (incl. CLAIX BC-RNN) | Own private Hub model repo |
-| Intermediate training checkpoints | Cloud bucket during the run (cleared after), or CLAIX `$HPCWORK` |
+| Intermediate training checkpoints | GPU runs: private Hub model repo per run, full checkpoints incl. resume state, tagged by step (pruned after selection); CLAIX runs: `$HPCWORK` |
 | Rollout videos and episode logs | CLAIX `$HPCWORK`; selected clips as release assets (D12) |
 | Code, configs, split/budget manifests, checksums | Git |
 | Run evidence | The relevant GitHub issue |
@@ -132,22 +146,45 @@ This follows the LeRobot convention (`repo_id` + revision). CLAIX and cloud jobs
 write the same place. Demonstration budgets are episode lists in a manifest, not dataset
 copies. Repos go public only after the dataset and model licenses are verified.
 
-## D11 · Cloud GPU: GCP Vertex AI Spot with a spend cap (2026-11-25)
+## D11 · Rented GPUs: Colab pilot, RunPod Secure Cloud runs, prepaid cap (2026-11-30)
 
-Training is submitted as containerised Vertex AI custom jobs on Spot L4 GPUs in an EU
-region (the cloud equivalent of Slurm). Jobs checkpoint regularly and resume after
-preemption. Funding: the GCP $300 new-customer credit, which covers GPUs only after the
-account is upgraded to paid and expires 90 days after sign-up. So sign up when the
-pilot is ready (roadmap step 5), then request GPU quota immediately.
+The GCP plan is void: the account has paid Google services before, so it gets no trial
+credit, and trial credit no longer covers Vertex AI for sign-ups from 2026-11-16. Azure for
+Students (tried 2026-11-26, #29) produced no GPU quota result and is no longer pursued. Free GPUs are not available, so GPU
+work is paid.
 
-Cap: at most €50 of own money beyond the credit. A budget alert fires at 50/90/100 %, and
-a Pub/Sub-triggered function disables billing at the cap (GCP budgets alone only alert).
-Fallback if GPU quota is refused: RunPod or Vast.ai L4 under the same cap. Rejected:
-- Azure for Students (no GPU quota on student subscriptions);
-- AWS free plan (GPU instances excluded);
-- Google research credits (PhD or faculty only);
-- Colab (insufficient quota).
-Each provisioning step still needs explicit approval.
+- **Pilot: Colab free tier (T4, 16 GB).** Short ACT and Diffusion Policy runs measure step
+  time, peak GPU memory and resume from a checkpoint. Not for the sweeps: sessions end
+  unpredictably and a T4 is roughly 5–8× slower than an RTX 4090 (estimate).
+- **Training and LeRobot evaluation: RunPod Secure Cloud.** It holds a SOC 2 Type II
+  attestation and runs on dedicated machines in certified data centres. Community Cloud and
+  Vast.ai (individual hosts, contractual protection only) are rejected. One GPU type for all
+  runs, so hardware is not a confound: A40 48 GB (also fits the optional pi0 arm) or
+  RTX 4090 24 GB, chosen by cost per training step from the pilot.
+- **Cap: prepaid balance, at most €50 of own money**; topping up needs explicit approval. The
+  balance is a hard limit, so no billing kill-switch is needed.
+- **Control from CLAIX with `runpodctl`** (API key outside Git); no wrapper around its
+  commands. `cloud/` holds what the CLI does not: a committed pod config (image digest, GPU
+  type, environment, command) and a container entrypoint that records the GPU and CPU model,
+  runs `lerobot-train`, and deletes its own pod on exit or failure (trap plus a
+  maximum-runtime watchdog). Checkpoints use LeRobot's built-in `--save_checkpoint_to_hub`:
+  every save uploads the full checkpoint, optimizer state included, to the run's Hub model
+  repo, tagged by step, and resume downloads it back, so no network volume is needed.
+  `--policy.private=true` is mandatory: the upload defaults to a public repo. Hub private
+  storage quota versus checkpoint size (Diffusion Policy ≈ 3 GB) sets the save frequency;
+  pending check. On-demand pods, not spot.
+- **Monitoring:** pod status, cost and logs through `runpodctl` and the console; training
+  metrics plus GPU/CPU load (logged every 10 s) through LeRobot's built-in Trackio, synced to
+  a private Hugging Face Space.
+- Secrets: a fine-grained HF token limited to the project repos, passed as a RunPod secret.
+
+Rejected: GCP Vertex (no credit, see above); Azure for Students (no GPU quota obtained); AWS free plan
+(GPU instances excluded); Lambda (no single-GPU self-serve offer confirmed); Colab for the
+sweeps (unreliable sessions); W&B/Comet (LeRobot 0.7.0 ships only a Trackio logger, so W&B
+would need an image rebuild, a new D9 acceptance and a local logger shim around the upstream
+trainer; decided 2026-11-30 to stay with Trackio).
+Prices and the A40/4090 choice are checked live before the first paid run. Each provisioning
+and spending step needs explicit approval.
 
 ## D12 · Results are presented as a project page (2026-11-25)
 
