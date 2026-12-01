@@ -21,6 +21,13 @@ success checks before each hands-on step. Discuss workflow and scope before crea
 new abstractions. Do not jump from planning to installing or training without a user
 request to proceed. Carry out explicitly requested repository maintenance normally.
 
+## Agent skills
+
+Procedures live in `.claude/skills/` (SKILL.md format; other agents can read them as plain
+Markdown): `session-resume`, `experiment-design`, `result-analysis`, all following
+`.claude/skills/_shared/COMMUNICATION.md`. Skills hold procedures and checklists, never facts:
+facts and decisions stay in `docs/`. Record decisions in docs/DECISIONS.md also while tentative.
+
 ## Resume a session
 
 Read docs/ROADMAP.md, docs/PROJECT_CONTEXT.md and docs/BASELINE.md first. Check live
