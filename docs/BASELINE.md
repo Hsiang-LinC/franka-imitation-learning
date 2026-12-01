@@ -35,8 +35,10 @@ initial state and checks task success. Every demo is recorded as successful.
   the scene MJCF, so robosuite contributes only the controller and the success check.
 - Square on MuJoCo 3.2.3–3.2.7 is bit-identical (same failures, same max state error per
   demo). The first change is at 3.3.0.
-- Lift and Can improve with newer MuJoCo while Square degrades. The datasets record only
-  robosuite `env_version` 1.5.1, and robosuite 1.5.1 accepts any `mujoco>=3.2.3`, so the
+- Lift and Can improve with newer MuJoCo while Square degrades. The `low_dim_v15.hdf5` files
+  record only robosuite `env_version` 1.5.1 (Square `demo_v15.hdf5`, the raw states without
+  observations, records 1.5.0; observations regenerated from it on 1.5.1 match `low_dim_v15.hdf5`
+  within 4e-7, notebook 03), and robosuite 1.5.1 accepts any `mujoco>=3.2.3`, so the
   datasets were probably converted from the 2021 recordings with different MuJoCo versions.
   This is an inference; the MuJoCo version is not stored.
 - Square failures are post-contact. On 3.9.0: 20 jam on the peg, 10 succeed only after
@@ -267,8 +269,9 @@ before installing robomimic. On nodes without a GPU, `get_available_devices()` r
 
 ```text
 Hub raw data -> CLAIX CPU: replay check, render images, convert -> Hub dataset (private)
-  -> training: CLAIX CPU (BC-RNN low-dim) | Vertex Spot L4 (ACT, DP, SmolVLA; GCS in-run ckpts)
-  -> CLAIX CPU (Apptainer): checkpoint selection, frozen evaluation
+  -> training: CLAIX CPU (BC-RNN low-dim) | RunPod Secure Cloud GPU (ACT, DP, SmolVLA;
+     every checkpoint -> private Hub repo, metrics -> Trackio Space)
+  -> same GPU host (container, OSMesa): checkpoint selection, frozen evaluation
   -> selected checkpoint -> Hub model repo; episode logs + videos -> $HPCWORK
   -> analysis notebooks -> project page (D12); run evidence -> issue
 ```
@@ -277,11 +280,11 @@ Hub raw data -> CLAIX CPU: replay check, render images, convert -> Hub dataset (
 |---|---|---|---|
 | Replay check | CLAIX CPU, `sim-square` venv | Per-demo outcomes; BASELINE | 181/200 (done) |
 | Inspect, split | Notebook | Train/val episode lists, nested budget subsets; Git manifest | No demo in two splits |
-| Render images | CLAIX CPU, `sim-square`, `dataset_states_to_obs` | 84×84 agentview + wrist hdf5; `$HPCWORK`, SHA256 in Git | Low-dim obs match source; spot-checked frames |
-| Convert | CLAIX CPU, container | LeRobotDataset v3; Hub, revision in Git | Alignment tests; converted-action replay gives the same per-demo outcomes as the container replay |
-| Train | CLAIX CPU (robomimic) or Vertex (container) | Checkpoints; `$HPCWORK` or GCS | Resumes after preemption |
-| Select | CLAIX CPU, container | Chosen checkpoint to Hub with model card (run ID, commit, image digest, dataset revision, seed) | Selection seeds only |
-| Evaluate | CLAIX CPU, container | Episode logs, videos; `$HPCWORK` | Report seeds once; Wilson CI, McNemar |
+| Render images | CLAIX CPU, `sim-square`, `dataset_states_to_obs` | 84×84 agentview + wrist hdf5; `$HPCWORK`, SHA256 in Git | Low-dim obs match source; pixels match the container's renderer; spot-checked frames (done: 200/200; pixels 400/400 identical) |
+| Convert | CLAIX CPU, container | LeRobotDataset v3; Hub, revision in Git | Alignment tests; converted-action replay not significantly different from the container replay, flips explained (done: 179 vs 181/200) |
+| Train | CLAIX CPU (robomimic) or RunPod GPU (container) | Checkpoints; `$HPCWORK`, or private Hub repo (`--save_checkpoint_to_hub`) | Resumes from the latest checkpoint |
+| Select | RunPod GPU, container | Chosen checkpoint to Hub with model card (run ID, commit, image digest, dataset revision, seed, GPU and CPU model) | Selection seeds only |
+| Evaluate | RunPod GPU, container, `MUJOCO_GL=osmesa` | Episode logs, videos; `$HPCWORK` | Replay check passed on this host type (D9); report seeds once; Wilson CI, McNemar |
 | Analyse | Notebook on Mac | Figures, failure taxonomy, clips | Each failure type has a clip |
 
 Run IDs name task, method, budget and seed (e.g. `sq-dp-b50-s0`). Training reads only

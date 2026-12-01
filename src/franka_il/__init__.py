@@ -1,1 +1,1 @@
-"""Small shared helpers for this project's analysis notebooks (not policy code)."""
+"""Shared project helpers: analysis statistics and the LeRobot dataset conversion (not policy code)."""

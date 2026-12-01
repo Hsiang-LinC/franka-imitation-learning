@@ -1,0 +1,3834 @@
+{
+ "images": "image_84.hdf5",
+ "reference": "low_dim_v15.hdf5",
+ "env_version": "1.5.1",
+ "n_demos": 200,
+ "n_frames": 30154,
+ "cameras": [
+  "agentview_image",
+  "robot0_eye_in_hand_image"
+ ],
+ "image_shape": [
+  84,
+  84,
+  3
+ ],
+ "atol": 1e-05,
+ "worst_abs_diff_per_key": {
+  "object": 5.364418029785156e-07,
+  "robot0_eef_pos": 9.992007221626409e-16,
+  "robot0_eef_quat": 1.1102230246251565e-15,
+  "robot0_eef_quat_site": 3.5762786865234375e-07,
+  "robot0_gripper_qpos": 0.0,
+  "robot0_gripper_qvel": 0.0,
+  "robot0_joint_pos": 0.0,
+  "robot0_joint_pos_cos": 1.1102230246251565e-16,
+  "robot0_joint_pos_sin": 1.1102230246251565e-16,
+  "robot0_joint_vel": 0.0
+ },
+ "n_failed_demos": 0,
+ "failed": {},
+ "pass": true,
+ "per_demo": {
+  "demo_0": {
+   "T": 127,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.85165619178554,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.61397719630284,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_1": {
+   "T": 123,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.97596079985743,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.12453373399947,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_2": {
+   "T": 124,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.6047929924658,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 201.1710646624241,
+   "max_abs_diff": {
+    "object": 1.2665987014770508e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 3.5041414214731503e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_3": {
+   "T": 149,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.64828955444966,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.13922623486383,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_4": {
+   "T": 154,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.49596886012702,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.8999973005075,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_5": {
+   "T": 144,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.95739704060637,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.20830085506424,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_6": {
+   "T": 144,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.01419464390693,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 172.17604337259596,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_7": {
+   "T": 150,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.7384051398337,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.6058629377677,
+   "max_abs_diff": {
+    "object": 1.4901161193847656e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.341104507446289e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_8": {
+   "T": 160,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.4271488803855,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 173.62721797052154,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_9": {
+   "T": 152,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.29163496538968,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.47657959382585,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_10": {
+   "T": 134,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.16907384844484,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 201.09386916043366,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_11": {
+   "T": 156,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.22748718433243,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 173.6600583609512,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_12": {
+   "T": 133,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.40317986008105,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.68539830301378,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_13": {
+   "T": 153,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.82172714764917,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.11538843932635,
+   "max_abs_diff": {
+    "object": 2.5890767574310303e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_14": {
+   "T": 152,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.7375628431197,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.40277311582528,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 9.992007221626409e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_15": {
+   "T": 141,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.35118511549615,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 198.98745362999415,
+   "max_abs_diff": {
+    "object": 3.5333125947278887e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 2.086162567138672e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_16": {
+   "T": 174,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.5627986507502,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 173.3701648443541,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 4.996003610813204e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_17": {
+   "T": 174,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.93221876873355,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 206.79663784415428,
+   "max_abs_diff": {
+    "object": 1.7881393432617188e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_18": {
+   "T": 127,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.89141982252218,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.50791344534315,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_19": {
+   "T": 165,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.49232317506127,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 207.32942921276253,
+   "max_abs_diff": {
+    "object": 1.4156103134155273e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_20": {
+   "T": 145,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.53268792191207,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.49015104125942,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_21": {
+   "T": 179,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.47771855483347,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 182.0709603829117,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_22": {
+   "T": 130,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.79793229257515,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.96234519448805,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_23": {
+   "T": 176,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.06958992561673,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 184.8286591467395,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_24": {
+   "T": 155,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.374173432814,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.27054744837002,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_25": {
+   "T": 158,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.06361016628873,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.04880874642402,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 2.60770320892334e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_26": {
+   "T": 182,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.7317145722758,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.54752897801367,
+   "max_abs_diff": {
+    "object": 3.60309314384466e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_27": {
+   "T": 180,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.64281042663978,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.10029158268244,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_28": {
+   "T": 136,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.88370035514205,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 178.27730571395225,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_29": {
+   "T": 183,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.3882871454593,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 198.94560972537164,
+   "max_abs_diff": {
+    "object": 1.7881393432617188e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_30": {
+   "T": 134,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.13360634469376,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 204.24893989519524,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_31": {
+   "T": 139,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.6263139148545,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 173.69888035150112,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_32": {
+   "T": 142,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.92850555715245,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.41405343436278,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_33": {
+   "T": 120,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.78745787666918,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 183.8246523841018,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_34": {
+   "T": 129,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.00162414233566,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 183.23070877791255,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_35": {
+   "T": 174,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.2220248412264,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.55047930730402,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_36": {
+   "T": 147,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.40356223744223,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.41541686591492,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_37": {
+   "T": 160,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.06222924933863,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 207.90352714002267,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 1.1102230246251565e-15,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_38": {
+   "T": 114,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.45511555011868,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 182.90397372399252,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_39": {
+   "T": 128,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.8932051770361,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.470285705428,
+   "max_abs_diff": {
+    "object": 1.7881393432617188e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.4901161193847656e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_40": {
+   "T": 140,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.31720926465823,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.6171397527265,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.5087425708770752e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_41": {
+   "T": 134,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.44314214077008,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 182.8272378188423,
+   "max_abs_diff": {
+    "object": 3.7997961044311523e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_42": {
+   "T": 186,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.11890640366062,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.65027806224043,
+   "max_abs_diff": {
+    "object": 5.364418029785156e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 1.1102230246251565e-15,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_43": {
+   "T": 122,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.02510091012726,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.27900682130775,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 4.718447854656915e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_44": {
+   "T": 125,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.2221179138322,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.80469879062736,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_45": {
+   "T": 180,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.9746236457546,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.73503847526666,
+   "max_abs_diff": {
+    "object": 3.6311012086009953e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_46": {
+   "T": 132,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.11642394752513,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.1396379469296,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_47": {
+   "T": 148,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.90578588792874,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.9132716900574,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_48": {
+   "T": 170,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.20233510070696,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 206.33417116846738,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 9.992007221626409e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_49": {
+   "T": 167,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.24267875813,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.26412990345838,
+   "max_abs_diff": {
+    "object": 2.7567148208618164e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_50": {
+   "T": 171,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.24064791608652,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 196.63033797014583,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_51": {
+   "T": 127,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.91321136941215,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 173.59428211354532,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_52": {
+   "T": 111,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.19695247969057,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 211.14233663936045,
+   "max_abs_diff": {
+    "object": 3.657410367896574e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_53": {
+   "T": 170,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 197.1698057000578,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.47980303232404,
+   "max_abs_diff": {
+    "object": 1.7881393432617188e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_54": {
+   "T": 219,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.0952579408222,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 172.15335027973646,
+   "max_abs_diff": {
+    "object": 3.677187352391087e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_55": {
+   "T": 158,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.52998435661183,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 201.86746085565028,
+   "max_abs_diff": {
+    "object": 1.2293457984924316e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_56": {
+   "T": 129,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.05121413337082,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 210.08166487956078,
+   "max_abs_diff": {
+    "object": 1.6391277313232422e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_57": {
+   "T": 114,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.2224116010927,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 183.68147551418227,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_58": {
+   "T": 161,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.98435145279643,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 172.4393092468181,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_59": {
+   "T": 148,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.74338017864804,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.2520588190231,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_60": {
+   "T": 133,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.52480229769435,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.72101384413415,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_61": {
+   "T": 152,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.2878444872101,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.42911780940446,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_62": {
+   "T": 154,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.1140053965309,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.88305092960707,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_63": {
+   "T": 150,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.72382023179642,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.52855221718318,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_64": {
+   "T": 171,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.94452152205912,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.89902473335013,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_65": {
+   "T": 155,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.08313095847657,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.99553952405336,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_66": {
+   "T": 137,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.0359298017666,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 182.6864855228385,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_67": {
+   "T": 153,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.672336218438,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 201.63615075659894,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_68": {
+   "T": 158,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.4854207329908,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 178.64651982452617,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_69": {
+   "T": 184,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 197.8698738251339,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.77066208427814,
+   "max_abs_diff": {
+    "object": 1.4901161193847656e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_70": {
+   "T": 172,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.77141890347872,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.39407387632056,
+   "max_abs_diff": {
+    "object": 1.7881393432617188e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_71": {
+   "T": 136,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.39872963074117,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 206.8823578042328,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_72": {
+   "T": 149,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.6380807169997,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.46978756081106,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_73": {
+   "T": 159,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.73503258745848,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 210.2628293805293,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_74": {
+   "T": 129,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.16073772316852,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.21973565481318,
+   "max_abs_diff": {
+    "object": 1.7881393432617188e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_75": {
+   "T": 151,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.45748706031347,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.74201280953883,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_76": {
+   "T": 162,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.59805156630554,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 201.94038345790992,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_77": {
+   "T": 236,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.9083003846548,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 170.68418451420115,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.9744038581848145e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_78": {
+   "T": 170,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.09439275710284,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 168.71803721488595,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.828670879282072e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_79": {
+   "T": 150,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.2774744897959,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 199.82200774754347,
+   "max_abs_diff": {
+    "object": 1.4901161193847656e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_80": {
+   "T": 167,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.66521180994022,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.02321207924288,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_81": {
+   "T": 140,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.43598760932946,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 198.3650206511176,
+   "max_abs_diff": {
+    "object": 1.3783574104309082e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 3.3306690738754696e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_82": {
+   "T": 136,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.28832783113245,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.65040981670447,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_83": {
+   "T": 171,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.9974417967317,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.15416130714794,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_84": {
+   "T": 142,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.8020384210022,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 173.7934821228961,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_85": {
+   "T": 134,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.59258659931635,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 178.94227382080527,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_86": {
+   "T": 160,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.0471519510582,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.2575777706916,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_87": {
+   "T": 177,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.48478862668733,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.4515602380312,
+   "max_abs_diff": {
+    "object": 1.6391277313232422e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_88": {
+   "T": 165,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.91543238507523,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 207.88786590393732,
+   "max_abs_diff": {
+    "object": 3.607705227892666e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_89": {
+   "T": 159,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.03913852403295,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 178.1101315264051,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_90": {
+   "T": 127,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.27782427494182,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 202.57489279613858,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_91": {
+   "T": 107,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.08200395942384,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.85408675412012,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 1.1102230246251565e-15,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_92": {
+   "T": 162,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.91896165187612,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 181.62704594869498,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_93": {
+   "T": 171,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.31731887036815,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.64113822917082,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_94": {
+   "T": 148,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.69366847715062,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 178.6703288109538,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_95": {
+   "T": 142,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.43963949038144,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.76332066472912,
+   "max_abs_diff": {
+    "object": 2.4252187236228906e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_96": {
+   "T": 145,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.1520509161519,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 181.16842859749264,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_97": {
+   "T": 158,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.51297785288517,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.7412469382971,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_98": {
+   "T": 129,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.04146525104443,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 181.92545864168235,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_99": {
+   "T": 162,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.92552466802908,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.43257234306617,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_100": {
+   "T": 137,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.81354516664734,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.77772088153998,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_101": {
+   "T": 164,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.8363757765979,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.35140997455892,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_102": {
+   "T": 185,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.6195077730792,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.09388725460153,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_103": {
+   "T": 158,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.6305633892094,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 199.3120054632261,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_104": {
+   "T": 120,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.55760148966993,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 182.02385125346436,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_105": {
+   "T": 154,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.58256735233775,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.9176774425499,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_106": {
+   "T": 167,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.27453709361322,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.36157277282172,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 2.980232238769531e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_107": {
+   "T": 158,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.83284328147573,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 210.0876110465283,
+   "max_abs_diff": {
+    "object": 1.7881393432617188e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_108": {
+   "T": 145,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.78618083248625,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.87649216774832,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_109": {
+   "T": 156,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.86960663895186,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.58107847839992,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 8.881784197001252e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_110": {
+   "T": 130,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.45195033141462,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.2859693877551,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_111": {
+   "T": 130,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.3835273853131,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.03999941857086,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_112": {
+   "T": 129,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.69047106353307,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 182.963262889135,
+   "max_abs_diff": {
+    "object": 2.421438694000244e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_113": {
+   "T": 181,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.035697059671,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 169.05287716682744,
+   "max_abs_diff": {
+    "object": 4.76837158203125e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_114": {
+   "T": 134,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.21624163761692,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 173.7669486326869,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 1.1102230246251565e-15,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_115": {
+   "T": 150,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.294779856387,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.5588778659612,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.4901161193847656e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_116": {
+   "T": 163,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.52697322964633,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 198.3241992775297,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_117": {
+   "T": 130,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.86906397174255,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 182.69907044014187,
+   "max_abs_diff": {
+    "object": 3.5659547892308296e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_118": {
+   "T": 136,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.4176100995954,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.70473675581343,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_119": {
+   "T": 166,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.95351616215427,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.75212698868035,
+   "max_abs_diff": {
+    "object": 3.64805876618135e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_120": {
+   "T": 167,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.10171408882914,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 181.73475101950294,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_121": {
+   "T": 139,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.1506634828192,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.74669414128562,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_122": {
+   "T": 147,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.76077515284268,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.73101421218524,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_123": {
+   "T": 140,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.353100367131,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.73673806824317,
+   "max_abs_diff": {
+    "object": 2.403755698932031e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 2.3283064365386963e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_124": {
+   "T": 130,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.3947834903192,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.6673215012501,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_125": {
+   "T": 144,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.02947452128998,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 202.2805105452675,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_126": {
+   "T": 158,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.95369862079852,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 210.00362919429375,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_127": {
+   "T": 132,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.57736735266496,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 201.6517474203486,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_128": {
+   "T": 143,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.1688371152657,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.97304580340295,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_129": {
+   "T": 154,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.98792375896969,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 203.18381089809662,
+   "max_abs_diff": {
+    "object": 1.4156103134155273e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 1.1102230246251565e-15,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_130": {
+   "T": 136,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.23307517451425,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.60812901549508,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 1.1102230246251565e-15,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_131": {
+   "T": 136,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.3910567699302,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.11990455904584,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_132": {
+   "T": 159,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.31432309122113,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 206.53926242055172,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_133": {
+   "T": 143,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.7849310081453,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 201.21464910750626,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_134": {
+   "T": 133,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.13940463403407,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.05344746503448,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_135": {
+   "T": 135,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.00787806892305,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 199.86666841633772,
+   "max_abs_diff": {
+    "object": 3.689264111983448e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_136": {
+   "T": 137,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.98538387374415,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.46954258183402,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_137": {
+   "T": 123,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.06785399344923,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.6833927111947,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_138": {
+   "T": 131,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.37956760312267,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.39472262611577,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_139": {
+   "T": 189,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.56631278319676,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.441715707447,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_140": {
+   "T": 182,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.86069606413994,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.83823524831178,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_141": {
+   "T": 150,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.95471970269588,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 179.44065224237843,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_142": {
+   "T": 123,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.30299531736813,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 202.14721177540574,
+   "max_abs_diff": {
+    "object": 3.658162428532563e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_143": {
+   "T": 168,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 206.4875944259979,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.80949990776733,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_144": {
+   "T": 133,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.74397586937866,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 182.06174414210128,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_145": {
+   "T": 181,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.54415817892536,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 210.4496057324096,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_146": {
+   "T": 162,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.7564743661525,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 183.15791218750874,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_147": {
+   "T": 173,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.77107117734698,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.2487990379196,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_148": {
+   "T": 152,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.70202850877192,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 198.3119557947448,
+   "max_abs_diff": {
+    "object": 1.7881393432617188e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_149": {
+   "T": 134,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.2943118167665,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 203.56429234214414,
+   "max_abs_diff": {
+    "object": 3.676638364868978e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_150": {
+   "T": 136,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.8311470421502,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.1684816287626,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_151": {
+   "T": 148,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.0544626258912,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 181.60861403495332,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_152": {
+   "T": 137,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 206.08645159199122,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 185.15906153621222,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 2.980232238769531e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_153": {
+   "T": 145,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.23244031329006,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 210.0286789428415,
+   "max_abs_diff": {
+    "object": 2.086162567138672e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.4156103134155273e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_154": {
+   "T": 171,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.2630990505364,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 178.0262646806611,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_155": {
+   "T": 149,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 207.0505109016015,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 183.29839868460434,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_156": {
+   "T": 177,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.92319581630517,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.78714166143544,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_157": {
+   "T": 136,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.33798901505045,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 175.61958984982883,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_158": {
+   "T": 144,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.83412593432433,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 184.3814195431259,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_159": {
+   "T": 177,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.50795705915763,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 210.09143051445312,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 3.5762786865234375e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_160": {
+   "T": 191,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.27223102737312,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 168.2335991697435,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_161": {
+   "T": 159,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.5515448142919,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.86629545249266,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 1.1102230246251565e-15,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_162": {
+   "T": 160,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.13670162509447,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 183.72967893754725,
+   "max_abs_diff": {
+    "object": 3.604681757529704e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_163": {
+   "T": 160,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.3676097174981,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.96746858465607,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 4.579669976578771e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_164": {
+   "T": 130,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.81025204953775,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 199.98874462178034,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_165": {
+   "T": 132,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.66082379921664,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.39763457992623,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 2.384185791015625e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_166": {
+   "T": 154,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.95844775500387,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 207.3521926627794,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 2.980232238769531e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_167": {
+   "T": 194,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.9270969699449,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 196.78614603057719,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_168": {
+   "T": 169,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.1234410430839,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.31184589220302,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_169": {
+   "T": 149,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.60950237664045,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.54409340171566,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_170": {
+   "T": 160,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 205.0284051988851,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 178.12465543509072,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_171": {
+   "T": 167,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.38789003625402,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.43979444738642,
+   "max_abs_diff": {
+    "object": 1.4156103134155273e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_172": {
+   "T": 142,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.71438618483387,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 202.00128682145785,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 5.551115123125783e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_173": {
+   "T": 156,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.90757426546116,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 172.16893847995038,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_174": {
+   "T": 130,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.37545714867144,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.2086087853945,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_175": {
+   "T": 109,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.63712666514107,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.40322418467898,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 1.1102230246251565e-15,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_176": {
+   "T": 122,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.6849102573634,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.26041550499983,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_177": {
+   "T": 134,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.5310980528198,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 210.89189751356597,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.8998980522155762e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_178": {
+   "T": 143,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.4264617657475,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 207.90317123352838,
+   "max_abs_diff": {
+    "object": 2.682209014892578e-07,
+    "robot0_eef_pos": 9.992007221626409e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_179": {
+   "T": 127,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.84262160682295,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 181.34091199909534,
+   "max_abs_diff": {
+    "object": 2.384185791015625e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_180": {
+   "T": 184,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.5368519237405,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 207.1194840859049,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_181": {
+   "T": 123,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.90885421467593,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 207.72590779762672,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_182": {
+   "T": 158,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.1441200952955,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.86764025230346,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_183": {
+   "T": 131,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.83412453191625,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.54069299475515,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_184": {
+   "T": 143,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 204.32889299853585,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.5964419178705,
+   "max_abs_diff": {
+    "object": 1.4901161193847656e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_185": {
+   "T": 153,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 206.03727602151972,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.4486396410416,
+   "max_abs_diff": {
+    "object": 3.58009831336048e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_186": {
+   "T": 165,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.58938248700153,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 176.49086499919832,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 7.771561172376096e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_187": {
+   "T": 140,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.91618750674874,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.44692089137243,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 4.440892098500626e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_188": {
+   "T": 155,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.75663387218688,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.24986162923952,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_189": {
+   "T": 150,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.1689021164021,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 200.14548689846308,
+   "max_abs_diff": {
+    "object": 1.862645149230957e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_190": {
+   "T": 174,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.47726507588987,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 174.5950013466434,
+   "max_abs_diff": {
+    "object": 3.5762786865234375e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_191": {
+   "T": 147,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.2187822974995,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.24365008664086,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_192": {
+   "T": 129,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 203.17414651045604,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.7507620834725,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 4.440892098500626e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_193": {
+   "T": 147,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 201.11923336984074,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 201.80376906998626,
+   "max_abs_diff": {
+    "object": 2.401637937410328e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_194": {
+   "T": 125,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 199.40978080120937,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 202.2328544973545,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 4.510281037539698e-16,
+    "robot0_eef_quat": 6.661338147750939e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_195": {
+   "T": 196,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 208.7376018576365,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 180.87279557514617,
+   "max_abs_diff": {
+    "object": 2.980232238769531e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_196": {
+   "T": 169,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.90187460585813,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 209.91245326204117,
+   "max_abs_diff": {
+    "object": 1.1920928955078125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.5087425708770752e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_197": {
+   "T": 191,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 200.59645350286712,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 170.98153342197844,
+   "max_abs_diff": {
+    "object": 4.76837158203125e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 8.881784197001252e-16,
+    "robot0_eef_quat_site": 1.1920928955078125e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_198": {
+   "T": 152,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 202.61487703634086,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 177.88406625442573,
+   "max_abs_diff": {
+    "object": 4.172325134277344e-07,
+    "robot0_eef_pos": 5.551115123125783e-16,
+    "robot0_eef_quat": 7.771561172376096e-16,
+    "robot0_eef_quat_site": 1.4901161193847656e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  },
+  "demo_199": {
+   "T": 165,
+   "agentview_image_constant_frames": 0,
+   "agentview_image_mean": 198.24173767149958,
+   "robot0_eye_in_hand_image_constant_frames": 0,
+   "robot0_eye_in_hand_image_mean": 208.72300585217252,
+   "max_abs_diff": {
+    "object": 2.5331974029541016e-07,
+    "robot0_eef_pos": 6.661338147750939e-16,
+    "robot0_eef_quat": 9.992007221626409e-16,
+    "robot0_eef_quat_site": 1.7881393432617188e-07,
+    "robot0_gripper_qpos": 0.0,
+    "robot0_gripper_qvel": 0.0,
+    "robot0_joint_pos": 0.0,
+    "robot0_joint_pos_cos": 1.1102230246251565e-16,
+    "robot0_joint_pos_sin": 1.1102230246251565e-16,
+    "robot0_joint_vel": 0.0
+   }
+  }
+ }
+}

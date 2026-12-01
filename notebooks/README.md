@@ -17,6 +17,7 @@ Numbered in reading order; one purpose per notebook.
 | 00b_lift_eval_analysis | A | `results/lift_eval_episodes.csv` → success and paired-outcome figures |
 | 01_can_square_data | A | Can and Square ph datasets → object/action/length inspection, `results/data_manifest.json` |
 | 02_bc_rnn_baseline | A | Can and Square paired eval results → checkpoint selection, report-seed success, failure clips |
+| 03_square_image_data | A | Square ph `demo_v15`/`low_dim_v15`, one demo rendered live (kernel `franka sim-square (OSMesa)`) → orientation, low-dim agreement, render time, 84×84 insertion visibility |
 | Minimal diffusion policy (paused, D9) | B | Low-dim Lift data → own DP, compared with upstream |
 | Minimal action chunking (ACT-style, paused) | B | Same data → own chunking policy, compared with upstream |
 | Later: method comparison, sweeps | A | Frozen evaluator results → figures |
@@ -35,8 +36,8 @@ on a run-storage path is for local review only; clear such outputs before commit
 
 ## GPU hosts
 
-GPU training runs as containerised Vertex AI jobs (DECISIONS D9, D11), never from a
-notebook. Colab is not used (quota insufficient). Jobs read the dataset from the Hub by
+GPU training runs as containerised RunPod jobs (DECISIONS D9, D11), never from a
+notebook. Colab (free T4) is used only for the GPU pilot, not for reported runs. Jobs read the dataset from the Hub by
 revision, and selected checkpoints go to the Hub (D10). Small result files are copied
 into `results/`. Analysis chapters stay unchanged whatever host produced the results.
 

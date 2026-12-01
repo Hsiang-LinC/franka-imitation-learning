@@ -54,4 +54,31 @@ import robosuite  # noqa: E402,F401
 import robomimic.utils.env_utils  # noqa: E402,F401
 import robomimic.utils.obs_utils  # noqa: E402,F401
 
+# robomimic's camera-observation path: EnvRobosuite imports egl_probe whenever an offscreen
+# renderer is requested, and robomimic.utils.file_utils imports matplotlib (#16). Build a Square
+# env with 84x84 camera observations, as dataset_states_to_obs.py and the evaluation adapter do.
+import egl_probe  # noqa: E402
+import robomimic.utils.file_utils  # noqa: E402,F401
+from robosuite.controllers import load_composite_controller_config  # noqa: E402
+
+print("egl_probe devices:", egl_probe.get_available_devices())
+env_meta = {
+    "env_name": "NutAssemblySquare",
+    "type": 1,  # robomimic EB.EnvType.ROBOSUITE_TYPE
+    "env_version": "1.5.1",
+    "env_kwargs": {
+        "robots": ["Panda"],
+        "controller_configs": load_composite_controller_config(robot="Panda"),
+        "control_freq": 20,
+    },
+}
+env = robomimic.utils.env_utils.create_env_for_data_processing(
+    env_meta=env_meta, camera_names=["agentview", "robot0_eye_in_hand"], camera_height=84,
+    camera_width=84, reward_shaping=False, use_depth_obs=False,
+)
+obs = env.reset()
+for cam in ("agentview_image", "robot0_eye_in_hand_image"):
+    if obs[cam].shape != (84, 84, 3) or obs[cam].max() == 0:
+        raise SystemExit(f"robomimic camera obs failed: {cam} {obs[cam].shape}")
+
 print("smoke check passed:", {k: md.version(k) for k in EXPECTED}, "MUJOCO_GL=" + os.environ["MUJOCO_GL"])
