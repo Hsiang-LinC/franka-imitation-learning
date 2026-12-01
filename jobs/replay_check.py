@@ -12,6 +12,9 @@ Pass:   every demo succeeds. Divergence and first-success timing are reported fo
 Usage:
     python jobs/replay_check.py --dataset <low_dim_v15.hdf5> --out <report.json>
     python jobs/replay_check.py ... --limit 5      # quick smoke test
+    python jobs/replay_check.py ... --lerobot_root <LeRobotDataset folder>
+        # replay the converted (float32) actions stored in the LeRobotDataset instead of the
+        # hdf5 actions; episode i must be demo_i (src/franka_il/lerobot_convert.py, #16)
     python jobs/replay_check.py ... --demos demo_11 demo_52 --video_dir <dir>
         # chosen demos only; one MP4 each, recorded (left) vs replayed (right), and the step
         # where the replayed object first drifts from the recorded one
@@ -48,6 +51,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--limit", type=int, default=None, help="replay only the first N demos")
     p.add_argument("--demos", nargs="+", default=None, help="replay only these demos (e.g. demo_11)")
+    p.add_argument("--lerobot_root", type=Path, default=None,
+                   help="take actions from this LeRobotDataset (episode i = demo_i)")
     p.add_argument("--video_dir", type=Path, default=None,
                    help="write <demo>.mp4: recorded (left) vs replayed (right), agentview")
     return p.parse_args()
@@ -100,9 +105,21 @@ def frame(env) -> np.ndarray:
     return env.render(mode="rgb_array", height=256, width=256, camera_name="agentview")
 
 
-def replay_demo(env, demo: h5py.Group, rec_env=None, writer=None) -> DemoResult:
+def lerobot_actions(root: Path) -> dict[int, np.ndarray]:
+    """Per-episode actions from a LeRobotDataset's parquet files, as stored (float32)."""
+    import pandas as pd
+
+    df = pd.concat([pd.read_parquet(p, columns=["episode_index", "frame_index", "action"])
+                    for p in sorted((root / "data").glob("chunk-*/file-*.parquet"))])
+    df = df.sort_values(["episode_index", "frame_index"])
+    return {int(ep): np.stack(g["action"].to_numpy()) for ep, g in df.groupby("episode_index")}
+
+
+def replay_demo(env, demo: h5py.Group, rec_env=None, writer=None, actions=None) -> DemoResult:
     states = demo["states"][()]    # (T, 32): recorded simulator snapshots, states[i] is BEFORE actions[i]
-    actions = demo["actions"][()]  # (T, 7)
+    if actions is None:
+        actions = demo["actions"][()]  # (T, 7)
+    assert len(actions) == len(states), (len(actions), len(states))
     rewards = demo["rewards"][()]  # (T,)
     T = len(actions)
 
@@ -179,6 +196,7 @@ def main() -> int:
         env = make_env(env_meta, render_offscreen=video)
         rec_env = make_env(env_meta, render_offscreen=video) if args.demos else None
         names = args.demos or sorted_demo_names(f)[: args.limit]
+        converted = lerobot_actions(args.lerobot_root) if args.lerobot_root else None
         results = []
         for k, name in enumerate(names):
             writer = None
@@ -186,7 +204,8 @@ def main() -> int:
                 import imageio
                 args.video_dir.mkdir(parents=True, exist_ok=True)
                 writer = imageio.get_writer(str(args.video_dir / f"{name}.mp4"), fps=20)
-            r = replay_demo(env, f[f"data/{name}"], rec_env, writer)
+            acts = converted[int(name.split("_")[1])] if converted is not None else None
+            r = replay_demo(env, f[f"data/{name}"], rec_env, writer, actions=acts)
             if writer is not None:
                 writer.close()
             results.append(r)
@@ -199,6 +218,7 @@ def main() -> int:
 
     report = {
         "dataset": args.dataset.name,  # file name only: the report may be pasted into public issues
+        "actions": f"LeRobotDataset {args.lerobot_root.name} (float32)" if args.lerobot_root else "hdf5",
         "versions": package_versions(env_meta),
         "summary": summarize(results),
         "seconds": round(time.time() - t0, 1),
