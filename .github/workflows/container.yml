@@ -1,7 +1,7 @@
 # Build the lerobot-square image (DECISIONS D9). Pull requests build and run the in-image
 # smoke check without pushing. Pushes to main also publish to ghcr.io, and the job summary
-# records the digest that CLAIX (`apptainer pull docker://ghcr.io/...@sha256:...`) and,
-# later, Vertex AI (Artifact Registry mirror, issue #29) must use.
+# records the digest that CLAIX (`apptainer pull docker://ghcr.io/...@sha256:...`) and
+# RunPod (pulls the same digest from ghcr.io, issue #29) must use.
 name: container
 
 on:
