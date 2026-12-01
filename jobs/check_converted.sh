@@ -19,7 +19,7 @@
 #SBATCH --time=00:50:00
 set -euo pipefail
 
-SIF="$HPCWORK/franka-il/images/${1:-lerobot-square_2089b656953b.sif}"
+SIF="$HPCWORK/franka-il/images/${1:-lerobot-square_c15771e77b63.sif}"
 OUT="$HPCWORK/franka-il/runs/square_dataset_check/${SLURM_JOB_ID:-local}"
 LOWDIM=/data/data/robomimic_v15/square/ph/low_dim_v15.hdf5
 mkdir -p "$OUT"

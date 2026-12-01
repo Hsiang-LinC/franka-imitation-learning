@@ -17,7 +17,7 @@
 set -euo pipefail
 
 N="${1:-}"
-SIF="$HPCWORK/franka-il/images/lerobot-square_2089b656953b.sif"
+SIF="$HPCWORK/franka-il/images/lerobot-square_c15771e77b63.sif"
 REPO_ID="local/square-ph-image84"          # placeholder until the Hub repo exists
 IMAGES="/data/data/square_image84/image_84${N:+_n$N}.hdf5"
 LOWDIM="/data/data/robomimic_v15/square/ph/low_dim_v15.hdf5"

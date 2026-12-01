@@ -9,7 +9,7 @@ quantifies them and keeps the worst frames for a visual check of structured arte
 
 The environment is built through robomimic's ``EnvRobosuite`` with the dataset's ``env_args``
 and camera observations, as in ``dataset_states_to_obs.py`` (so images are flipped upright the
-same way); robomimic's ``file_utils`` is avoided because the container lacks matplotlib.
+same way).
 
 Per sampled frame and camera: max and mean absolute difference (0-255) and the fraction of
 pixels that differ. Writes a JSON report and an .npz with the worst frames.
@@ -31,7 +31,6 @@ import h5py
 import numpy as np
 
 CAMERAS = ("agentview", "robot0_eye_in_hand")
-EGL_PROBE = {"stub": False}
 SIZE = 84
 
 
@@ -46,16 +45,6 @@ def cpu_model() -> str:
 
 
 def make_env(env_meta: dict):
-    import importlib.util
-    import types
-
-    # robomimic's EnvRobosuite imports egl_probe whenever an offscreen renderer is requested, to
-    # pick a GPU for EGL. The LeRobot container (2089b656953b) lacks it. On a host without
-    # GPUs egl_probe.get_available_devices() returns [] (docs/BASELINE.md), and with OSMesa no
-    # device is used, so an empty stand-in reproduces that branch exactly. Recorded in the report.
-    if importlib.util.find_spec("egl_probe") is None:
-        sys.modules["egl_probe"] = types.SimpleNamespace(get_available_devices=lambda: [])
-        EGL_PROBE["stub"] = True
     import robomimic.utils.env_utils as EnvUtils
 
     return EnvUtils.create_env_for_data_processing(
@@ -126,7 +115,7 @@ def main() -> int:
         "images": args.images.name,
         "env": {"python": platform.python_version(), "numpy": np.__version__,
                 "robosuite": robosuite.__version__, "mujoco": mujoco.__version__,
-                "cpu": cpu_model(), "egl_probe_stub": EGL_PROBE["stub"]},
+                "cpu": cpu_model()},
         "sample": {"demos": args.demos, "frames_per_demo": args.frames, "seed": args.seed},
         "summary": {"all": agg(None), **{cam: agg(cam) for cam in CAMERAS}},
         "seconds": round(time.time() - t0, 1),
