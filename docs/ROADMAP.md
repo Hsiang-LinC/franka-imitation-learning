@@ -39,7 +39,8 @@ Rough schedule: steps 2–5 about one week; 6–8 about two; 9 about two; 10 two
 11 about one. Re-plan after the step-8 pilot.
 
 6. Container image (D9), built by GitHub Actions; acceptance: Square replay in it statistically consistent with
-   `sim-square` (D9). Done: 181/200 with the same failures on CLAIX (#28).
+   `sim-square` (D9). Done: 181/200 with the same failures on CLAIX (#28); rebuilt with egl_probe and
+   matplotlib (`c15771e7…`) and re-accepted (job 6138711).
 7. Render 84×84 images from Square states (the Hub has no Square image file), convert to
    LeRobotDataset (images, lossless) and push to the Hub (D10). Tests: alignment,
    round-trip and pairing per the protocol (#16). Rendering on CLAIX CPU (`sim-square`),

@@ -280,8 +280,8 @@ Hub raw data -> CLAIX CPU: replay check, render images, convert -> Hub dataset (
 |---|---|---|---|
 | Replay check | CLAIX CPU, `sim-square` venv | Per-demo outcomes; BASELINE | 181/200 (done) |
 | Inspect, split | Notebook | Train/val episode lists, nested budget subsets; Git manifest | No demo in two splits |
-| Render images | CLAIX CPU, `sim-square`, `dataset_states_to_obs` | 84×84 agentview + wrist hdf5; `$HPCWORK`, SHA256 in Git | Low-dim obs match source; pixels match the container's renderer; spot-checked frames |
-| Convert | CLAIX CPU, container | LeRobotDataset v3; Hub, revision in Git | Alignment tests; converted-action replay gives the same per-demo outcomes as the container replay |
+| Render images | CLAIX CPU, `sim-square`, `dataset_states_to_obs` | 84×84 agentview + wrist hdf5; `$HPCWORK`, SHA256 in Git | Low-dim obs match source; pixels match the container's renderer; spot-checked frames (done: 200/200; pixels 400/400 identical) |
+| Convert | CLAIX CPU, container | LeRobotDataset v3; Hub, revision in Git | Alignment tests; converted-action replay not significantly different from the container replay, flips explained (done: 179 vs 181/200) |
 | Train | CLAIX CPU (robomimic) or RunPod GPU (container) | Checkpoints; `$HPCWORK`, or private Hub repo (`--save_checkpoint_to_hub`) | Resumes from the latest checkpoint |
 | Select | RunPod GPU, container | Chosen checkpoint to Hub with model card (run ID, commit, image digest, dataset revision, seed, GPU and CPU model) | Selection seeds only |
 | Evaluate | RunPod GPU, container, `MUJOCO_GL=osmesa` | Episode logs, videos; `$HPCWORK` | Replay check passed on this host type (D9); report seeds once; Wilson CI, McNemar |

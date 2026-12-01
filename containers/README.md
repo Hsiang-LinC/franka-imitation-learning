@@ -24,7 +24,8 @@ never edit the lock by hand.
 CI (`.github/workflows/container.yml`) builds every pull request that touches the image and
 runs `smoke_check.py` inside it. Pushes to `main` also publish
 `ghcr.io/hsiang-linc/franka-il-lerobot-square`, and the job summary records the digest.
-Always refer to the image by that digest, not by a tag.
+Always refer to the image by that digest, not by a tag. Accepted image (#28, #16):
+`sha256:c15771e77b6332985f20a2f1f421cfa6700fce29d37ea739a8d6d7975316aa81` (`sha-21d051f`).
 
 Local build, from the repository root:
 

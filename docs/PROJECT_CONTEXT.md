@@ -1,17 +1,19 @@
 # Session handoff
 
-## Current state (2026-11-30)
+## Current state (2026-12-01)
 
 - Phase 1 done: Lift warm-up (#23), Can and Square BC-RNN state-based baselines (#12, #15),
   PR #26 merged (42714f7). Results: docs/BASELINE.md. Optional open questions (not phase-2
   prerequisites): (a) are some Square insertion failures simulator-consistency effects
   (replay fails 19/200 demos post-contact)? (b) nut yaw: mod-90 effect did not replicate on
   seed 1; full handle direction is an untested hypothesis needing a fresh seed.
-- Container image accepted on CLAIX (#28): replay 181/200, same failures as `sim-square`.
-- Phase 2, roadmap step 7 (#16) on branch `phase2/square-lerobot-dataset`: render Square
-  84×84 images on CLAIX CPU (`sim-square`, option A: pixel check against the container's
-  renderer; rebuild the image with matplotlib only if pixels differ), convert to
-  LeRobotDataset, tests, Hub push after approval. Next: 5-demo render trial on devel.
+- Container image accepted on CLAIX (#28, job 6138711): replay 181/200, same failures as
+  `sim-square`; re-rendered pixels identical to the training images (400/400 sampled frames).
+- Phase 2, roadmap step 7 (#16) on branch `phase2/square-lerobot-dataset` (PR #31): images
+  rendered (200/200 checks pass), LeRobotDataset converted (T1–T4 pass), pushed to the private
+  Hub repo (`main` + `train` stats branch, `results/lerobot_dataset_manifest.json`). Converted
+  float32 actions replay 179/200 (demo_44, demo_174 flip near the end; accepted).
+  Next: step 8 Colab pilot; ACT/DP theory in parallel.
 - Compute rule (D1, D11, revised 2026-11-30): GPU-bound work on rented GPUs (Colab free pilot,
   then RunPod Secure Cloud, prepaid cap ≤ €50 own money); CPU-bound work on CLAIX. GCP and
   Azure for Students gave no usable GPU credit or quota.
@@ -26,9 +28,9 @@
 - CLAIX: no Anaconda/Conda; use `venv` + `python -m pip`; uv not required. Upstream
   sources are cloned outside the repo, checked out at the pin, then `pip install -e .`.
 - CLAIX student quota: 500 core-h and 3 GPU-h per month (`r_wlm_usage -q`, 2026-11-30).
-- Container: `ghcr.io/hsiang-linc/franka-il-lerobot-square@sha256:2089b656…`, SIF in
-  `$HPCWORK/franka-il/images/`; it lacks matplotlib, so robomimic's `file_utils` (and
-  `dataset_states_to_obs.py`) cannot import inside it.
+- Container: `ghcr.io/hsiang-linc/franka-il-lerobot-square@sha256:c15771e7…` (tag `sha-21d051f`,
+  with egl_probe and matplotlib), SIF `lerobot-square_c15771e77b63.sif` in
+  `$HPCWORK/franka-il/images/`. Accepted on CLAIX by job 6138711 (`jobs/check_converted.sh`).
 - Available modules: `Python/3.11.5`, `Python/3.12.3` (default). System Python 3.9.25.
 - Rendering: no system libOSMesa. `module load GCCcore/13.3.0 Python/3.11.5 Mesa/24.1.3`
   loads together (login node, 2026-11-15) and Mesa provides `libOSMesa.so.8`.

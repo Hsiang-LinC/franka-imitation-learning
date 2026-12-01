@@ -7,7 +7,7 @@ Clone once to a CLAIX filesystem shared by the login and compute nodes. Submit w
 | Gymnasium, NumPy FK/IK, HDF5 inspection and dataset conversion | Mac or CLAIX CPU | Verify Python, storage and job limits |
 | MuJoCo simulation, demonstration playback, policy rollout and MP4 recording | CLAIX CPU | Verify the pinned robosuite environment and OSMesa/EGL rendering with one bounded episode |
 | BC-RNN low-dim training | CLAIX CPU | Trainer venv, validated on Lift (docs/BASELINE.md) |
-| Image rendering from recorded states | CLAIX CPU, `sim-square`, OSMesa | Low-dim obs match the source; pixels match the container's renderer (#16) |
+| Image rendering from recorded states | CLAIX CPU, `sim-square`, OSMesa | Low-dim obs match the source; pixels match the container's renderer (#16; 400/400 identical, job 6138711) |
 | GPU pilot (ACT, Diffusion Policy) | Colab free tier (T4) | Step time, peak memory and resume measured |
 | Image-based ACT, Diffusion Policy and SmolVLA training | RunPod Secure Cloud, one GPU type, container image (DECISIONS D9, D11) | Prepaid cap set; checkpoint resume and Hub upload verified on the pilot |
 | Evaluation of LeRobot checkpoints | Same GPU host, container image, `MUJOCO_GL=osmesa` | Square replay on that host consistent with `sim-square` (D9); 181/200 on CLAIX Apptainer (#28) |

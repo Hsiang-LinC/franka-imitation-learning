@@ -114,7 +114,7 @@ to ghcr.io; CLAIX and the GPU host pull it by digest. The existing venvs stay fo
 Every new evaluation host type repeats this replay check: physics outcomes can depend on the
 CPU (demo_188 succeeds on a Mac and fails on CLAIX, #28). Evaluation renders with
 `MUJOCO_GL=osmesa` on every host, so evaluation frames come from the same renderer type as the
-training images (pixel agreement is tested, #16).
+training images (pixel agreement tested on CLAIX: identical, #16).
 
 Phase 2 uses each method's paper settings, with action horizons expressed for Square's 20 Hz
 control rate (median demo 150 steps = 7.5 s). LeRobot 0.7.0 defaults differ: Diffusion
