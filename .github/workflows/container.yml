@@ -9,12 +9,14 @@ on:
     paths:
       - containers/lerobot-square/**
       - requirements/lerobot.txt
+      - requirements/lerobot-extra.txt
       - .github/workflows/container.yml
   push:
     branches: [main]
     paths:
       - containers/lerobot-square/**
       - requirements/lerobot.txt
+      - requirements/lerobot-extra.txt
       - .github/workflows/container.yml
   workflow_dispatch:
 
