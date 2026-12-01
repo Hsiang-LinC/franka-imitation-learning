@@ -45,7 +45,7 @@ Rough schedule: steps 2–5 about one week; 6–8 about two; 9 about two; 10 two
    round-trip and pairing per the protocol (#16). Rendering on CLAIX CPU (`sim-square`),
    with a pixel check against the container's renderer. Normalization: LeRobot 0.7.0 uses the
    dataset-wide `meta/stats.json` even when training on an episode subset (source read, not
-   run). Proposed (pending approval): each budget gets a Hub branch whose stats are aggregated from its training
+   run), so each budget gets a Hub branch whose stats are aggregated from its training
    episodes. The robosuite evaluation adapter for LeRobot policies belongs to #14.
 8. GPU setup (D11, #29): Colab pilot on the Square dataset (step time, peak memory, resume);
    RunPod Secure Cloud account with prepaid cap; replay check on the GPU host (D9); measure
