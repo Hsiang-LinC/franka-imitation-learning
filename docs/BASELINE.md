@@ -35,8 +35,10 @@ initial state and checks task success. Every demo is recorded as successful.
   the scene MJCF, so robosuite contributes only the controller and the success check.
 - Square on MuJoCo 3.2.3–3.2.7 is bit-identical (same failures, same max state error per
   demo). The first change is at 3.3.0.
-- Lift and Can improve with newer MuJoCo while Square degrades. The datasets record only
-  robosuite `env_version` 1.5.1, and robosuite 1.5.1 accepts any `mujoco>=3.2.3`, so the
+- Lift and Can improve with newer MuJoCo while Square degrades. The `low_dim_v15.hdf5` files
+  record only robosuite `env_version` 1.5.1 (Square `demo_v15.hdf5`, the raw states without
+  observations, records 1.5.0; observations regenerated from it on 1.5.1 match `low_dim_v15.hdf5`
+  within 4e-7, notebook 03), and robosuite 1.5.1 accepts any `mujoco>=3.2.3`, so the
   datasets were probably converted from the 2021 recordings with different MuJoCo versions.
   This is an inference; the MuJoCo version is not stored.
 - Square failures are post-contact. On 3.9.0: 20 jam on the peg, 10 succeed only after
