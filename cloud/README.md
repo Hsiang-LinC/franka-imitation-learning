@@ -16,11 +16,13 @@ private Hub model repo, then deletes its own pod. A watchdog deletes the pod aft
 
 1. RunPod account with 2FA. Create an API key with the least permissions that can create and
    delete pods. Save it on CLAIX without it entering shell history or chat:
-   `read -rs K && printf '%s\n' "$K" | runpodctl doctor; unset K`, then check with `runpodctl me`.
+   `read -rs "K?RunPod API key: " && printf %s "$K" | runpodctl doctor; unset K` (zsh; no trailing
+   newline after the key), then check with `runpodctl me`. The key is stored in
+   `~/.runpod/config.toml` (mode 600), and only after the API accepts it.
 2. On the Hub, create the private model repo `Hsiang-Lin/fil-runpod-smoke`. Create a fine-grained token:
    read on `Hsiang-Lin/square-ph-image84`, write on `Hsiang-Lin/fil-runpod-smoke`.
-3. In RunPod *Settings → Secrets*, store that token as `hf_token`. The pod reads it as
-   `HF_TOKEN={{ RUNPOD_SECRET_hf_token }}`.
+3. In RunPod *Settings → Secrets*, store that token as `HF_hub`. The pod reads it as
+   `HF_TOKEN={{ RUNPOD_SECRET_HF_hub }}`.
 4. Prepaid balance (at most €50 in total, D11). Each top-up needs explicit approval.
 
 ## Launch (each launch needs explicit approval)

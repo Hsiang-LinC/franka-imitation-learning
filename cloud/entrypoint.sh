@@ -23,7 +23,8 @@ DATASET=Hsiang-Lin/square-ph-image84
 log() { echo "[$(date -u +%H:%M:%S)] $*"; }
 
 delete_pod() {
-    # Pod-scoped key from RunPod. REST first, GraphQL as fallback; both outcomes are logged.
+    # Pod-scoped key from RunPod. REST v2 first (DELETE /v2/pods/{id}, 204 on success; v1 was
+    # retired 2026-11-15), GraphQL as fallback; both outcomes are logged.
     python3 - <<'PY'
 import json, os, urllib.request
 pod, key = os.environ.get("RUNPOD_POD_ID"), os.environ.get("RUNPOD_API_KEY")
@@ -31,7 +32,7 @@ if not (pod and key):
     print("delete_pod: RUNPOD_POD_ID or RUNPOD_API_KEY missing, cannot self-delete", flush=True)
     raise SystemExit(1)
 tries = [
-    ("rest", urllib.request.Request(f"https://rest.runpod.io/v1/pods/{pod}", method="DELETE",
+    ("rest-v2", urllib.request.Request(f"https://api.runpod.io/v2/pods/{pod}", method="DELETE",
                                     headers={"Authorization": f"Bearer {key}"})),
     ("graphql", urllib.request.Request(
         "https://api.runpod.io/graphql", method="POST",
