@@ -177,9 +177,12 @@ work is paid.
   maximum-runtime watchdog). Checkpoints use LeRobot's built-in `--save_checkpoint_to_hub`:
   every save uploads the full checkpoint, optimizer state included, to the run's Hub model
   repo, tagged by step, and resume downloads it back, so no network volume is needed.
-  `--policy.private=true` is mandatory: the upload defaults to a public repo. Hub private
-  storage quota versus checkpoint size (Diffusion Policy 3.3 GB, 5.6 GB with EMA) sets the save frequency;
-  pending check. On-demand pods, not spot.
+  `--policy.private=true` is mandatory: the upload defaults to a public repo. The Hub private
+  storage quota is 100 GB across all private repos (account settings, checked by the user
+  2026-12-02). A Diffusion Policy checkpoint with EMA is 5.6 GB (3.3 GB without), so the quota
+  holds about 18 of them: each run saves few checkpoints (save frequency fixed in #14).
+  Evaluation needs only `pretrained_model*/`; `training_state/` is needed only to resume.
+  Deleting files may not free quota while they remain in the repo history (unverified). On-demand pods, not spot.
 - **Monitoring:** pod status, cost and logs through `runpodctl` and the console; training
   metrics plus GPU/CPU load (logged every 10 s) through LeRobot's built-in Trackio, synced to
   a private Hugging Face Space.
@@ -209,7 +212,7 @@ better. Kept, because they decide credibility at low cost: one frozen evaluator 
 horizon (8 steps, D9); successes/trials with Wilson intervals; LeRobot DP checked against the
 Diffusion Policy paper's Square result as a pipeline check; success and failure clips. Dropped:
 matched training-budget units, power analyses and multi-seed significance tests for the
-headline table. Diffusion Policy keeps its paper settings, which were tuned on robomimic. ACT's
+headline table. Diffusion Policy keeps its paper settings, which were tuned on robomimic, including EMA weights. ACT's
 paper settings come from ALOHA at 50 Hz, so ACT also gets a small pre-registered sweep over
 chunk length, `kl_weight` and learning rate (about 6 settings), chosen on selection resets and
 evaluated once on report resets; the sweep and its outcome are part of the write-up.
