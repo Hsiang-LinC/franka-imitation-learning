@@ -18,6 +18,8 @@ checked in notebook 04 §7).
 `dataloader_throughput.sh` + `.py` (container, offline: LeRobot data-loading samples/s and RSS/PSS per
 `num_workers` for ACT and DP on CPU, to `results/dataloader_throughput.json`; sizes RunPod workers, #29;
 job 6153417: ~450 DP and ~860 ACT samples/s per worker; 4090 pods need 2 DP workers).
+`inference_timing.sh` + `.py` (container: DP/ACT chunk inference per thread count and batch, Square `env.step`
+with and without 84×84 rendering, to `results/inference_timing.json`; evaluation stays on CLAIX, D1; job 6162902).
 `compare_replay.py REF CAND` pairs two `replay_check.py` reports per demo (exact McNemar, flip-rate
 bound, always-fail check); container acceptance (D9, #28): job 6002369 vs 5929426.
 Jobs invoke upstream training/replay/rollout entry points with an explicit environment,

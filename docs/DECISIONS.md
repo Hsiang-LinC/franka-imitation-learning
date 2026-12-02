@@ -3,7 +3,7 @@
 Current decisions only. Superseded options (an earlier Isaac Lab/Isaac Sim route,
 exercise-first ordering, optional BC-RNN) are kept in Git history.
 
-## D1 · Simulator, task and compute split (revised 2026-11-30)
+## D1 · Simulator, task and compute split (revised 2026-12-02)
 
 Current stack: robosuite v1.5.x + MuJoCo 3.x + robomimic v0.5+, with robomimic's
 v1.5 Franka datasets. Task ladder: Lift (warm-up) → Can → **Square** (main task);
@@ -17,9 +17,15 @@ MuJoCo needs no RTX GPU (unlike Isaac Sim): physics runs on CPU and rendering us
 OpenGL via OSMesa (CPU) or EGL. Rule: work that a GPU speeds up substantially runs on
 **rented GPUs** (D11); CPU-bound work stays on **CLAIX CPU**. CLAIX CPU runs replay, image
 rendering, dataset conversion, low-dim training and analysis. Rented GPUs run image-based and
-VLA training and the evaluation of LeRobot policies (Diffusion Policy and VLA inference is
-GPU-bound; the simulator runs on the same host's CPU). CLAIX GPUs are used only for short
-checks. Reasons: BC-RNN low-dim Lift trains at ≈5.5 s/epoch on CPU and does not speed up
+VLA training. Evaluation of all policies runs on CLAIX CPU in the accepted container, so no
+new host needs a D9 replay check. Measured (job 6162902, Xeon 8468, `results/inference_timing.json`):
+one Diffusion Policy chunk (DDPM, 100 steps) takes 3.9 s with 4 threads (memory-bandwidth
+bound; 16 stacked environments take 19 s, 3.3× the throughput); ACT takes 15 ms; a Square
+`env.step` takes 11 ms without and 110 ms with 84×84 two-camera OSMesa rendering. A GPU would
+speed up only inference, while rendering stays on the CPU, and phase-2 evaluation is estimated
+at under 5% of the CLAIX core-hours. Evaluation runs 4 threads per process and parallel
+processes, not more threads: 8 threads were unstable on a shared node and gain little on
+bandwidth-bound inference. CLAIX GPUs are used only for short checks. Reasons: BC-RNN low-dim Lift trains at ≈5.5 s/epoch on CPU and does not speed up
 beyond ~2 cores (docs/BASELINE.md), so a full 2000-epoch run costs ≈13 core-h; the student
 CLAIX GPU quota is 3 GPU-h/month (`r_wlm_usage -q`, 2026-11-30). RWTH computing-time
 projects are not pursued for now.
@@ -116,7 +122,7 @@ CPU (demo_188 succeeds on a Mac and fails on CLAIX, #28). Evaluation renders wit
 `MUJOCO_GL=osmesa` on every host, so evaluation frames come from the same renderer type as the
 training images (pixel agreement tested on CLAIX: identical, #16).
 
-Phase 2 uses each method's paper settings, with action horizons expressed for Square's 20 Hz
+Phase 2 starts from each method's paper settings (ACT also gets the small sweep of D13), with action horizons expressed for Square's 20 Hz
 control rate (median demo 150 steps = 7.5 s). LeRobot 0.7.0 defaults differ: Diffusion
 Policy 2/64/32 (observation/prediction/executed steps, tuned on PushT) and ACT chunk 100,
 executed 100 (5 s, two thirds of a demo). A different executed horizon changes closed-loop
@@ -155,8 +161,9 @@ work is paid.
 
 - **Pilot: Colab free tier (T4, 16 GB).** Short ACT and Diffusion Policy runs measure step
   time, peak GPU memory and resume from a checkpoint. Not for the sweeps: sessions end
-  unpredictably and a T4 is roughly 5–8× slower than an RTX 4090 (estimate).
-- **Training and LeRobot evaluation: RunPod Secure Cloud.** It holds a SOC 2 Type II
+  unpredictably. Measured on an RTX 4090 smoke pod: DP steps 4.2× and ACT steps 1.2× faster than
+  the T4 (ACT at batch 8 is overhead-bound), #29.
+- **Training: RunPod Secure Cloud** (evaluation runs on CLAIX, D1). It holds a SOC 2 Type II
   attestation and runs on dedicated machines in certified data centres. Community Cloud and
   Vast.ai (individual hosts, contractual protection only) are rejected. One GPU type for all
   runs, so hardware is not a confound: A40 48 GB (also fits the optional pi0 arm) or
@@ -171,7 +178,7 @@ work is paid.
   every save uploads the full checkpoint, optimizer state included, to the run's Hub model
   repo, tagged by step, and resume downloads it back, so no network volume is needed.
   `--policy.private=true` is mandatory: the upload defaults to a public repo. Hub private
-  storage quota versus checkpoint size (Diffusion Policy ≈ 3 GB) sets the save frequency;
+  storage quota versus checkpoint size (Diffusion Policy 3.3 GB, 5.6 GB with EMA) sets the save frequency;
   pending check. On-demand pods, not spot.
 - **Monitoring:** pod status, cost and logs through `runpodctl` and the console; training
   metrics plus GPU/CPU load (logged every 10 s) through LeRobot's built-in Trackio, synced to
@@ -192,3 +199,23 @@ Analysis notebooks are the single source. Quarto renders them to a GitHub Pages 
 page with figures and clips. The README carries a headline clip, the results table and
 links. Videos are hosted as release or Hub assets, not in notebook outputs. This follows
 the paper-plus-project-page convention of the Diffusion Policy and ACT papers.
+
+## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
+
+The project shows a working progression BC-RNN → ACT → Diffusion Policy → VLA on one task and
+one evaluator, with honest numbers and failure analysis. It does not set out to prove one method
+better. Kept, because they decide credibility at low cost: one frozen evaluator for every policy
+(same resets, episode count and success predicate); the same inputs, data split and executed
+horizon (8 steps, D9); successes/trials with Wilson intervals; LeRobot DP checked against the
+Diffusion Policy paper's Square result as a pipeline check; success and failure clips. Dropped:
+matched training-budget units, power analyses and multi-seed significance tests for the
+headline table. Diffusion Policy keeps its paper settings, which were tuned on robomimic. ACT's
+paper settings come from ALOHA at 50 Hz, so ACT also gets a small pre-registered sweep over
+chunk length, `kl_weight` and learning rate (about 6 settings), chosen on selection resets and
+evaluated once on report resets; the sweep and its outcome are part of the write-up.
+
+Diffusion Policy is also evaluated with a DDIM sampler (10 steps) on the same checkpoint and
+the same report resets as its DDPM headline (100 steps). Both samplers use the same trained
+model, so this is a paired comparison of sampling quality against inference time (3.9 s vs
+0.3 s per chunk on CLAIX); whether LeRobot accepts the sampler override at load time is
+checked in #14.
