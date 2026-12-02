@@ -18,6 +18,7 @@ Numbered in reading order; one purpose per notebook.
 | 01_can_square_data | A | Can and Square ph datasets → object/action/length inspection, `results/data_manifest.json` |
 | 02_bc_rnn_baseline | A | Can and Square paired eval results → checkpoint selection, report-seed success, failure clips |
 | 03_square_image_data | A | Square ph `demo_v15`/`low_dim_v15`, one demo rendered live (kernel `franka sim-square (OSMesa)`) → orientation, low-dim agreement, render time, 84×84 insertion visibility |
+| 04_policy_architectures | A | LeRobot 0.7.0 ACT/DP config defaults + #14 settings (no data) → vector diagrams of data flow, tensor shapes and execution windows |
 | Minimal diffusion policy (paused, D9) | B | Low-dim Lift data → own DP, compared with upstream |
 | Minimal action chunking (ACT-style, paused) | B | Same data → own chunking policy, compared with upstream |
 | Later: method comparison, sweeps | A | Frozen evaluator results → figures |
