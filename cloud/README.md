@@ -9,6 +9,7 @@ private Hub model repo, then deletes its own pod. A watchdog deletes the pod aft
 | File | Use |
 |---|---|
 | `entrypoint.sh` | `probe` (CPU pod, no training) and `smoke` (GPU pod, short ACT/DP runs) |
+| `watch_pod.sh` | Read-only monitor: pod status until it is gone, and a filtered log stream |
 | `probe.env.json`, `smoke.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
 | `colab_pilot.ipynb` | Colab T4 pilot (done; `results/colab_pilot.json`) |
 
@@ -47,9 +48,26 @@ runpodctl pod create --name fil-smoke --gpu-id "NVIDIA GeForce RTX 4090" --cloud
   --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
 ```
 
-Watch the pod with `runpodctl pod list` and `runpodctl pod get <id>`. If it is still listed after
-`FIL_MAX_SECONDS`, delete it with `runpodctl pod delete <id>`. If self-deletion fails, the entrypoint
-sleeps so the pod can be inspected.
+## Monitor
+
+Use [`watch_pod.sh`](watch_pod.sh) instead of new polling scripts. It is read-only and prints
+one line per event, so it works in a terminal and as an agent background monitor, where each line
+becomes one notification. Run both modes in parallel after `pod create`:
+
+```bash
+cloud/watch_pod.sh status <pod-id> [max-min]  # state on change every 30 s; exits when the pod is gone
+                                              # (prints account spend/hr) or with TIMEOUT after max-min
+cloud/watch_pod.sh logs <pod-id>              # entrypoint output plus container start/stop/errors;
+                                              # pull progress and training step lines filtered out
+```
+
+Afterwards, `runpodctl me` should show `currentSpendPerHr` 0. If `status` ends with TIMEOUT, or the
+pod is still listed after `FIL_MAX_SECONDS`, delete it with `runpodctl pod delete <id>`. If
+self-deletion fails, the entrypoint sleeps so the pod can be inspected. For raw logs, run
+`runpodctl pod logs <id> [--follow]` (JSON lines; `source` is `container` or `system`).
+
+Measured on the CPU probe (2026-12-02): the 4.7 GB image pulls in about 5.5 min. The pod-scoped
+`RUNPOD_API_KEY` is injected into custom images, and self-deletion via REST v2 returns 204.
 
 The report lands in `Hsiang-Lin/fil-runpod-smoke` under `runpod/<mode>-<pod id>/`. It contains the
 entrypoint log, `env.json` (RunPod variable names only, never values), training logs, GPU and CPU

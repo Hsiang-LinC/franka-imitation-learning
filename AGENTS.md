@@ -74,6 +74,8 @@ under action replay first, newer version on ties; robomimic stays shared.
 Verify action playback before training. Use CLAIX CPU jobs for simulation and low-dim
 training, H100 jobs for image-based training (docs/DECISIONS.md D1). GPU interactive display is an optional, separately verified workflow.
 Obtain explicit approval before paid cloud GPU provisioning or spend.
+Watch RunPod pods with `cloud/watch_pod.sh` (`status` and `logs` modes, one line per event; run
+both as background monitors) instead of writing new polling scripts; see cloud/README.md.
 
 Record commands, commits, versions, seeds, artifact checksums and actual outcomes.
 Mark unrun checks pending. Keep datasets, credentials, university connection details,
