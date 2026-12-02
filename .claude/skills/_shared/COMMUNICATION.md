@@ -26,6 +26,20 @@ reply without saying where it comes from.
 8. **Polish the user's text** when asked or when it goes into the repo: fix grammar, remove
    overclaims (e.g. "proves", "better" without a paired test), keep their meaning.
 
+## Notebook whiteboard
+
+For lessons, analyses and any multi-step work, the relevant notebook is the shared whiteboard;
+chat is not where status lives.
+
+- **Status board**: a markdown cell right after the notebook header, dated, with
+  Done / In progress / Next (ordered) / For the user / To discuss / Pending (unverified).
+  Move items as they land; for each open item say what closes it (job ID, decision, issue).
+- **Sections** open with what they do and what to look at.
+- **Predictions**: the prompt goes in a cell before the result cell; the user answers below it.
+- **Chat replies** stay short: which cells changed, what needs the user, the one open decision.
+- The board is a working view, not the record: verified evidence still goes to the issue,
+  facts and decisions to `docs/` (link, do not copy). Strip outputs before committing.
+
 ## Never
 
 - Claim a result that is not in the output; call loss improvement task improvement.

@@ -20,6 +20,8 @@ The user is the learner and main implementer. Explain purpose, inputs, outputs a
 success checks before each hands-on step. Discuss workflow and scope before creating
 new abstractions. Do not jump from planning to installing or training without a user
 request to proceed. Carry out explicitly requested repository maintenance normally.
+Track progress on the notebook in use, not in chat: a status board at its top plus
+per-section intent (`.claude/skills/_shared/COMMUNICATION.md`, "Notebook whiteboard").
 
 ## Agent skills
 
