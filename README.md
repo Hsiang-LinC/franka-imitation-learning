@@ -1,16 +1,16 @@
 # Franka Imitation Learning
 
 Hands-on imitation learning on simulated Franka Panda manipulation (robosuite + MuJoCo,
-robomimic data: Lift → Can → Square). Reproduce a BC-RNN baseline, compare ACT and Diffusion Policy
-under matched conditions, then study demonstration budget and action execution horizon.
+robomimic data: Lift → Can → Square). Reproduce a BC-RNN baseline, then ACT and Diffusion
+Policy on the same evaluator, then demonstration budget, action execution horizon and a VLA.
 Progress is measured by closed-loop task success, not training loss.
 
 ## Plan
 
 1. **Baseline:** Lift warm-up, then BC-RNN on Square: replay, train, reload,
    evaluate with metrics and video.
-2. **Method comparison:** ACT and Diffusion Policy with matched data, observations,
-   actions and a frozen evaluator.
+2. **ACT and Diffusion Policy:** same data, observations, executed horizon and frozen
+   evaluator; DP with its paper settings, ACT with a small hyperparameter sweep (D13).
 3. **Controlled improvements:** one-factor sweeps, failure analysis, reproducible report.
 
 Two tracks run side by side: upstream code (robomimic) produces reported

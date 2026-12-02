@@ -7,9 +7,9 @@
 **Evaluation.** Use development rollouts for phase 1; freeze separate development and held-out ID/OOD reset lists in phase 2 (legacy M6). Define the OOD shift, episode horizon, stack success predicate and failure categories before running the headline evaluation. Run policies on identical test seeds and record per-episode success, failure mode, steps and duration, plus policy inference latency measured on the same hardware. Use the same protocol for all policies. Statistical rules (rationale: `notebooks/00b_lift_eval_analysis.ipynb` §4):
 
 1. Selection seeds choose checkpoints and hyperparameters. Report seeds evaluate only the final chosen setting, once; a seed set used for any choice becomes a selection set.
-2. Report successes/trials with a Wilson 95% interval. Compare policies on the same reset seeds with an exact McNemar test on discordant episodes; overlapping intervals are not a test.
-3. Fix the episode count before the run from a power analysis that states the smallest difference to detect. Exact McNemar needs at least 6 one-sided discordant episodes for p < 0.05. Separating 98% from 100% needs about 500 episodes; 90% from 98% needs about 100–200.
-4. Do not compare methods on tasks where they are near 100%; pick tasks or demo budgets with mid-range success.
+2. Report successes/trials with a Wilson 95% interval. When comparing policies, use the same reset seeds and an exact McNemar test on discordant episodes; overlapping intervals are not a test.
+3. Fix the episode count before the run. The headline table states trials and intervals and does not claim a method difference (D13); a claimed difference needs a power analysis first (exact McNemar needs at least 6 one-sided discordant episodes for p < 0.05; 90% vs 98% needs about 100–200 episodes).
+4. Where methods are near 100%, describe failure modes instead of ranking them.
 
 **Run record.** Save run ID, commit, dependency versions, hardware, dataset/manifest, config, training seed, checkpoint checksum, evaluation manifest, episode logs, metrics, runtime and cost. Store links in the experiment issue. Record failures such as missed grasp, dropped cube, unstable placement and timeout.
 

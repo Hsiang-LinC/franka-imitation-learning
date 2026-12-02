@@ -3,12 +3,14 @@
 ## Goal and teaching workflow
 
 Build an end-to-end imitation-learning project on fixed simulated Franka manipulation
-(robomimic Lift → Can → Square; docs/DECISIONS.md D1). Study how policy methods, demonstration budgets and action execution settings
-affect closed-loop task performance. The robot stays fixed; the learned policy and
-its execution settings are the experimental variables.
+(robomimic Lift → Can → Square; docs/DECISIONS.md D1). Show a working progression of policy
+methods (BC-RNN → ACT → Diffusion Policy → VLA) on one task and evaluator, and how demonstration
+budgets and action execution settings affect closed-loop success. It is a portfolio with honest
+numbers, not a benchmark paper: keep comparisons light (D13). The robot stays fixed; the
+learned policy and its execution settings are the experimental variables.
 
-Follow three phases: (1) upstream BC-RNN baseline, (2) matched ACT and Diffusion Policy
-comparison, (3) controlled improvements and portfolio. BC-RNN is required for phase 1;
+Follow three phases: (1) upstream BC-RNN baseline, (2) ACT and Diffusion Policy
+on the shared evaluator (D13), (3) controlled improvements and portfolio. BC-RNN is required for phase 1;
 start phase 1 with a robomimic Lift warm-up on the same pins (docs/DECISIONS.md D4).
 Gymnasium and FK/IK exercises are optional supporting lessons, not entry gates.
 
