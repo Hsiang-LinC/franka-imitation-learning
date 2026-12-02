@@ -1,6 +1,6 @@
 # Compute plan
 
-Clone once to a CLAIX filesystem shared by the login and compute nodes. Submit workloads from the login node through Slurm. Store datasets, checkpoints, videos and logs in approved shared storage outside Git. Record quota and retention rules before choosing locations.
+Clone once to a CLAIX filesystem shared by the login and compute nodes. Submit workloads from the login node through Slurm; short checks of at most 15 minutes may run on the login node. Store datasets, checkpoints, videos and logs in approved shared storage outside Git. Record quota and retention rules before choosing locations.
 
 | Workload | Preferred compute | Preflight |
 |---|---|---|
