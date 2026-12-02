@@ -12,6 +12,9 @@ upstream `dataset_states_to_obs.py`, then low-dim agreement with `low_dim_v15.hd
 in notebook 03; full run job 6124658: 200/200 pass, #16).
 `convert_lerobot.sh [N]` (container: `src/franka_il/lerobot_convert.py` to LeRobotDataset v3 with PNG images,
 `tests/test_lerobot_dataset.py` T1–T4, `train`-budget stats; job 6124874, 4 passed, #16).
+`policy_shapes.sh` + `policy_shapes.py` (container: real module shapes, call counts and parameter counts of
+LeRobot ACT and DP for the Square features, plus config defaults, to `results/policy_shapes.json`; job 6147130,
+checked in notebook 04 §7).
 `compare_replay.py REF CAND` pairs two `replay_check.py` reports per demo (exact McNemar, flip-rate
 bound, always-fail check); container acceptance (D9, #28): job 6002369 vs 5929426.
 Jobs invoke upstream training/replay/rollout entry points with an explicit environment,
