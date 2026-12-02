@@ -1,27 +1,32 @@
 # Session handoff
 
-## Current state (2026-12-01)
+## Current state (2026-12-03)
 
-- Phase 1 done: Lift warm-up (#23), Can and Square BC-RNN state-based baselines (#12, #15),
-  PR #26 merged (42714f7). Results: docs/BASELINE.md. Optional open questions (not phase-2
-  prerequisites): (a) are some Square insertion failures simulator-consistency effects
-  (replay fails 19/200 demos post-contact)? (b) nut yaw: mod-90 effect did not replicate on
-  seed 1; full handle direction is an untested hypothesis needing a fresh seed.
-- Container image accepted on CLAIX (#28, job 6138711): replay 181/200, same failures as
-  `sim-square`; re-rendered pixels identical to the training images (400/400 sampled frames).
-- Phase 2, roadmap step 7 (#16) on branch `phase2/square-lerobot-dataset` (PR #31): images
-  rendered (200/200 checks pass), LeRobotDataset converted (T1–T4 pass), pushed to the private
-  Hub repo (`main` + `train` stats branch, `results/lerobot_dataset_manifest.json`). Converted
-  float32 actions replay 179/200 (demo_44, demo_174 flip near the end; accepted).
-  Next: step 8 Colab pilot; ACT/DP theory in parallel.
-- Compute rule (D1, D11, revised 2026-11-30): GPU-bound work on rented GPUs (Colab free pilot,
-  then RunPod Secure Cloud, prepaid cap ≤ €50 own money); CPU-bound work on CLAIX. GCP and
-  Azure for Students gave no usable GPU credit or quota.
-- Action horizons: LeRobot defaults differ from the papers; the aligned proposal (both execute
-  8 steps) is frozen with the benchmark (D9, #14).
-- Teaching mode: Claude writes the code; the user decides designs, predicts results before
-  seeing them, runs CLAIX jobs and approves every spend and publication.
-- Track B (D5) paused until after phase 2. ACT, DP and SmolVLA come from LeRobot 0.7.0 (D9).
+- **Where we are:** phase 2, roadmap step 9, #14 (evaluation protocol + rollout adapter), on
+  branch `phase2/act-dp-theory`. Step 8 (#29, GPU setup) is done except a small entrypoint
+  fix (`cpu.csv` per process).
+- **Framing (D13):** a portfolio showing BC-RNN → ACT → Diffusion Policy → VLA on one
+  evaluator; light comparison, no method ranking. DP uses the official paper config; ACT gets
+  a small sweep.
+- **Compute (D1, D11):** RunPod RTX 4090 Secure Cloud for training only (smoke passed,
+  `results/runpod_smoke.json`); all evaluation on CLAIX CPU in the accepted container
+  (`results/inference_timing.json`: DP chunk 3.9 s, ACT 15 ms, rendered env step 110 ms).
+  Hub private quota 100 GB (about 18 DP+EMA checkpoints).
+- **#14 design card (D14, draft):** items 1–4 agreed (question; resets = phase-1 seed 0
+  selection / seed 1 report, 50 each, no OOD; horizon 400 + automatic failure classes;
+  DP official encoder settings and 200k-step budget with an extension rule, ACT 100k).
+- **Next, in order:**
+  1. Design card item 5: ACT sweep values (chunk length, `kl_weight`, lr; about 6 settings).
+  2. Item 6: training seeds and final cost table; then paste the full card into #14 and
+     update the #14 issue body (still says "matched comparison" and lists OOD).
+  3. Implement the rollout adapter in `src/franka_il/` with tests: phase-1 initial-state
+     hashes reproduced, one bounded rollout per policy, saved states re-render a clip, DDIM
+     override accepted at load time.
+- **Teaching mode:** the agent writes code; the user decides designs, may predict results
+  before seeing them, and approves every spend and publication. Reply format:
+  `.claude/skills/_shared/COMMUNICATION.md` ("Reply structure").
+- Phase 1 results: docs/BASELINE.md (Square BC-RNN state-only report 37/50). Container
+  accepted on CLAIX (#28). Track B (D5) paused until after phase 2.
 
 ## Environment facts
 

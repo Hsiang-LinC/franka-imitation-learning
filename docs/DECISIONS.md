@@ -222,3 +222,37 @@ the same report resets as its DDPM headline (100 steps). Both samplers use the s
 model, so this is a paired comparison of sampling quality against inference time (3.9 s vs
 0.3 s per chunk on CLAIX); whether LeRobot accepts the sampler override at load time is
 checked in #14.
+
+## D14 · Phase-2 evaluation protocol and training budget (draft 2026-12-03, #14)
+
+Agreed with the user, item by item; frozen together with the rollout adapter in #14.
+
+- **Question:** what success rate and failure modes LeRobot ACT and Diffusion Policy reach on
+  Square, trained on the 180 ph train demos (RGB + proprioception), under one frozen
+  evaluator. Each method is implemented and validated; no ranking (D13).
+- **Resets:** phase-1 seed 0 (50 episodes) selects checkpoints and ACT settings; phase-1
+  seed 1 (50 episodes) is the report set, used once per final setting (DDIM included). Same
+  starts as BC-RNN (74% on seed 1, docs/BASELINE.md), so failures can be paired per start.
+  The adapter must reproduce the phase-1 initial-state hashes (robosuite 1.5.1 NutAssembly:
+  seed `np.random` after building the env). No OOD list in phase 2.
+- **Episode:** horizon 400 steps (20 s), stop on success; robosuite `_check_success()`.
+  Failures are classified automatically from simulator state (`grasp_miss`, `drop`,
+  `on_peg_top`, `wedged`, `other`; thresholds measured on demo trajectories and frozen before
+  evaluation), and sampled clips are checked by eye.
+- **Diffusion Policy settings** follow the official Square image config
+  (`diffusion-policy.cs.columbia.edu/data/experiments/image/square_ph/diffusion_policy_cnn`),
+  not LeRobot 0.7.0 defaults: ResNet18 from scratch (`pretrained_backbone_weights=None`),
+  GroupNorm (`use_group_norm=True`; the official config notes EMA fails with BatchNorm),
+  random 76×76 crop of the 84×84 images, EMA, DDPM 100 steps. Known difference: the official
+  run uses absolute actions (`image_abs.hdf5`); our dataset uses delta OSC actions, so the
+  paper number (about 0.9) is a reference, not a strict reproduction target.
+- **Training budget:** DP 200k steps, checkpoint every 40k. The official logs (3 seeds,
+  about 1.43M steps each) reach 0.86 at 22–45k steps and plateau at 0.91–0.92 from about
+  135k steps, so 200k (their epoch ≈ 445) is past the plateau onset. Pre-registered
+  extension: if the last checkpoint is the best on seed 0 and beats the previous one by ≥ 3
+  successes, resume from the Hub to 400k. ACT 100k steps, checkpoint every 20k (the ACT
+  paper's 2000 epochs sample one timestep per episode: 2000 × 180 / 8 = 45k steps; its README
+  suggests ≥ 5000 epochs for harder data). Checkpoint selection: most successes on seed 0,
+  ties to the later checkpoint. Estimated cost about $18 (≈ $23 with the DP extension).
+- **Open:** ACT sweep values (chunk length, `kl_weight`, learning rate; about 6 settings),
+  training seeds, and the final cost table.

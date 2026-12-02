@@ -24,6 +24,9 @@ new abstractions. Do not jump from planning to installing or training without a 
 request to proceed. Carry out explicitly requested repository maintenance normally.
 Track progress on the notebook in use, not in chat: a status board at its top plus
 per-section intent (`.claude/skills/_shared/COMMUNICATION.md`, "Notebook whiteboard").
+Every agent (Claude, Codex or other) follows `.claude/skills/_shared/COMMUNICATION.md` for
+every reply: answer first, one decision at a time, and end with a wrap-up of what was just
+done, the single next action and the one decision needed ("Reply structure").
 
 ## Agent skills
 

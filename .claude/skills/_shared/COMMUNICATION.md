@@ -26,6 +26,35 @@ reply without saying where it comes from.
 8. **Polish the user's text** when asked or when it goes into the repo: fix grammar, remove
    overclaims (e.g. "proves", "better" without a paired test), keep their meaning.
 
+## Reply structure (user preference, 2026-12-03)
+
+The user wants a clear direction, not a wall of information. Information is welcome, but every
+reply that is longer than a few lines ends with a short wrap-up. Use this skeleton (headings
+in the user's language):
+
+1. **Answer** — one or two sentences: the answer, status or conclusion.
+2. **Details** — only what supports the answer: a table, the numbers with their labels
+   (`verified` / `estimate` / `pending`), sources. Skip if the answer is enough.
+3. **Wrap-up** — always, as a short list:
+   - **Just done:** what was changed, run or found (files, job IDs, commits, issue comments).
+   - **Now:** the single next action and who does it (agent or user).
+   - **Your decision:** exactly one question, with the recommended option first and the
+     trade-off in one line. Omit only if nothing needs the user.
+
+Rules that make this work:
+- Never end on open-ended options without a recommendation.
+- If the user asks several questions, answer each briefly, then give one wrap-up.
+- Check facts at the source before answering (official configs, released logs, upstream
+  code, our result JSONs); say so when an answer comes from memory and is unverified. Example:
+  the DP training budget was set from the official Square config and its released training
+  logs, not from the paper's headline number.
+- When the user changes direction (e.g. "portfolio, not a benchmark", D13), restate the new
+  direction in one line, update `docs/` and continue from there; do not keep arguing the old
+  framing.
+- Long design work (e.g. a design card) goes one item at a time: show what is already fixed by
+  `docs/` (table with sources), list the remaining items in order, then discuss only the
+  current item and end with its decision.
+
 ## Notebook whiteboard
 
 For lessons, analyses and any multi-step work, the relevant notebook is the shared whiteboard;

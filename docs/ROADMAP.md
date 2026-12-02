@@ -12,6 +12,8 @@ phases below define the order. Live status:
 | 2 · ACT vs Diffusion Policy | M6 frozen benchmark #14; M7 data #16, ACT #17, Diffusion #21 | Both methods evaluated on Square with the same RGB + proprioception inputs (D7), data, executed horizon and held-out resets; DP checked against its paper's Square result; ACT sweep reported (D13) |
 | 3 · Improvements + portfolio | M8 ablations #18, analysis #19; pretrained VLA PEFT #22 (D8); M9 portfolio #20 | Data-budget sweep that includes a PEFT-fine-tuned pretrained VLA, execution-horizon sweep, both with uncertainty; failure analysis, reproducible report and videos |
 
+Phase-3 candidates, to be decided after phase 2: OOD evaluation (initial poses outside the demo range, visual perturbation, mid-episode pushes for recovery; no new demos needed), RL fine-tuning of Diffusion Policy with robosuite's shaped reward (DPPO-style), absolute vs delta actions for DP.
+
 Optional: M1 Gymnasium #3–4, M2 FK/IK #5–7. Stretch after the portfolio: LIBERO (D8).
 
 ## Phase 1 order
