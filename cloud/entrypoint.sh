@@ -9,15 +9,24 @@
 #   smoke  GPU pod: short ACT and DP runs (step time, data wait, GPU/CPU load), ACT checkpoint
 #          upload to the Hub and resume from it, DP and DP+EMA checkpoint file listings.
 #   act    GPU pod: three concurrent ACT runs with private Hub checkpoints.
+#   dp     GPU pod: one Diffusion Policy run (official Square image settings, EMA) with private
+#          Hub checkpoints.
 #
 # Environment (set in cloud/*.env.json):
 #   FIL_MODE, FIL_REF (repo commit), FIL_HUB_REPO (private report repo),
 #   FIL_MAX_SECONDS, HF_TOKEN (RunPod secret); smoke also FIL_WORKERS_ACT, FIL_WORKERS_DP.
-#   act also FIL_WORKERS_ACT, FIL_ACT_REPO_PREFIX, FIL_TRACKIO_SPACE.
+#   act also FIL_WORKERS_ACT, FIL_ACT_REPO_PREFIX, FIL_TRACKIO_BUCKET (private HF Bucket for
+#   live Trackio snapshots) and optionally FIL_SYNC_SECONDS (snapshot interval, default 60).
+#   dp also FIL_WORKERS_DP, FIL_DP_REPO (private checkpoint repo), FIL_TRACKIO_BUCKET and
+#   optionally FIL_SYNC_SECONDS.
 # RunPod sets RUNPOD_POD_ID and RUNPOD_API_KEY (pod-scoped) itself.
 set -uo pipefail
 
 OUT=/root/fil/out
+TRACKIO_LIVE=/root/fil/trackio  # live Trackio data of all runs of the pod; consistent snapshots go to $OUT/trackio
+SYNC_PIDFILE=/root/fil/trackio_sync.pid
+# Latest snapshot only, one prefix per pod (act and dp modes).
+TRACKIO_DEST=${FIL_TRACKIO_BUCKET:+hf://buckets/$FIL_TRACKIO_BUCKET/runs/${RUNPOD_POD_ID:-nopod}/trackio}
 mkdir -p "$OUT"
 exec > >(tee -a "$OUT/entrypoint.log") 2>&1
 RAW="https://raw.githubusercontent.com/Hsiang-LinC/franka-imitation-learning/${FIL_REF}"
@@ -73,30 +82,115 @@ print(f"report uploaded to {repo}/runpod/{mode}-{pod}", flush=True)
 PY
 }
 
-finish() {
-    local code=$?
-    log "finishing (exit code $code)"
-    [[ -n "${MON_PIDS:-}" ]] && kill $MON_PIDS 2>/dev/null
-    upload_report || log "upload_report failed"
-    if delete_pod; then
-        kill "$WATCHDOG_PID" 2>/dev/null || true
-    else
-        log "self-delete failed; sleeping so the pod can be inspected and deleted by hand"
-        sleep infinity
-    fi
+snapshot_trackio() {  # snapshot_trackio <live dir> <snapshot dir>
+    # SQLite backup API: a consistent copy of each WAL-mode database while trainers write to it,
+    # converted to a single file and replaced atomically, so a sync never sees a partial file.
+    timeout 60 python3 - "$1" "$2" <<'PY'
+import os, sqlite3, sys
+from pathlib import Path
+
+live, snapshots = map(Path, sys.argv[1:])
+databases = sorted(live.glob("*.db"))
+if not databases:
+    raise SystemExit(f"no Trackio database in {live} yet")
+snapshots.mkdir(parents=True, exist_ok=True)
+for database in databases:
+    tmp = snapshots.parent / f".{snapshots.name}-{database.name}.{os.getpid()}.tmp"
+    source = sqlite3.connect(database, timeout=30)
+    target = sqlite3.connect(tmp)
+    try:
+        source.backup(target)
+        target.execute("PRAGMA journal_mode=DELETE")
+        check = target.execute("PRAGMA quick_check").fetchone()[0]
+    finally:
+        target.close()
+        source.close()
+    if check != "ok":
+        tmp.unlink()
+        raise SystemExit(f"snapshot of {database.name} failed quick_check: {check}")
+    os.replace(tmp, snapshots / database.name)
+PY
 }
-# Hard stop: delete the pod after FIL_MAX_SECONDS even if a step hangs.
-: "${FIL_MAX_SECONDS:?}"
-(
-    sleep "$FIL_MAX_SECONDS" &
-    timer=$!
-    trap 'kill "$timer" 2>/dev/null; exit 0' TERM
-    wait "$timer" || exit
-    log "watchdog: ${FIL_MAX_SECONDS}s reached"
-    delete_pod
-) &
-WATCHDOG_PID=$!
-trap finish EXIT
+
+sync_trackio() {  # snapshot, then sync the snapshot dir to the bucket; output in trackio_sync.log
+    {
+        log "trackio sync"
+        snapshot_trackio "$TRACKIO_LIVE" "$OUT/trackio" &&
+            timeout 90 hf buckets sync "$OUT/trackio" "$TRACKIO_DEST"
+    } >> "$OUT/trackio_sync.log" 2>&1
+}
+
+start_trackio_sync() {
+    # Background loop; a failed sync is logged and never stops training. TERM ends the loop
+    # after the current sync, so a late sync cannot overwrite the final one.
+    (
+        trap 'exit 0' TERM
+        echo "$BASHPID" > "$SYNC_PIDFILE"
+        while true; do
+            sleep "${FIL_SYNC_SECONDS:-60}" &
+            wait $!
+            sync_trackio || log "trackio sync failed, training continues (see trackio_sync.log)"
+        done
+    ) &
+}
+
+stop_trackio_sync() {
+    local pid
+    pid=$(cat "$SYNC_PIDFILE" 2>/dev/null) || return 0
+    kill "$pid" 2>/dev/null || return 0
+    for _ in $(seq 150); do
+        kill -0 "$pid" 2>/dev/null || return 0
+        sleep 1
+    done
+    log "trackio sync loop did not stop"
+}
+
+final_trackio_sync() {
+    # Last snapshot and sync; records the bucket path and snapshot checksums for the report.
+    [[ "$FIL_MODE" =~ ^(act|dp)$ && -n "${TRACKIO_DEST:-}" ]] || return 0
+    stop_trackio_sync
+    local status=synced
+    sync_trackio || { status=failed; log "final trackio sync failed (see trackio_sync.log)"; }
+    log "final trackio sync: $status"
+    python3 - "$OUT/trackio" "$TRACKIO_DEST" "$status" > "$OUT/trackio_sync.json" <<'PY'
+import hashlib, json, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+snapshots, destination, status = sys.argv[1:]
+files = []
+for path in sorted(Path(snapshots).glob("*.db")):
+    with path.open("rb") as file:
+        files.append(dict(file=path.name, bytes=path.stat().st_size,
+                          sha256=hashlib.file_digest(file, "sha256").hexdigest()))
+print(json.dumps(dict(bucket_path=destination, final_sync=status, snapshots=files,
+                      recorded_utc=datetime.now(timezone.utc).isoformat(timespec="seconds")), indent=2))
+PY
+}
+
+preflight_trackio_bucket() {  # fail fast if the token cannot write to the bucket
+    local probe=/root/fil/trackio_preflight.txt
+    date -u +%FT%TZ > "$probe"
+    timeout 60 hf buckets cp "$probe" "${TRACKIO_DEST%/trackio}/preflight.txt" >> "$OUT/trackio_sync.log" 2>&1
+}
+
+setup_trackio() {  # bucket preflight, then local-only Trackio in $TRACKIO_LIVE for the trainers
+    [[ -n "$TRACKIO_DEST" ]] || { log "FIL_TRACKIO_BUCKET is required"; return 1; }
+    preflight_trackio_bucket || { log "cannot write to $TRACKIO_DEST (see trackio_sync.log)"; return 1; }
+    log "trackio snapshots every ${FIL_SYNC_SECONDS:-60}s to $TRACKIO_DEST"
+    unset TRACKIO_SPACE_ID TRACKIO_SERVER_URL
+    export TRACKIO_DIR=$TRACKIO_LIVE
+    mkdir -p "$TRACKIO_DIR"
+}
+
+check_gpu() {
+    python3 - <<'PY'
+import torch
+
+if torch.cuda.device_count() != 1 or "RTX 4090" not in torch.cuda.get_device_name(0):
+    raise SystemExit("Expected one visible RTX 4090")
+PY
+}
 
 report_env() {
     log "mode $FIL_MODE | repo ref $FIL_REF | pod ${RUNPOD_POD_ID:-?}"
@@ -193,7 +287,7 @@ list_checkpoint() {  # list_checkpoint <name> <run dir>
     du -sb "$2"/checkpoints/* 2>/dev/null >> "$OUT/$1_checkpoint_files.txt"
 }
 
-prepare_act() {
+prepare_training() {  # prepare_training <checkpoint repo>...; prints dataset repo, revision, episodes
     timeout 120 python3 - "$RAW" "$OUT" "$@" <<'PY'
 import json, os, re, sys
 from pathlib import Path
@@ -222,9 +316,6 @@ for model in model_repos:
     tags = api.list_repo_refs(model, repo_type="model").tags
     if any(path.startswith("checkpoints/") for path in files) or any(tag.name.isdecimal() for tag in tags):
         raise SystemExit(f"Checkpoint destination already contains a run: {model}")
-space = os.environ["FIL_TRACKIO_SPACE"]
-if not api.space_info(space, timeout=30).private:
-    raise SystemExit(f"Trackio Space must be private: {space}")
 Path(out, "dataset_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 print(repo)
 print(revision)
@@ -232,34 +323,67 @@ print(json.dumps(episodes, separators=(",", ":")))
 PY
 }
 
-verify_act_checkpoints() {
+verify_checkpoints() {  # verify_checkpoints <repo> <local checkpoint dir> <save freq> <steps> [extra files]
+    # Each step tag must hold the weights and resume files; weights SHA-256 from the local copy.
     timeout 120 python3 - "$@" <<'PY'
 import hashlib, json, sys
 from pathlib import Path
 
 from huggingface_hub import HfApi
 
-repo, checkpoint_dir = sys.argv[1:]
+repo, checkpoint_dir, every, last, *extra = sys.argv[1:]
 api = HfApi()
 tags = {tag.name: tag.target_commit for tag in api.list_repo_refs(repo, repo_type="model").tags}
 records = []
-for step in range(20_000, 100_001, 20_000):
+required = ("pretrained_model/model.safetensors", "pretrained_model/train_config.json",
+            "training_state/training_step.json", "training_state/rng_state.safetensors",
+            "training_state/optimizer_state.safetensors", *extra)
+weights = [path for path in required if path.endswith("/model.safetensors")]
+for step in range(int(every), int(last) + 1, int(every)):
     tag = f"{step:06d}"
-    weights = "pretrained_model/model.safetensors"
-    required = (weights, "pretrained_model/train_config.json", "training_state/training_step.json",
-                "training_state/rng_state.safetensors", "training_state/optimizer_state.safetensors")
     if tag not in tags:
         raise SystemExit(f"Missing checkpoint tag {repo}@{tag}")
     files = set(api.list_repo_files(repo, repo_type="model", revision=tags[tag]))
     missing = {f"checkpoints/{tag}/{path}" for path in required} - files
     if missing:
         raise SystemExit(f"Incomplete checkpoint {repo}@{tag}: {sorted(missing)}")
-    with Path(checkpoint_dir, tag, weights).open("rb") as file:
-        sha256 = hashlib.file_digest(file, "sha256").hexdigest()
+    sha256 = {}
+    for path in weights:
+        with Path(checkpoint_dir, tag, path).open("rb") as file:
+            sha256[path] = hashlib.file_digest(file, "sha256").hexdigest()
     records.append(dict(step=step, tag=tag, commit=tags[tag], weights_sha256=sha256))
 print(json.dumps(dict(repo=repo, checkpoints=records), indent=2))
 PY
 }
+
+finish() {
+    local code=$?
+    log "finishing (exit code $code)"
+    [[ -n "${MON_PIDS:-}" ]] && kill $MON_PIDS 2>/dev/null
+    final_trackio_sync
+    upload_report || log "upload_report failed"
+    if delete_pod; then
+        kill "$WATCHDOG_PID" 2>/dev/null || true
+    else
+        log "self-delete failed; sleeping so the pod can be inspected and deleted by hand"
+        sleep infinity
+    fi
+}
+# Hard stop: after FIL_MAX_SECONDS, flush Trackio and the report (each step time-limited), then
+# delete the pod even if a step hangs.
+: "${FIL_MAX_SECONDS:?}"
+(
+    sleep "$FIL_MAX_SECONDS" &
+    timer=$!
+    trap 'kill "$timer" 2>/dev/null; exit 0' TERM
+    wait "$timer" || exit
+    log "watchdog: ${FIL_MAX_SECONDS}s reached"
+    final_trackio_sync
+    upload_report || log "upload_report failed"
+    delete_pod
+) &
+WATCHDOG_PID=$!
+trap finish EXIT
 
 case "$FIL_MODE" in
 probe)
@@ -294,49 +418,98 @@ smoke)
     ;;
 act)
     report_env
-    python3 - <<'PY' || exit 1
-import torch
-
-if torch.cuda.device_count() != 1 or "RTX 4090" not in torch.cuda.get_device_name(0):
-    raise SystemExit("Expected one visible RTX 4090 for the ACT sweep")
-PY
+    check_gpu || exit 1
     CHUNKS=(8 20 40)
     REPOS=()
     for chunk in "${CHUNKS[@]}"; do
         REPOS+=("$(printf '%s-c%02d' "${FIL_ACT_REPO_PREFIX:?}" "$chunk")")
     done
-    MANIFEST_ARGS=$(prepare_act "${REPOS[@]}") || exit 1
+    MANIFEST_ARGS=$(prepare_training "${REPOS[@]}") || exit 1
     mapfile -t DATA_ARGS <<< "$MANIFEST_ARGS"
+    # One shared local Trackio database overlays the three runs; the sidecar syncs snapshots.
+    setup_trackio || exit 1
     COMMON=(--policy.type=act --policy.device=cuda --policy.n_action_steps=8 --policy.kl_weight=10
             --policy.optimizer_lr=1e-5 --policy.optimizer_lr_backbone=1e-5
             --policy.push_to_hub=false --policy.private=true --save_checkpoint_to_hub=true
             "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}"
             "--dataset.episodes=${DATA_ARGS[2]}" --seed=0 --batch_size=8 --steps=100000
             --save_freq=20000 --env_eval_freq=0 "--num_workers=${FIL_WORKERS_ACT:?}"
-            --trackio.enable=true --trackio.project=franka-square-act --trackio.private=true
-            --trackio.disable_artifact=true "--trackio.space_id=${FIL_TRACKIO_SPACE:?}")
+            --trackio.enable=true --trackio.project=franka-square-act --trackio.disable_artifact=true)
     JOB_PIDS=()
     CPU_TARGETS=()
     for index in "${!CHUNKS[@]}"; do
         chunk=${CHUNKS[$index]}
         name=$(printf 'act-c%02d' "$chunk")
-        train "$name" "${COMMON[@]}" "--policy.chunk_size=$chunk" "--policy.repo_id=${REPOS[$index]}" \
+        train "$name" "${COMMON[@]}" \
+            "--policy.chunk_size=$chunk" "--policy.repo_id=${REPOS[$index]}" \
             "--output_dir=$OUT/runs/$name" "--job_name=$name" &
         JOB_PIDS+=("$!")
         CPU_TARGETS+=("$name" "$!")
     done
     monitor "${CPU_TARGETS[@]}"
+    start_trackio_sync
     failed=0
     for index in "${!CHUNKS[@]}"; do
         name=$(printf 'act-c%02d' "${CHUNKS[$index]}")
         if wait "${JOB_PIDS[$index]}"; then
-            verify_act_checkpoints "${REPOS[$index]}" "$OUT/runs/$name/checkpoints" \
+            verify_checkpoints "${REPOS[$index]}" "$OUT/runs/$name/checkpoints" 20000 100000 \
                 > "$OUT/${name}_checkpoints.json" || { log "$name checkpoint verification failed"; failed=1; }
         else
             failed=1
         fi
         list_checkpoint "$name" "$OUT/runs/$name"
     done
+    df -h / > "$OUT/disk_after.txt"
+    (( failed == 0 )) || exit 1
+    ;;
+dp)
+    # Official Square image config (diffusion_policy_cnn, square_ph; D14, cloud/README.md table),
+    # every value set explicitly so a LeRobot default change cannot alter the run.
+    report_env
+    check_gpu || exit 1
+    MANIFEST_ARGS=$(prepare_training "${FIL_DP_REPO:?}") || exit 1
+    mapfile -t DATA_ARGS <<< "$MANIFEST_ARGS"
+    setup_trackio || exit 1
+    DP_ARGS=(--policy.type=diffusion --policy.device=cuda
+             --policy.n_obs_steps=2 --policy.horizon=16 --policy.n_action_steps=8
+             --policy.vision_backbone=resnet18 --policy.pretrained_backbone_weights=null
+             --policy.use_group_norm=true --policy.use_separate_rgb_encoder_per_camera=true
+             --policy.spatial_softmax_num_keypoints=32
+             "--policy.crop_shape=[76,76]" --policy.crop_is_random=true
+             "--policy.down_dims=[512,1024,2048]" --policy.kernel_size=5 --policy.n_groups=8
+             --policy.diffusion_step_embed_dim=128 --policy.use_film_scale_modulation=true
+             --policy.noise_scheduler_type=DDPM --policy.num_train_timesteps=100
+             --policy.num_inference_steps=100 --policy.beta_schedule=squaredcos_cap_v2
+             --policy.beta_start=0.0001 --policy.beta_end=0.02 --policy.prediction_type=epsilon
+             --policy.clip_sample=true --policy.clip_sample_range=1.0
+             # Not the policy preset: it builds torch Adam (not AdamW) and clips gradients at norm 10.
+             --use_policy_training_preset=false --optimizer.type=adamw --optimizer.lr=1e-4
+             "--optimizer.betas=[0.95,0.999]" --optimizer.eps=1e-8 --optimizer.weight_decay=1e-6
+             --optimizer.grad_clip_norm=0
+             # Official cosine spans 8000 epochs (~3.6M updates): >= 0.99 of the peak up to 200k.
+             --scheduler.type=diffuser --scheduler.name=constant_with_warmup --scheduler.num_warmup_steps=500
+             --ema.type=warmup --ema.inv_gamma=1.0 --ema.power=0.75 --ema.min_decay=0.0
+             --ema.max_decay=0.9999 --ema.update_after_step=0
+             --policy.push_to_hub=false --policy.private=true --save_checkpoint_to_hub=true
+             "--policy.repo_id=$FIL_DP_REPO"
+             "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}"
+             "--dataset.episodes=${DATA_ARGS[2]}" --seed=0 --batch_size=64 --steps=200000
+             --save_freq=40000 --env_eval_freq=0 "--num_workers=${FIL_WORKERS_DP:?}"
+             --trackio.enable=true --trackio.project=franka-square-dp --trackio.disable_artifact=true
+             "--output_dir=$OUT/runs/dp" --job_name=dp)
+    train dp "${DP_ARGS[@]}" &
+    JOB_PID=$!
+    monitor dp "$JOB_PID"
+    start_trackio_sync
+    failed=0
+    if wait "$JOB_PID"; then
+        verify_checkpoints "$FIL_DP_REPO" "$OUT/runs/dp/checkpoints" 40000 200000 \
+            pretrained_model_ema/model.safetensors training_state/ema_state.safetensors \
+            > "$OUT/dp_checkpoints.json" || { log "dp checkpoint verification failed"; failed=1; }
+    else
+        failed=1
+    fi
+    list_checkpoint dp "$OUT/runs/dp"
     df -h / > "$OUT/disk_after.txt"
     (( failed == 0 )) || exit 1
     ;;

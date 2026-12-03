@@ -22,6 +22,9 @@ job 6153417: ~450 DP and ~860 ACT samples/s per worker; 4090 pods need 2 DP work
 with and without 84×84 rendering, to `results/inference_timing.json`; evaluation stays on CLAIX, D1; job 6162902).
 `compare_replay.py REF CAND` pairs two `replay_check.py` reports per demo (exact McNemar, flip-rate
 bound, always-fail check); container acceptance (D9, #28): job 6002369 vs 5929426.
+`pull_trackio.sh POD [--check]` (login node: latest Trackio snapshot of a RunPod ACT sweep, or DP run with `FIL_TRACKIO_PROJECT=franka-square-dp`, from the private
+bucket, atomic local swap for `trackio show`) + `check_trackio.py` (per-run facts and ERROR/WARN rules; #17;
+mocked in `tests/test_trackio_sync.py`).
 Jobs invoke upstream training/replay/rollout entry points with an explicit environment,
 configuration and external output location.
 
