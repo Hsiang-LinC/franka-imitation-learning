@@ -118,6 +118,22 @@ The pull swaps a symlink to the new snapshot atomically. `--check` runs
 loss, throughput drops, divergence) and exits 1 on any ERROR. Use the RunPod monitors for
 pod status and lifecycle logs.
 
+To follow a whole run, start one watcher in the background instead of an ad-hoc loop:
+
+```bash
+mkdir -p "$HPCWORK/franka-il/runs/trackio_live/<pod-id>"
+nohup jobs/pull_trackio.sh <pod-id> --watch --env cloud/act.env.json \
+    >> "$HPCWORK/franka-il/runs/trackio_live/<pod-id>/watch.log" 2>&1 &
+```
+
+Every `--every` minutes (10) it pulls and checks and writes one `HH:MM` (UTC) line: the `--check`
+result (findings joined by ` | `) or `PULL-FAILED <reason>`, which does not stop it. It ends with
+`END pod gone | <final check>` (exit 0, or 1 on an ERROR) once `runpodctl pod get` reports
+`not_found` (read-only), or `END timeout ...` (exit 2) after the env file's `FIL_MAX_SECONDS` + 30 min.
+Persistent `runpodctl` errors give one `WARN runpodctl unreachable` line. For DP, pass
+`--env cloud/dp.env.json` and set `FIL_TRACKIO_PROJECT=franka-square-dp`. Agents follow the log with
+`tail -n0 -f .../watch.log` in a monitor, so re-arming the monitor does not replay old lines.
+
 ## Production Diffusion Policy run (#14, D14)
 
 One RTX 4090 trains one LeRobot Diffusion Policy run with the official Square image settings
