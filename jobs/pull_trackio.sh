@@ -7,7 +7,7 @@
 # previous snapshot is kept for a dashboard that is still reading it. --check runs
 # jobs/check_trackio.py on the new snapshot. Set FIL_TRACKIO_PROJECT=franka-square-dp for a DP pod.
 # --watch repeats pull + check every MIN minutes (default 10, fractions allowed) and prints one
-# `HH:MM` (UTC) line per round until the pod is gone (`runpodctl pod get`, read-only; final pull +
+# `HH:MM` (Europe/Berlin) line per round until the pod is gone (`runpodctl pod get`, read-only; final pull +
 # check, exit 0, or 1 on an ERROR or failed final pull) or FIL_MAX_SECONDS of the env JSON + 30 min
 # have passed since the watch started (exit 2). A failed pull or check never ends the watch.
 set -euo pipefail
@@ -35,7 +35,7 @@ if [[ "${1:-}" == --watch ]]; then
     max=$(python3 -c 'import json, sys; print(int(json.load(open(sys.argv[1]))["FIL_MAX_SECONDS"]))' "$env_file") \
         || { echo "cannot read FIL_MAX_SECONDS from $env_file" >&2; exit 2; }
     limit=$((max + ${FIL_WATCH_GRACE_SECONDS:-1800}))
-    stamp() { date -u +%H:%M; }
+    stamp() { TZ=Europe/Berlin date +%H:%M; }
     round() {  # one pull + check; prints the single result line (without time)
         local out rc
         if ! out=$("$BASH" "$0" "$pod" 2>&1); then

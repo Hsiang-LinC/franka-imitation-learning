@@ -126,7 +126,7 @@ nohup jobs/pull_trackio.sh <pod-id> --watch --env cloud/act.env.json \
     >> "$HPCWORK/franka-il/runs/trackio_live/<pod-id>/watch.log" 2>&1 &
 ```
 
-Every `--every` minutes (10) it pulls and checks and writes one `HH:MM` (UTC) line: the `--check`
+Every `--every` minutes (10) it pulls and checks and writes one `HH:MM` (Europe/Berlin) line: the `--check`
 result (findings joined by ` | `) or `PULL-FAILED <reason>`, which does not stop it. It ends with
 `END pod gone | <final check>` (exit 0, or 1 on an ERROR) once `runpodctl pod get` reports
 `not_found` (read-only), or `END timeout ...` (exit 2) after the env file's `FIL_MAX_SECONDS` + 30 min.
