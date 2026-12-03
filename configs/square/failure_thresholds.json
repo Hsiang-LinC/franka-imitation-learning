@@ -1,0 +1,366 @@
+{
+ "purpose": "Frozen Square failure-mode thresholds for franka_il.failure_modes (D14, #14)",
+ "dataset": {
+  "file": "robomimic_v15/square/ph/low_dim_v15.hdf5",
+  "sha256": "45d8cabb6d57a4c03e839aa5e4b3e58fb60fe8bd20e1951fec563a2abfd14951",
+  "split": "mask/train",
+  "n_demos": 180
+ },
+ "frame": {
+  "table_top_z": 0.82,
+  "peg_top_z": 0.95,
+  "heights": "metres above the table top unless stated"
+ },
+ "thresholds": {
+  "settle_steps": {
+   "value": 3,
+   "rule": "latest step at which the nut's lowest corner first touches the table (<= 1 mm) after spawning; holds are not counted before it",
+   "stats": {
+    "settle_step": {
+     "p0": 3.0,
+     "p1": 3.0,
+     "p5": 3.0,
+     "p50": 3.0,
+     "p95": 3.0,
+     "p99": 3.0,
+     "p100": 3.0
+    }
+   }
+  },
+  "lift_height": {
+   "value": 0.0321,
+   "rule": "max nut-body height above the table while resting (settle_steps until first finger contact, all demos) + nut half-thickness 0.01 m",
+   "stats": {
+    "rest_nut_z": {
+     "p0": 0.0024,
+     "p1": 0.0024,
+     "p5": 0.0087,
+     "p50": 0.01,
+     "p95": 0.01,
+     "p99": 0.0118,
+     "p100": 0.0221
+    },
+    "n_rest_steps": 11643
+   }
+  },
+  "min_hold_steps": {
+   "value": 11,
+   "rule": "floor(1/3 of the shortest longest-hold run over demos): a carry lasts at least that long in every demo; shorter lifts count as a failed grasp",
+   "stats": {
+    "longest_hold_run": {
+     "p0": 33.0,
+     "p1": 37.0,
+     "p5": 46.95,
+     "p50": 65.0,
+     "p95": 96.0,
+     "p99": 103.89,
+     "p100": 145.0
+    }
+   }
+  },
+  "support_low_z": {
+   "value": 0.0188,
+   "rule": "max height of the nut's lowest corner while resting on the table + 0.01 m; above it the nut is held up by something other than the table",
+   "stats": {
+    "rest_nut_low_z": {
+     "p0": -0.0135,
+     "p1": -0.0076,
+     "p5": -0.0023,
+     "p50": -0.0,
+     "p95": -0.0,
+     "p99": -0.0,
+     "p100": 0.0088
+    }
+   }
+  },
+  "hole_half_width": {
+   "value": 0.02275,
+   "rule": "geometry: inner half-width of the nut's square hole (square-nut.xml); the peg axis must cross the nut mid-plane inside it to count as threaded"
+  },
+  "nut_half_thickness": {
+   "value": 0.01,
+   "rule": "geometry: the peg top must be above the nut's top face (nut frame) to count as threaded; otherwise the nut rests on or hooks over the peg top"
+  },
+  "peg_xy_near": {
+   "value": 0.05975,
+   "rule": "geometry: nut outer half-width 0.04375 + peg half-width 0.016; beyond it the nut cannot be supported by the peg top"
+  },
+  "seated_z": {
+   "value": 0.05,
+   "rule": "robosuite NutAssembly.on_peg height bound (table top + 0.05 m); a threaded nut at or below it is seated"
+  },
+  "slip_open_before": {
+   "value": 10,
+   "rule": "slip window: longest demo lead of the open command before the contact loss + 4 steps",
+   "stats": {
+    "open_minus_loss_steps": {
+     "p0": -6.0,
+     "p1": -4.21,
+     "p5": -4.0,
+     "p50": -3.0,
+     "p95": -2.0,
+     "p99": 1.42,
+     "p100": 4.0
+    }
+   }
+  },
+  "slip_open_after": {
+   "value": 5,
+   "rule": "slip window: longest demo lag of the open command after the contact loss + 1 step",
+   "stats": {
+    "open_minus_loss_steps": {
+     "p0": -6.0,
+     "p1": -4.21,
+     "p5": -4.0,
+     "p50": -3.0,
+     "p95": -2.0,
+     "p99": 1.42,
+     "p100": 4.0
+    }
+   }
+  },
+  "release_height_max": {
+   "value": 0.1179,
+   "rule": "high_release: demo p95 of nut-centre height above the table at the last release near the peg"
+  },
+  "release_xy_max": {
+   "value": 0.0107,
+   "rule": "misaligned_release (xy): demo p95 of the nut-peg xy offset at that release"
+  },
+  "release_abs_yaw_max": {
+   "value": 15.425,
+   "rule": "misaligned_release (yaw): demo p95 of |yaw error mod 90| (deg)"
+  },
+  "release_tilt_max": {
+   "value": 19.275,
+   "rule": "misaligned_release (tilt): demo p95 of nut tilt (deg)"
+  },
+  "eef_on_nut": {
+   "value": 0.0424,
+   "rule": "no_release: robosuite _check_success() fails while the end effector is within this distance of the nut (1 - tanh(10 d) >= 0.6)"
+  }
+ },
+ "demo_stats": {
+  "nut_z_while_held": {
+   "p0": 0.0321,
+   "p1": 0.037,
+   "p5": 0.0613,
+   "p50": 0.1375,
+   "p95": 0.1998,
+   "p99": 0.2187,
+   "p100": 0.2495
+  },
+  "max_nut_z_per_demo": {
+   "p0": 0.139,
+   "p1": 0.1451,
+   "p5": 0.15,
+   "p50": 0.1874,
+   "p95": 0.2266,
+   "p99": 0.2357,
+   "p100": 0.2495
+  },
+  "eef_to_nut_while_held": {
+   "p0": 0.0485,
+   "p1": 0.0512,
+   "p5": 0.0543,
+   "p50": 0.0617,
+   "p95": 0.0748,
+   "p99": 0.08,
+   "p100": 0.0864
+  },
+  "end_peg_xy": {
+   "p0": 0.0002,
+   "p1": 0.0004,
+   "p5": 0.0009,
+   "p50": 0.0038,
+   "p95": 0.0067,
+   "p99": 0.0078,
+   "p100": 0.0293
+  },
+  "end_nut_z": {
+   "p0": 0.0085,
+   "p1": 0.0088,
+   "p5": 0.0089,
+   "p50": 0.0092,
+   "p95": 0.0096,
+   "p99": 0.0304,
+   "p100": 0.0432
+  },
+  "end_nut_low_z": {
+   "p0": -0.0027,
+   "p1": -0.0018,
+   "p5": -0.0014,
+   "p50": -0.0009,
+   "p95": -0.0006,
+   "p99": -0.0005,
+   "p100": 0.0173
+  },
+  "end_tilt_deg": {
+   "p0": 0.0121,
+   "p1": 0.0128,
+   "p5": 0.0262,
+   "p50": 0.1153,
+   "p95": 0.6925,
+   "p99": 12.2846,
+   "p100": 89.9447
+  },
+  "end_peg_top_w": {
+   "p0": -0.0292,
+   "p1": 0.0969,
+   "p5": 0.1203,
+   "p50": 0.1208,
+   "p95": 0.1212,
+   "p99": 0.1212,
+   "p100": 0.1215
+  },
+  "end_axis_uv_max_abs": {
+   "p0": 0.0002,
+   "p1": 0.0003,
+   "p5": 0.0009,
+   "p50": 0.0033,
+   "p95": 0.0062,
+   "p99": 0.0068,
+   "p100": 30.3129
+  },
+  "release_near_peg": {
+   "definition": "last held step of a hold that ends with the nut centre within peg_xy_near of the peg axis; height = nut centre above the table top (the visible peg base); yaw error modulo 90 deg in [-45, 45)",
+   "last": {
+    "n": 180,
+    "xy": {
+     "p0": 0.0001,
+     "p1": 0.002,
+     "p5": 0.0033,
+     "p50": 0.0071,
+     "p95": 0.0107,
+     "p99": 0.013,
+     "p100": 0.0151
+    },
+    "height": {
+     "p0": 0.0331,
+     "p1": 0.056,
+     "p5": 0.0631,
+     "p50": 0.0931,
+     "p95": 0.1179,
+     "p99": 0.131,
+     "p100": 0.1422
+    },
+    "above_peg_top": {
+     "p0": -0.0969,
+     "p1": -0.074,
+     "p5": -0.0669,
+     "p50": -0.0369,
+     "p95": -0.0121,
+     "p99": 0.001,
+     "p100": 0.0122
+    },
+    "tilt_deg": {
+     "p0": 0.7,
+     "p1": 0.979,
+     "p5": 1.2,
+     "p50": 4.9,
+     "p95": 19.275,
+     "p99": 27.063,
+     "p100": 29.2
+    },
+    "abs_yaw_err_deg": {
+     "p0": 0.2,
+     "p1": 0.279,
+     "p5": 0.5,
+     "p50": 3.7,
+     "p95": 15.425,
+     "p99": 21.934,
+     "p100": 29.8
+    }
+   },
+   "first_if_different": {
+    "n": 7,
+    "xy": {
+     "p0": 0.0052,
+     "p1": 0.0054,
+     "p5": 0.0063,
+     "p50": 0.0197,
+     "p95": 0.0507,
+     "p99": 0.0553,
+     "p100": 0.0565
+    },
+    "height": {
+     "p0": 0.1261,
+     "p1": 0.1264,
+     "p5": 0.1278,
+     "p50": 0.1361,
+     "p95": 0.1435,
+     "p99": 0.1445,
+     "p100": 0.1448
+    },
+    "above_peg_top": {
+     "p0": -0.0039,
+     "p1": -0.0036,
+     "p5": -0.0022,
+     "p50": 0.0061,
+     "p95": 0.0135,
+     "p99": 0.0145,
+     "p100": 0.0148
+    },
+    "tilt_deg": {
+     "p0": 2.8,
+     "p1": 2.992,
+     "p5": 3.76,
+     "p50": 7.0,
+     "p95": 10.21,
+     "p99": 10.522,
+     "p100": 10.6
+    },
+    "abs_yaw_err_deg": {
+     "p0": 1.8,
+     "p1": 1.902,
+     "p5": 2.31,
+     "p50": 8.5,
+     "p95": 12.5,
+     "p99": 13.22,
+     "p100": 13.4
+    }
+   }
+  },
+  "demo_cause_tags_at_last_release": {
+   "high_release": 9,
+   "misaligned_release": 27,
+   "no_release": 0,
+   "note": "demos tagged as if they had failed at the place stage; expected about 5% per release threshold and 0 no_release"
+  }
+ },
+ "checks": {
+  "end_state_success": {
+   "value": "180/180",
+   "pass": true
+  },
+  "every_demo_held": {
+   "value": "180/180",
+   "pass": true
+  },
+  "end_state_seated": {
+   "value": "179/180",
+   "pass": true,
+   "rule": ">= 98% of successful demo end states are seated (threaded at success height), i.e. none of them would read as a failure mode",
+   "not_seated": [
+    "demo_53"
+   ]
+  },
+  "classified_success": {
+   "value": "180/180",
+   "pass": true
+  },
+  "demo_release_is_deliberate_open": {
+   "value": "180/180",
+   "pass": true,
+   "rule": "at every demo's last release an open command falls inside the slip window, so a closed command around a loss (slip) separates slips from deliberate opens"
+  },
+  "every_demo_releases_near_peg": {
+   "value": "180/180",
+   "pass": true
+  },
+  "lift_below_every_demo_max": {
+   "value": 0.139,
+   "pass": true
+  }
+ }
+}

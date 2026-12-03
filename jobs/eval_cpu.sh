@@ -15,6 +15,9 @@
 # writes its own folder <ARRAY_JOB>_<i>. jobs/collect_eval.py merges them and checks pairing.
 #   sbatch -p c23ms -t 00:30:00 --array=0-19 --job-name=square-eval \
 #       --output="$HPCWORK/franka-il/runs/logs/%x-%A_%a.out" jobs/eval_cpu.sh square 5957224 "" 0
+# SAVE_STATES=1 also keeps every episode's MuJoCo states in $OUT/states (offline failure
+# classification, franka_il.failure_modes):
+#   sbatch --export=ALL,SAVE_STATES=1 ... jobs/eval_cpu.sh square 5957224 1100 0
 #SBATCH --job-name=eval
 #SBATCH --partition=devel
 #SBATCH --cpus-per-task=2
@@ -70,6 +73,7 @@ eval_args=(
 )
 # shellcheck disable=SC2206  # word-split the episode list on purpose
 [[ -n "$VIDEO_LIST" ]] && eval_args+=(--video_list $VIDEO_LIST)
+[[ "${SAVE_STATES:-0}" == 1 ]] && eval_args+=(--states_dir "$OUT/states")
 "$PY" jobs/eval_checkpoints.py \
     --checkpoints "${MODELS[@]}" \
     --out "$OUT/eval.json" \

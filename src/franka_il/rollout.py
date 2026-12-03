@@ -141,3 +141,38 @@ def render_episode(env, initial_state, states, *, camera_name="agentview"):
         env.reset_to(state_dict)
         height, width, _ = IMAGE_SHAPE
         yield env.render(mode="rgb_array", height=height, width=width, camera_name=camera_name)
+
+
+def save_episode(path, episode):
+    """Write one episode's replay data (states incl. the final one, actions, model XML)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    initial_state = episode["initial_state"]
+    np.savez_compressed(path, states=episode["states"], actions=episode["actions"],
+                        success=bool(episode["success"]), model=initial_state.get("model", ""),
+                        ep_meta=initial_state.get("ep_meta", ""))
+
+
+def load_episode(path):
+    """Read a file written by ``save_episode`` (or ``jobs/eval_checkpoints.py --states_dir``)."""
+    with np.load(path, allow_pickle=False) as archive:
+        return {
+            "states": archive["states"],
+            "actions": archive["actions"],
+            "success": bool(archive["success"]),
+            "initial_state": {"model": archive["model"].item(), "ep_meta": archive["ep_meta"].item()},
+        }
+
+
+def episode_record(env, episode, thresholds=None):
+    """Per-episode evaluation row: outcome, reset fingerprint, failure facts, stage and causes.
+
+    Classification replays the saved states into ``env`` (franka_il.failure_modes), so call
+    it after the rollouts, or reset the env before the next episode.
+    """
+    from franka_il.failure_modes import classify_states
+
+    facts = classify_states(env, episode["states"], thresholds, actions=episode["actions"])
+    if facts["success"] != bool(episode["success"]):
+        raise ValueError("replayed final state disagrees with the rollout's success flag")
+    return {"init_state_sha1": initial_state_hash({"states": episode["states"][0]}), **facts}

@@ -26,6 +26,16 @@ bound, always-fail check); container acceptance (D9, #28): job 6002369 vs 592942
 bucket, atomic local swap for `trackio show`) + `check_trackio.py` (per-run facts and ERROR/WARN rules; #17;
 mocked in `tests/test_trackio_sync.py`); `--watch [--every MIN] [--env FILE]` repeats pull + check until the pod is gone
 or `FIL_MAX_SECONDS` + 30 min pass, one line per round (`tests/test_pull_watch.py`).
+`eval_cpu.sh` with `SAVE_STATES=1` / `eval_checkpoints.py --states_dir` keeps every episode's MuJoCo states
+(BC-RNN epoch 1100 re-runs 6199135 / 6199136 reproduced all 100 eval rows and init hashes).
+`failure_thresholds.py` (container: Square failure thresholds, rules, demo statistics incl. release offsets and cause-tag p95s
+and demo consistency checks from the 180 ph train demos, to `configs/square/failure_thresholds.json`, D14).
+`classify_failures.py SEED:DIR ...` (container: offline stage, cause tags and facts from saved states, optional cross-table with
+`results/square_failure_modes.csv`; BC-RNN epoch 1100 rows in `results/square_failure_auto_epoch1100.csv`).
+`fetch_checkpoints.sh` (login node, read-only: pinned phase-2 checkpoints from
+`configs/square/phase2_eval_checkpoints.json`) + `eval_square_policy.sh GROUP SEED BLOCKS` + `.py` (container
+array: LeRobot ACT/DP closed-loop eval in episode blocks, phase-1 hash check, states + failure stage and cause tags per episode;
+login-node smoke only, full runs pending).
 Jobs invoke upstream training/replay/rollout entry points with an explicit environment,
 configuration and external output location.
 
