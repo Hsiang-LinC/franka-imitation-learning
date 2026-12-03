@@ -60,8 +60,8 @@
   one LeRobot Diffusion Policy run (official Square image settings, EMA, seed 0, 200k updates,
   Hub checkpoint every 40k) with the ACT launcher's manifest, Trackio and watchdog handling. The
   official-to-LeRobot mapping and its differences are in [the DP section](../cloud/README.md#production-diffusion-policy-run-14-d14);
-  the LR schedule (constant after warmup instead of an unreachable 3.6M-step cosine) awaits the
-  user's confirmation. The accepted SIF parses and validates the exact arguments, and mocked tests
+  the LR schedule (constant 1e-4 after warmup, matching the official per-step LR) was agreed
+  2026-12-03 (D14). The accepted SIF parses and validates the exact arguments, and mocked tests
   pass (`tests/test_dp_mode.py` plus `tests/test_trackio_sync.py`, 8 passed, 2026-12-03). Pending:
   create the private repo `Hsiang-Lin/fil-square-dp-v1` and its token write access, push, approval,
   real run, full-run throughput, upload time and disk use.

@@ -252,7 +252,14 @@ trained checkpoints.
   (`diffusion-policy.cs.columbia.edu/data/experiments/image/square_ph/diffusion_policy_cnn`),
   not LeRobot 0.7.0 defaults: ResNet18 from scratch (`pretrained_backbone_weights=None`),
   GroupNorm (`use_group_norm=True`; the official config notes EMA fails with BatchNorm),
-  random 76×76 crop of the 84×84 images, EMA, DDPM 100 steps. Known difference: the official
+  random 76×76 crop of the 84×84 images, EMA, DDPM 100 steps, AdamW without gradient clipping.
+  LR schedule (agreed 2026-12-03): keep the official per-step LR, not its shape. The official
+  cosine spans about 3.6M updates and stays ≥ 0.99 of peak up to 200k (0.97 at 400k), so we use
+  constant 1e-4 after 500 warmup steps; a cosine sized to our 200k would anneal to 0, a regime
+  the official logs never cover, and break the 400k extension. A cosine-to-200k run is an
+  optional later ablation. LeRobot differs in two model details we do not patch (Track A): one
+  random-crop offset per camera per batch, and a ReLU after the SpatialSoftmax projection.
+  Results are reported as LeRobot DP with official hyperparameters. Known difference: the official
   run uses absolute actions (`image_abs.hdf5`); our dataset uses delta OSC actions, so the
   paper number (about 0.9) is a reference, not a strict reproduction target.
 - **Training budget:** DP 200k steps, checkpoint every 40k. The official logs (3 seeds,
