@@ -184,8 +184,11 @@ work is paid.
   Evaluation needs only `pretrained_model*/`; `training_state/` is needed only to resume.
   Deleting files may not free quota while they remain in the repo history (unverified). On-demand pods, not spot.
 - **Monitoring:** pod status, cost and logs through `runpodctl` and the console; training
-  metrics plus GPU/CPU load (logged every 10 s) through LeRobot's built-in Trackio, synced to
-  a private Hugging Face Space.
+  metrics plus GPU/CPU load (logged every 10 s) through LeRobot's built-in Trackio, logged
+  pod-locally and synced as SQLite snapshots every 60 s to a private HF Bucket, then viewed
+  on CLAIX with local `trackio show` (2026-12-03). No hosted Space: CPU Basic returned HTTP
+  402 for the current plan, and ZeroGPU rejected startup because the Trackio app has no
+  `@spaces.GPU` function. The final snapshot is also in the private Hub report.
 - Secrets: a fine-grained HF token limited to the project repos, passed as a RunPod secret.
 
 Rejected: GCP Vertex (no credit, see above); Azure for Students (no GPU quota obtained); AWS free plan
@@ -202,6 +205,9 @@ Analysis notebooks are the single source. Quarto renders them to a GitHub Pages 
 page with figures and clips. The README carries a headline clip, the results table and
 links. Videos are hosted as release or Hub assets, not in notebook outputs. This follows
 the paper-plus-project-page convention of the Diffusion Policy and ACT papers.
+
+Portfolio hosting preference (2026-12-03, tentative): use a Hugging Face Space for the
+résumé-facing project. Revisit presentation and hosting after the experiments finish.
 
 ## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
 
@@ -220,12 +226,15 @@ evaluated once on report resets; the sweep and its outcome are part of the write
 Diffusion Policy is also evaluated with a DDIM sampler (10 steps) on the same checkpoint and
 the same report resets as its DDPM headline (100 steps). Both samplers use the same trained
 model, so this is a paired comparison of sampling quality against inference time (3.9 s vs
-0.3 s per chunk on CLAIX); whether LeRobot accepts the sampler override at load time is
-checked in #14.
+0.3 s per chunk on CLAIX). In #14, CLAIX job 6178867 loaded a local DP test checkpoint with
+the DDIM override and ran the 10-step scheduler. Evaluation of trained weights is pending.
 
 ## D14 · Phase-2 evaluation protocol and training budget (draft 2026-12-03, #14)
 
-Agreed with the user, item by item; frozen together with the rollout adapter in #14.
+The user agreed to all six design items. The rollout adapter smoke passed (CLAIX job 6178867;
+see `docs/PROJECT_CONTEXT.md`). Evaluator completion and failure-mode calibration can run
+in parallel with training. Freeze failure thresholds and the full evaluator before scoring
+trained checkpoints.
 
 - **Question:** what success rate and failure modes LeRobot ACT and Diffusion Policy reach on
   Square, trained on the 180 ph train demos (RGB + proprioception), under one frozen
@@ -253,6 +262,31 @@ Agreed with the user, item by item; frozen together with the rollout adapter in 
   successes, resume from the Hub to 400k. ACT 100k steps, checkpoint every 20k (the ACT
   paper's 2000 epochs sample one timestep per episode: 2000 × 180 / 8 = 45k steps; its README
   suggests ≥ 5000 epochs for harder data). Checkpoint selection: most successes on seed 0,
-  ties to the later checkpoint. Estimated cost about $18 (≈ $23 with the DP extension).
-- **Open:** ACT sweep values (chunk length, `kl_weight`, learning rate; about 6 settings),
-  training seeds, and the final cost table.
+  ties to the later checkpoint.
+- **ACT sweep (item 5, agreed):** how does the prediction horizon affect
+  closed-loop success and failure modes at a fixed replanning rate? Test `chunk_size`
+  8, 20, and 40 (0.4, 1.0, and 2.0 s at 20 Hz). The 40-step point preserves the ACT
+  paper's prediction duration. Hold `kl_weight=10`, both learning rates at 1e-5,
+  batch size 8, executed horizon 8 steps, and temporal ensembling off. Plot seed-0
+  success counts by prediction horizon and checkpoint, with failure-mode counts for
+  each setting's selected checkpoint. Label the sweep as selection evidence and report
+  the chosen setting separately on seed 1. Defer KL and learning-rate sweeps.
+  Run all three ACT settings concurrently on one RTX 4090 in a single RunPod session.
+  Use the sequential smoke extrapolation below for budgeting until full-run throughput
+  and checkpoint overhead are measured.
+- **Training seeds and cost (item 6, agreed):** use training seed 0 for each of the
+  three ACT settings and the LeRobot DP run. One training seed per setting leaves
+  training-seed variability unmeasured. Estimated RTX 4090 training time and charges
+  at the smoke rate of $0.89/h: ACT 6.42 GPU-h ($5.71), DP with EMA 5.83 GPU-h
+  ($5.19), and the conditional DP extension another 5.83 GPU-h ($5.19). Total:
+  12.25 GPU-h ($10.90), or 18.08 GPU-h ($16.10) with the extension, before pod startup
+  and checkpoint overhead. CLAIX CPU evaluation is separate. Provisioning approval
+  is pending.
+- **ACT concurrency (short test, 2026-12-03):** On one RTX 4090, the 40-step control
+  completed 500 updates in 85 s. Concurrent 8-, 20-, and 40-step runs completed 1,500
+  updates total in 83 s (3.07× end-to-end throughput). Each wrote a 591 MiB checkpoint,
+  and 37 GiB was available after all four local saves. The control ran first, so the
+  concurrent group could reuse the dataset cache. The test excluded Hub uploads, and
+  attributable CPU/RAM and GPU time-series data were not recovered. Full-run throughput
+  and upload overhead remain pending. The pod self-deleted and account spend rate
+  returned to zero.

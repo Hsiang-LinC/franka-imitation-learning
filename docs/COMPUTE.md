@@ -10,7 +10,7 @@ Clone once to a CLAIX filesystem shared by the login and compute nodes. Submit w
 | Image rendering from recorded states | CLAIX CPU, `sim-square`, OSMesa | Low-dim obs match the source; pixels match the container's renderer (#16; 400/400 identical, job 6138711) |
 | GPU pilot (ACT, Diffusion Policy) | Colab free tier (T4) | Step time, peak memory and resume measured |
 | Image-based ACT, Diffusion Policy and SmolVLA training | RunPod Secure Cloud, one GPU type, container image (DECISIONS D9, D11) | Prepaid cap set; checkpoint resume and Hub upload verified on the pilot |
-| Evaluation of LeRobot checkpoints | Same GPU host, container image, `MUJOCO_GL=osmesa` | Square replay on that host consistent with `sim-square` (D9); 181/200 on CLAIX Apptainer (#28) |
+| Evaluation of LeRobot checkpoints | CLAIX CPU, accepted container image, `MUJOCO_GL=osmesa` | Square replay on CLAIX consistent with `sim-square` (D9); 181/200 on CLAIX Apptainer (#28) |
 
 Keep simulator and trainer dependencies in separate environments. Disable integrated simulator rollouts in offline trainer settings and evaluate saved checkpoints in the simulator environment. Share the versioned dataset, manifest and checkpoint through CLAIX storage. Check hashes across transfers. The core route uses CPU software rendering with `MUJOCO_GL=osmesa`. If the CPU job cannot initialize OSMesa, record the failure and verify the required libraries are available through an approved environment before advancing.
 

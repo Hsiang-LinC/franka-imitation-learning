@@ -50,11 +50,11 @@ Rough schedule: steps 2–5 about one week; 6–8 about two; 9 about two; 10 two
    dataset-wide `meta/stats.json` even when training on an episode subset (source read, not
    run), so each budget gets a Hub branch whose stats are aggregated from its training
    episodes. The robosuite evaluation adapter for LeRobot policies belongs to #14.
-8. GPU setup (D11, #29): Colab pilot on the Square dataset (step time, peak memory, resume);
-   RunPod Secure Cloud account with prepaid cap; replay check on the GPU host (D9); measure
-   cost per training step and size the sweeps.
-9. Freeze the benchmark and the action horizons (#14, D9); train ACT and DP on Square
-   RGB + proprioception, 3 seeds; evaluate on the GPU host (phase-2 exit).
+8. GPU setup (D11, #29): Colab pilot and RunPod Secure Cloud RTX 4090 smoke (step time,
+   peak memory, checkpoint resume); use CLAIX CPU for evaluation.
+9. Train ACT and DP on Square RGB + proprioception on RunPod, one training seed per setting
+   (D14). Prepare the CLAIX evaluator (#14) while training. Freeze the evaluation protocol
+   and failure labels before scoring trained checkpoints.
 10. Pretrained VLA vs from scratch on Square across demonstration budgets (D8 arms),
     with inference latency; execution-horizon sweep.
 11. Project page and README (D12).

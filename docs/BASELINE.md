@@ -270,7 +270,7 @@ before installing robomimic. On nodes without a GPU, `get_available_devices()` r
 ```text
 Hub raw data -> CLAIX CPU: replay check, render images, convert -> Hub dataset (private)
   -> training: CLAIX CPU (BC-RNN low-dim) | RunPod Secure Cloud GPU (ACT, DP, SmolVLA;
-     every checkpoint -> private Hub repo, metrics -> Trackio Space)
+     every checkpoint -> private Hub repo, metrics -> Trackio snapshots in a private HF Bucket)
   -> same GPU host (container, OSMesa): checkpoint selection, frozen evaluation
   -> selected checkpoint -> Hub model repo; episode logs + videos -> $HPCWORK
   -> analysis notebooks -> project page (D12); run evidence -> issue

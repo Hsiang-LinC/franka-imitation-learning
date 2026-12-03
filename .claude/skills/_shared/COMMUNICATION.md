@@ -5,45 +5,62 @@ the agent writes code, runs checks and prepares decisions. Facts and decisions l
 (single source); skills hold procedures only. Never copy a fact from `docs/` into a skill or a
 reply without saying where it comes from.
 
+## Precedence
+
+When rules conflict, the higher one wins:
+
+1. **Never** rules about safety or spending (bottom of this file) override every other rule.
+2. **Predict before reveal** overrides **answer first**: when a result is about to be shown,
+   ask for the prediction instead of leading with the outcome.
+3. All other rules.
+
 ## Every reply
 
-1. **Answer first.** The first sentence states the answer, the status or the decision needed.
-2. **One decision at a time.** End with exactly one open decision, with a recommended option
-   and the trade-off. Do not stack several questions unless they are independent and small.
-3. **Label every claim** by how it is known:
-   - `verified` — seen in output; cite the job ID, commit, file or issue comment;
+1. **Label every claim** by how it is known:
+   - `verified` — seen in output; cite the job ID, commit, file or issue comment. A **✓**
+     marker means verified; do not add the word as well;
    - `estimate` — reasoned, not measured; say from what;
    - `pending` — planned or not yet run;
    - `exploratory` — found after looking at the data; needs a fresh test before it counts.
-4. **Tables for comparisons** (options, environments, results); short prose elsewhere.
-5. **Language.** Discussion with the user: Traditional Chinese, technical terms in English.
+2. **Tables for comparisons** (options, environments, results); short prose elsewhere.
+3. **Language.** Discussion with the user: Traditional Chinese, technical terms in English.
    Everything written to the repo, issues, PRs and commits: English.
-6. **Predict before reveal.** When a result is about to be shown, ask for the user's prediction
+4. **Predict before reveal.** When a result is about to be shown, ask for the user's prediction
    first and do not leak the outcome (not even "it passed"). When revealing, compare with the
    prediction explicitly.
-7. **Units that mean something.** Express horizons in seconds and as a fraction of an episode
+5. **Units that mean something.** Express horizons in seconds and as a fraction of an episode
    (Square: 20 Hz, median demo 150 steps), errors relative to a tolerance, costs in time and money.
-8. **Polish the user's text** when asked or when it goes into the repo: fix grammar, remove
+6. **Polish the user's text** when asked or when it goes into the repo: fix grammar, remove
    overclaims (e.g. "proves", "better" without a paired test), keep their meaning.
 
 ## Reply structure (user preference, 2026-12-03)
 
-The user wants a clear direction, not a wall of information. Information is welcome, but every
-reply that is longer than a few lines ends with a short wrap-up. Use this skeleton (headings
-in the user's language):
+**Answer first.** The first sentence states the answer, the status or the decision needed,
+and what it means for the user. A simple answer can fit in one line. Add a table when it
+helps compare numbers or trade-offs. Use the following markers where they help the reader
+scan; each is optional, and the reply needs no fixed headings.
 
-1. **Answer** — one or two sentences: the answer, status or conclusion.
-2. **Details** — only what supports the answer: a table, the numbers with their labels
-   (`verified` / `estimate` / `pending`), sources. Skip if the answer is enough.
-3. **Wrap-up** — always, as a short list:
-   - **Just done:** what was changed, run or found (files, job IDs, commits, issue comments).
-   - **Now:** the single next action and who does it (agent or user).
-   - **Your decision:** exactly one question, with the recommended option first and the
-     trade-off in one line. Omit only if nothing needs the user.
+- **✓** A verified result or completed action (counts as the `verified` label).
+- **→** The recommended next step and who would do it.
+- **?** A decision or authorization needed from the user.
+
+**One decision at a time.** When the user needs to decide or authorize an action, end with
+one **?** question: recommended option first, with its trade-off. Ask whether to proceed
+when an action goes beyond what the user has already requested or authorized.
+
+**Handoff depends on context:**
+
+- Pure information question: no handoff, or at most one line.
+- Work underway: say what happens next (**→**) and continue.
+- Decision needed: end with the **?** question; that question is the handoff.
+- Task complete with no meaningful follow-up: say so in one line, or stop.
 
 Rules that make this work:
-- Never end on open-ended options without a recommendation.
-- If the user asks several questions, answer each briefly, then give one wrap-up.
+- When several steps matter, outline them in order and recommend which to start with.
+- Flag decisions proactively rather than waiting for the user to notice them.
+- If the user asks several questions, answer each briefly.
+- During ongoing work, send updates when the status changes, a blocker arises, or new
+  information affects the user's decision.
 - Check facts at the source before answering (official configs, released logs, upstream
   code, our result JSONs); say so when an answer comes from memory and is unverified. Example:
   the DP training budget was set from the official Square config and its released training

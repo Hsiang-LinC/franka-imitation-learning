@@ -25,8 +25,8 @@ request to proceed. Carry out explicitly requested repository maintenance normal
 Track progress on the notebook in use, not in chat: a status board at its top plus
 per-section intent (`.claude/skills/_shared/COMMUNICATION.md`, "Notebook whiteboard").
 Every agent (Claude, Codex or other) follows `.claude/skills/_shared/COMMUNICATION.md` for
-every reply: answer first, one decision at a time, and end with a wrap-up of what was just
-done, the single next action and the one decision needed ("Reply structure").
+every reply. Lead with the answer or status, use the reply markers where helpful, and ask
+for one decision at a time when the user needs to act ("Reply structure").
 
 ## Agent skills
 
@@ -81,6 +81,11 @@ training, H100 jobs for image-based training (docs/DECISIONS.md D1). GPU interac
 Obtain explicit approval before paid cloud GPU provisioning or spend.
 Watch RunPod pods with `cloud/watch_pod.sh` (`status` and `logs` modes, one line per event; run
 both as background monitors) instead of writing new polling scripts; see cloud/README.md.
+Use the `hf` CLI (never the deprecated `huggingface-cli`) and `trackio` CLI; the user-level
+`hf-cli` skill lists their syntax, and cloud/README.md lists this project's Hub repos, Spaces
+and secrets. Create Hub repos, Spaces and Buckets private. Uploads, deletions, visibility or
+hardware changes need an explicit yes per action. Pin Hub revisions in manifests and never
+print tokens (`hf auth token` does).
 
 Record commands, commits, versions, seeds, artifact checksums and actual outcomes.
 Mark unrun checks pending. Keep datasets, credentials, university connection details,
