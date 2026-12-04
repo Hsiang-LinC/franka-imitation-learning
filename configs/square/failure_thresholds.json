@@ -326,6 +326,32 @@
    "misaligned_release": 27,
    "no_release": 0,
    "note": "demos tagged as if they had failed at the place stage; expected about 5% per release threshold and 0 no_release"
+  },
+  "carried": {
+   "definition": "any gripper collision geom touches the nut while nut_z > lift_height, nut_low_z > support_low_z and not threaded, for >= min_hold_steps steps after settle_steps (no new threshold); all 200 demos (train + valid)",
+   "n_demos": 200,
+   "carried_steps_per_demo": {
+    "p0": 33.0,
+    "p1": 35.0,
+    "p5": 39.0,
+    "p50": 55.0,
+    "p95": 87.05,
+    "p99": 101.11,
+    "p100": 145.0
+   },
+   "held_steps_per_demo": {
+    "p0": 45.0,
+    "p1": 45.0,
+    "p5": 48.95,
+    "p50": 65.0,
+    "p95": 96.0,
+    "p99": 102.09,
+    "p100": 145.0
+   },
+   "held_steps_also_carried": 0.8586,
+   "demos_with_a_carry_run_without_hold": [
+    "demo_53"
+   ]
   }
  },
  "checks": {
@@ -357,6 +383,17 @@
   "every_demo_releases_near_peg": {
    "value": "180/180",
    "pass": true
+  },
+  "every_demo_carried": {
+   "value": "200/200",
+   "pass": true,
+   "rule": "the carried rule recognises the handle grasp of every demo (train + valid)"
+  },
+  "no_demo_off_handle_grasp": {
+   "value": "0/200",
+   "pass": true,
+   "rule": "off_handle_grasp (carried, never held) base rate on all demos (train + valid) is 0",
+   "demos": []
   },
   "lift_below_every_demo_max": {
    "value": 0.139,

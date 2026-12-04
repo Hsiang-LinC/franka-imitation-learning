@@ -30,10 +30,10 @@ from franka_il.rollout import build_square_env, load_episode
 RELEASE = ("step", "xy", "height", "above_peg_top", "yaw_err_deg", "tilt_deg")
 FIRST_TAGS = ("first_high_release", "first_misaligned_release", "first_misaligned_by")
 SHORT = {"no_release": "no_release", "high_release": "high", "misaligned_release": "misaligned",
-         "slip": "slip"}
+         "slip": "slip", "off_handle_grasp": "off_handle"}
 STAGE_NOTE = {
-    "grasp": "nut never held",
-    "transport": "held, lost away from the peg",
+    "grasp": "nut never held nor carried",
+    "transport": "held or carried, lost away from the peg",
     "place": "released near the peg, peg never through the hole (sustained)",
     "insert": "peg through the hole for ≥ 11 steps at some time, not success",
 }

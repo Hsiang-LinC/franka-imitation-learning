@@ -15,17 +15,28 @@ Two levels (D14 failure analysis; a category exists only if it maps to a differe
 Level 1, stage (mutually exclusive; horizon 400, success = robosuite ``_check_success()``):
 
 - ``success``.
-- ``grasp``: the nut was never held (finger-pad contact while lifted, sustained).
-- ``transport``: held, but never released near the peg (lost or put down elsewhere, or still
-  carried away from the peg at the horizon).
-- ``place``: released near the peg (or still held near it at the horizon), and the peg never
-  came through the nut's hole for a sustained run.
+- ``grasp``: the nut was never held nor carried.
+- ``transport``: held or carried, but never released near the peg (lost or put down elsewhere,
+  or still carried away from the peg at the horizon).
+- ``place``: released near the peg (or still held or carried near it at the horizon), and the
+  peg never came through the nut's hole for a sustained run.
 - ``insert``: the peg was through the hole for >= ``min_hold_steps`` consecutive steps at some
   time (furthest stage reached, even if the nut was pulled off again), and the episode did not
   succeed: stuck above success height, pulled out, or seated while the gripper stays too close
   for ``_check_success()`` (then the cause tag ``no_release`` is set).
 
-The stage is the furthest stage reached, not the final state.
+The stage is the furthest stage reached, not the final state. Two ways of moving the nut count:
+
+- held: both finger pads touch the nut (robosuite ``_check_grasp()``) while it is lifted above
+  ``lift_height``, for >= ``min_hold_steps`` consecutive steps (the demo grasp by the handle).
+- carried: any gripper collision geom (hand, finger or pad) touches the nut while it is lifted
+  above ``lift_height``, its lowest corner is off the table (> ``support_low_z``) and it is not
+  threaded on the peg, for >= ``min_hold_steps`` consecutive steps: the nut moves with the
+  gripper, e.g. hooked on one finger (pushing a nut down the peg is not a carry). Contact is recomputed exactly from each saved state; a rigid-offset rule would need a
+  new tolerance, because a hooked nut swings by centimetres in the gripper frame.
+
+Releases near the peg and the release tags use held runs only (their thresholds come from demo
+handle grasps); a carried run that ends near the peg counts as a release for the stage only.
 
 Level 2, cause tags at the decisive event (booleans, may co-occur; ``None`` = not applicable).
 ``high_release`` and ``misaligned_release`` are evaluated at the last release near the peg and,
@@ -39,7 +50,10 @@ with a ``first_`` prefix, at the first one:
   tilt exceeds its demo 95th percentile; ``misaligned_by`` lists which.
 - ``slip`` (grasp, transport): the nut was lifted in the fingers and lost while the gripper
   command stayed "close" around the loss (no open command from ``slip_open_before`` steps
-  before to ``slip_open_after`` steps after it; window from the demos). Needs actions.
+  before to ``slip_open_after`` steps after it; window from the demos). Needs actions. The loss
+  is the end of the last hold, else of the last carry, else of the last brief lift.
+- ``off_handle_grasp`` (every failure stage): the nut was carried but never held, i.e. it moved
+  with the gripper without a two-pad grasp (no demo has it).
 
 Release facts and the final rest pose are descriptive columns only.
 """
@@ -56,7 +70,7 @@ TABLE_TOP_Z = 0.82  # NutAssembly.table_offset[2]
 PEG_TOP_Z = 0.95  # pegs_arena.xml: peg1 centre z 0.85, half-height 0.10
 THRESHOLDS_PATH = Path(__file__).resolve().parents[2] / "configs/square/failure_thresholds.json"
 STAGES = ("success", "grasp", "transport", "place", "insert")
-CAUSES = ("no_release", "high_release", "misaligned_release", "slip")
+CAUSES = ("no_release", "high_release", "misaligned_release", "slip", "off_handle_grasp")
 THRESHOLD_NAMES = ("lift_height", "min_hold_steps", "settle_steps", "support_low_z",
                    "hole_half_width", "nut_half_thickness", "peg_xy_near", "seated_z",
                    "release_height_max", "release_xy_max", "release_abs_yaw_max",
@@ -96,6 +110,7 @@ def trace_states(env, states):
                    nut stands vertical
       eef_nut      end-effector site to nut body (m), the distance _check_success() uses
       grasp        robosuite _check_grasp(): both finger pads touch the nut
+      contact      any gripper collision geom (hand, fingers, pads) touches the nut
       success      robosuite _check_success()
     """
     rs = _robosuite_env(env)
@@ -104,6 +119,7 @@ def trace_states(env, states):
     nut_body = sim.model.body_name2id(nut.root_body)
     peg = sim.model.body_name2id(PEG_BODY)
     robot = rs.robots[0]
+    gripper = robot.gripper["right"] if isinstance(robot.gripper, dict) else robot.gripper
     eef_site = robot.eef_site_id["right"]
     nut_geoms = [sim.model.geom_name2id(name) for name in nut.contact_geoms]
     # Corners of each collision box in box coordinates (8 sign patterns times half sizes).
@@ -111,7 +127,7 @@ def trace_states(env, states):
     corners = [signs * sim.model.geom_size[g] for g in nut_geoms]
     peg_yaw = np.arctan2(*np.array(sim.data.body_xmat[peg]).reshape(3, 3)[[1, 0], 0])
     keys = ("nut_z", "nut_low_z", "peg_xy", "tilt_deg", "yaw_err_deg", "peg_top", "axis_uv", "eef_nut",
-            "grasp", "success")
+            "grasp", "contact", "success")
     out = {key: [] for key in keys}
     for state in np.asarray(states):
         sim.set_state_from_flattened(state)
@@ -138,6 +154,7 @@ def trace_states(env, states):
         out["axis_uv"].append(axis_uv)
         out["eef_nut"].append(np.linalg.norm(sim.data.site_xpos[eef_site] - centre))
         out["grasp"].append(bool(rs._check_grasp(gripper=robot.gripper, object_geoms=nut.contact_geoms)))
+        out["contact"].append(bool(rs.check_contact(gripper.contact_geoms, nut.contact_geoms)))
         out["success"].append(bool(rs._check_success()))
     return {key: np.asarray(values) for key, values in out.items()}
 
@@ -149,15 +166,31 @@ def runs(mask):
     return list(zip(edges[::2], edges[1::2]))
 
 
-def held_mask(trace, thresholds):
-    """Steps where the nut is held: finger-pad contact while lifted, in sustained runs."""
-    raw = np.asarray(trace["grasp"], bool) & (np.asarray(trace["nut_z"]) > thresholds["lift_height"])
+def _sustained(raw, thresholds):
+    """Keep runs of ``raw`` that start after settling and last >= min_hold_steps."""
+    raw = np.array(raw, bool)
     raw[: int(thresholds["settle_steps"])] = False  # the nut spawns above the table and drops
     mask = np.zeros_like(raw)
     for start, stop in runs(raw):
         if stop - start >= thresholds["min_hold_steps"]:
             mask[start:stop] = True
     return mask
+
+
+def held_mask(trace, thresholds):
+    """Steps where the nut is held: finger-pad contact while lifted, in sustained runs."""
+    return _sustained(np.asarray(trace["grasp"], bool)
+                      & (np.asarray(trace["nut_z"]) > thresholds["lift_height"]), thresholds)
+
+
+def carried_mask(trace, thresholds):
+    """Steps where the nut moves with the gripper: any gripper contact while lifted, off the
+    table and not threaded on the peg, in sustained runs (also a hook on one finger; see the
+    module docstring)."""
+    return _sustained(np.asarray(trace["contact"], bool)
+                      & (np.asarray(trace["nut_z"]) > thresholds["lift_height"])
+                      & (np.asarray(trace["nut_low_z"]) > thresholds["support_low_z"])
+                      & ~threaded_mask(trace, thresholds), thresholds)
 
 
 def state_flags(trace, index, thresholds):
@@ -179,9 +212,9 @@ def _round(value, digits=4):
     return None if value is None else round(float(value), digits)
 
 
-def release_steps(trace, thresholds):
-    """Last held step of each hold that ends near the peg before the horizon."""
-    held = held_mask(trace, thresholds)
+def release_steps(trace, thresholds, mask=None):
+    """Last step of each run of ``mask`` (default: holds) that ends near the peg before the horizon."""
+    held = held_mask(trace, thresholds) if mask is None else np.asarray(mask, bool)
     last = len(held)
     return [int(stop - 1) for _, stop in runs(held)
             if stop < last and trace["peg_xy"][stop - 1] <= thresholds["peg_xy_near"]]
@@ -253,14 +286,17 @@ def episode_facts(trace, thresholds, actions=None):
     """Reduce a per-step trace to the facts that explain the stage and cause tags."""
     held = held_mask(trace, thresholds)
     held_steps = np.flatnonzero(held)
+    carried = carried_mask(trace, thresholds)
+    carried_steps = np.flatnonzero(carried)
     final = len(trace["nut_z"]) - 1
     releases = release_steps(trace, thresholds)
     holds = runs(held)
+    carries = runs(carried)
     # Any lifted contact after settling, also too short to count as a hold.
     lifted = np.asarray(trace["grasp"], bool) & (np.asarray(trace["nut_z"]) > thresholds["lift_height"])
     lifted[: int(thresholds["settle_steps"])] = False
     lifted_runs = [r for r in runs(lifted) if r[1] <= final]
-    lost = [int(stop - 1) for _, stop in (holds if holds else lifted_runs) if stop <= final]
+    lost = [int(stop - 1) for _, stop in (holds or carries or lifted_runs) if stop <= final]
     return {
         "steps": final,
         "success": bool(trace["success"][final]),
@@ -271,6 +307,12 @@ def episode_facts(trace, thresholds, actions=None):
         "first_hold_step": int(held_steps[0]) if held_steps.size else None,
         "last_hold_step": int(held_steps[-1]) if held_steps.size else None,
         "min_peg_xy_while_held": _round(trace["peg_xy"][held].min()) if held_steps.size else None,
+        "carried": bool(carried_steps.size),
+        "carried_steps": int(carried_steps.size),
+        "n_carries": len(carries),
+        "first_carry_step": int(carried_steps[0]) if carried_steps.size else None,
+        "max_nut_z_while_carried": _round(trace["nut_z"][carried].max()) if carried_steps.size else None,
+        "min_peg_xy_while_carried": _round(trace["peg_xy"][carried].min()) if carried_steps.size else None,
         "final_peg_xy": _round(trace["peg_xy"][final]),
         "final_nut_z": _round(trace["nut_z"][final]),
         "final_nut_z_minus_peg_top": _round(trace["nut_z"][final] - (PEG_TOP_Z - TABLE_TOP_Z)),
@@ -281,8 +323,10 @@ def episode_facts(trace, thresholds, actions=None):
         "final_eef_nut": _round(trace["eef_nut"][final]),
         "final_grasp": bool(trace["grasp"][final]),
         "final_held": bool(held[final]),
+        "final_carried": bool(carried[final]),
         **{f"final_{k}": v for k, v in state_flags(trace, final, thresholds).items()},
         "n_releases_near_peg": len(releases),
+        "n_carry_releases_near_peg": len(release_steps(trace, thresholds, carried)),
         "last_release_near_peg": release_offset(trace, releases[-1] if releases else None),
         "first_release_near_peg": release_offset(trace, releases[0] if releases else None),
         **threading_facts(trace, thresholds),
@@ -300,11 +344,12 @@ def stage(facts):
     """Level 1: one of ``STAGES``."""
     if facts["success"]:
         return "success"
-    if not facts["held"]:
+    if not (facts["held"] or facts["carried"]):
         return "grasp"
     if facts["ever_threaded"]:  # furthest stage reached, not the final state
         return "insert"
-    if facts["n_releases_near_peg"] or (facts["final_held"] and facts["final_near_peg"]):
+    if (facts["n_releases_near_peg"] or facts["n_carry_releases_near_peg"]
+            or ((facts["final_held"] or facts["final_carried"]) and facts["final_near_peg"])):
         return "place"
     return "transport"
 
@@ -325,6 +370,8 @@ def cause_tags(facts, thresholds, level1):
                  release_tags(facts["first_release_near_peg"], thresholds).items()}
     elif level1 in ("grasp", "transport") and facts["gripper_closed_at_loss"] is not None:
         tags["slip"] = facts["gripper_closed_at_loss"]
+    if level1 != "success":
+        tags["off_handle_grasp"] = bool(facts["carried"] and not facts["held"])
     return {**tags, **first}
 
 

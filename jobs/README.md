@@ -32,6 +32,10 @@ or `FIL_MAX_SECONDS` + 30 min pass, one line per round (`tests/test_pull_watch.p
 and demo consistency checks from the 180 ph train demos, to `configs/square/failure_thresholds.json`, D14).
 `classify_failures.py SEED:DIR ...` (container: offline stage, cause tags and facts from saved states, recursive so it re-labels a phase-2 tree, optional gallery and cross-table with
 `results/square_failure_modes.csv`; BC-RNN epoch 1100 rows in `results/square_failure_auto_epoch1100.csv`).
+Stage = furthest stage reached: grasp (never held nor carried), transport, place, insert. Held = both finger pads on the
+lifted nut; carried = any gripper geom on the lifted, off-table, unthreaded nut (e.g. hooked on a finger), both for
+≥ `min_hold_steps`. Tags: `no_release`, `high_release`, `misaligned_release` (held releases only), `slip`, and
+`off_handle_grasp` (carried, never held; 0/200 demos). Definitions in `src/franka_il/failure_modes.py`.
 `fetch_checkpoints.sh` (login node, read-only: pinned phase-2 checkpoints from
 `configs/square/phase2_eval_checkpoints.json`) + `eval_square_policy.sh GROUP SEED BLOCKS` + `.py` (container
 array: LeRobot ACT/DP closed-loop eval in episode blocks, phase-1 hash check, states + failure stage and cause tags per episode;

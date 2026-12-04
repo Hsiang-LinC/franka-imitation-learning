@@ -7,6 +7,8 @@ franka_il.failure_modes can label policy failures with thresholds fixed before e
 Input:  the pinned Square low_dim_v15.hdf5 (demos store MuJoCo states; mask/train = 180 demos).
 Output: configs/square/failure_thresholds.json: every threshold with its value, rule and the
         demo statistics it came from, the dataset sha256, and consistency checks on the demos.
+        The carried rule (failure_modes.carried_mask; no new threshold) is also checked on the
+        20 mask/valid demos, so the off_handle_grasp base rate covers all 200 demos.
 Pass:   every check in "checks" holds (the script exits 1 otherwise).
 
 Run in the accepted container (about 1 min on one CPU):
@@ -24,8 +26,8 @@ import h5py
 import numpy as np
 
 from franka_il.failure_modes import (
-    PEG_TOP_Z, TABLE_TOP_Z, THRESHOLDS_PATH, cause_tags, classify, episode_facts, held_mask,
-    runs, state_flags, trace_states,
+    PEG_TOP_Z, TABLE_TOP_Z, THRESHOLDS_PATH, carried_mask, cause_tags, classify, episode_facts,
+    held_mask, runs, state_flags, trace_states,
 )
 from franka_il.rollout import build_square_env
 
@@ -52,11 +54,11 @@ def pct(values, qs=(0, 1, 5, 50, 95, 99, 100)):
     return {f"p{q}": round(float(np.percentile(values, q)), 4) for q in qs}
 
 
-def demo_traces(env, dataset):
-    """Trace every train demo, including the state after its last action."""
+def demo_traces(env, dataset, split="train"):
+    """Trace every demo of a split, including the state after its last action."""
     traces, actions_by_demo = {}, {}
     with h5py.File(dataset, "r") as f:
-        names = sorted((k.decode() for k in f["mask/train"][:]), key=lambda k: int(k.split("_")[1]))
+        names = sorted((k.decode() for k in f[f"mask/{split}"][:]), key=lambda k: int(k.split("_")[1]))
         for name in names:
             group = f[f"data/{name}"]
             states, actions = group["states"][:], group["actions"][:]
@@ -234,6 +236,30 @@ def main():
     seated = sum(f["seated"] for f in end_flags)
     labelled_success = sum(classify(f, values)["stage"] == "success" for f in facts)
     every_demo_held = sum(f["held"] for f in facts)
+    # Carried (any gripper contact while lifted and off the table): validated on all 200 demos.
+    valid_traces, valid_actions = demo_traces(env, args.dataset, "valid")
+    all_traces = {**traces, **valid_traces}
+    all_facts = facts + [episode_facts(t, values, valid_actions[name]) for name, t in valid_traces.items()]
+    n_all = len(all_traces)
+    off_handle = [name for name, f in zip(all_traces, all_facts) if f["carried"] and not f["held"]]
+    carry_without_hold = []  # demos with a carry run that contains no held step
+    held_in_carry, held_total = 0, 0
+    for name, t in all_traces.items():
+        held, carried = held_mask(t, values), carried_mask(t, values)
+        held_total += int(held.sum())
+        held_in_carry += int((held & carried).sum())
+        if any(not held[a:b].any() for a, b in runs(carried)):
+            carry_without_hold.append(name)
+    stats["carried"] = {
+        "definition": "any gripper collision geom touches the nut while nut_z > lift_height, "
+                      "nut_low_z > support_low_z and not threaded, for >= min_hold_steps steps after settle_steps "
+                      "(no new threshold); all 200 demos (train + valid)",
+        "n_demos": n_all,
+        "carried_steps_per_demo": pct([f["carried_steps"] for f in all_facts]),
+        "held_steps_per_demo": pct([f["held_steps"] for f in all_facts]),
+        "held_steps_also_carried": round(held_in_carry / held_total, 4),
+        "demos_with_a_carry_run_without_hold": carry_without_hold,
+    }
     not_seated = [name for name, f in zip(traces, end_flags) if not f["seated"]]
     checks = {
         "end_state_success": {"value": f"{end_success}/{n}", "pass": end_success == n},
@@ -251,6 +277,16 @@ def main():
                     "so a closed command around a loss (slip) separates slips from deliberate opens",
         },
         "every_demo_releases_near_peg": {"value": f"{len(last)}/{n}", "pass": len(last) == n},
+        "every_demo_carried": {
+            "value": f"{sum(f['carried'] for f in all_facts)}/{n_all}",
+            "pass": all(f["carried"] for f in all_facts),
+            "rule": "the carried rule recognises the handle grasp of every demo (train + valid)",
+        },
+        "no_demo_off_handle_grasp": {
+            "value": f"{len(off_handle)}/{n_all}", "pass": not off_handle,
+            "rule": "off_handle_grasp (carried, never held) base rate on all demos (train + valid) is 0",
+            "demos": off_handle,
+        },
         "lift_below_every_demo_max": {
             "value": round(min(t["nut_z"].max() for t in tr), 4),
             "pass": all(t["nut_z"].max() > lift_height for t in tr),

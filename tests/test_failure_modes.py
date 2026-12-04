@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 from franka_il.failure_modes import (
-    THRESHOLDS_PATH, classify, episode_facts, held_mask, load_thresholds,
+    THRESHOLDS_PATH, carried_mask, classify, episode_facts, held_mask, load_thresholds,
 )
 
 T = load_thresholds()
@@ -21,8 +21,9 @@ STEPS = 120
 REST, CARRY = 0.01, 0.15  # nut centre height above the table: resting, carried
 
 
-def trace(z, grasp, peg_xy, *, low=None, peg_top_w=None, axis_uv=None, success=False):
-    """A synthetic per-step trace; scalars are broadcast over all steps."""
+def trace(z, grasp, peg_xy, *, low=None, peg_top_w=None, axis_uv=None, contact=None, success=False):
+    """A synthetic per-step trace; scalars are broadcast over all steps. Gripper contact
+    defaults to the two-pad grasp."""
     full = lambda v, dtype=float: np.broadcast_to(np.asarray(v, dtype), (STEPS,)).copy()
     z = full(z)
     low = z - 0.01 if low is None else full(low)
@@ -31,6 +32,7 @@ def trace(z, grasp, peg_xy, *, low=None, peg_top_w=None, axis_uv=None, success=F
     out = {
         "nut_z": z, "nut_low_z": low, "peg_xy": full(peg_xy), "tilt_deg": full(0.0),
         "yaw_err_deg": full(0.0), "eef_nut": full(0.3), "grasp": full(grasp, bool),
+        "contact": full(grasp if contact is None else contact, bool),
         "success": full(False, bool),
         "peg_top": np.stack([np.zeros(STEPS), np.zeros(STEPS), w], axis=1),
         "axis_uv": np.stack([full(axis_uv), np.zeros(STEPS)], axis=1),
@@ -194,6 +196,49 @@ def test_held_at_peg_until_horizon_is_place_no_release():
     assert r["last_release_near_peg"] is None and r["high_release"] is None
 
 
+def hooked(z, peg_xy, *, low=None, **kw):
+    """The nut touches only one finger (no two-pad grasp) wherever it is above the rest height."""
+    z = np.asarray(z, float)
+    return trace(z, False, peg_xy, low=low, contact=z > REST, **kw)
+
+
+def test_hooked_carry_lost_away_from_peg_is_transport_off_handle():
+    z = np.full(STEPS, REST)
+    z[10:50] = CARRY
+    tr = hooked(z, 0.3)
+    assert not held_mask(tr, T).any() and carried_mask(tr, T)[10:50].all()
+    r = result(tr, gripper())
+    assert r["stage"] == "transport" and r["off_handle_grasp"] is True and not r["held"]
+    assert r["last_loss_step"] == 49 and r["slip"] is True  # carry end, gripper closed
+
+
+def test_hooked_carry_dropped_near_peg_is_place_without_release_tags():
+    z = np.full(STEPS, REST)
+    z[10:60] = 0.15
+    xy = np.full(STEPS, 0.3)
+    xy[40:] = 0.03
+    r = result(hooked(z, xy, axis_uv=0.03))
+    assert r["stage"] == "place" and r["off_handle_grasp"] is True
+    assert r["n_releases_near_peg"] == 0 and r["n_carry_releases_near_peg"] == 1
+    assert r["high_release"] is None  # release thresholds are calibrated on handle grasps
+
+
+def test_contact_on_table_or_on_peg_is_not_a_carry():
+    # Tipped on its edge on the table (centre above lift_height, lowest corner on the table).
+    tipped = hooked(np.full(STEPS, 0.044), 0.3, low=0.0)
+    assert not carried_mask(tipped, T).any() and result(tipped)["stage"] == "grasp"
+    # Pushed down the threaded peg by one finger after a sustained threading: not a carry.
+    on_peg = hooked(np.full(STEPS, 0.07), 0.003, low=0.05)
+    assert not carried_mask(on_peg, T).any()
+    assert result(on_peg)["off_handle_grasp"] is False
+
+
+def test_handle_grasp_is_not_off_handle():
+    r = result(carried_then(REST, 0.09))
+    assert r["held"] and r["carried"] and r["off_handle_grasp"] is False
+    assert result(carried_then(REST, 0.003, success=True))["off_handle_grasp"] is None
+
+
 def test_demo_end_state_is_success():
     dataset = os.getenv("SQUARE_RESET_DATASET")
     if not dataset:
@@ -210,5 +255,5 @@ def test_demo_end_state_is_success():
     env.step(actions[-1])
     final = env.env.sim.get_state().flatten()
     facts = classify_states(env, np.concatenate([states, final[None]]), T, actions=actions)
-    assert facts["stage"] == "success" and facts["final_seated"] and facts["held"]
+    assert facts["stage"] == "success" and facts["final_seated"] and facts["held"] and facts["carried"]
     assert facts["gripper_closed_at_loss"] is False  # a deliberate open at the release
