@@ -140,6 +140,39 @@ def test_place_high_and_tilted_release_on_peg_top():
     assert r["misaligned_by"] == "tilt" and r["slip"] is None
 
 
+def test_threaded_then_pulled_out_is_insert():
+    # Threaded at success height for 20 steps after the release, then lifted off the peg and
+    # dropped beside it: the furthest stage reached (insert) counts, not the final state.
+    tr = carried_then(REST, 0.003)
+    tr["peg_xy"][80:] = tr["axis_uv"][80:, 0] = 0.09
+    r = result(tr)
+    assert r["stage"] == "insert" and r["ever_threaded"] and r["unthreaded_after_threading"]
+    assert (r["first_threaded_step"], r["last_threaded_step"]) == (55, 79)  # lowered at 55
+    assert r["ever_seated"] and not r["final_threaded"]
+
+
+def test_brief_threading_stays_place():
+    tr = carried_then(REST, 0.09, release_z=0.15)  # released above the peg top
+    tr["peg_xy"][60:60 + int(T["min_hold_steps"]) - 1] = 0.003
+    tr["axis_uv"][60:60 + int(T["min_hold_steps"]) - 1, 0] = 0.003
+    r = result(tr)
+    assert r["stage"] == "place" and not r["ever_threaded"] and r["longest_threaded_run"] > 0
+
+
+def test_first_release_tags_survive_a_retry():
+    # First release high and tilted on the peg top, second release clean: the first_ tags keep
+    # the original cause.
+    tr = carried_then(0.14, 0.01, low=0.13, peg_top_w=-0.01, release_z=0.15, release_tilt=30.0)
+    tr["nut_z"][70:90] = 0.10
+    tr["grasp"][70:90] = True
+    tr["peg_xy"][70:90] = 0.005
+    tr["axis_uv"][70:90, 0] = 0.005
+    r = result(tr)
+    assert r["n_releases_near_peg"] == 2 and r["stage"] == "place"
+    assert r["first_high_release"] is True and r["first_misaligned_by"] == "tilt"
+    assert r["high_release"] is False and r["misaligned_release"] is False
+
+
 def test_insert_stuck_partway_down():
     r = result(carried_then(0.09, 0.005, low=0.06, peg_top_w=0.04))
     assert r["stage"] == "insert" and r["no_release"] is False

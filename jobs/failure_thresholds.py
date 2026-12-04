@@ -180,7 +180,7 @@ def main():
     # Nut pose relative to the peg when the gripper lets go near the peg (D14 addition):
     # a rollout's release can be compared with these demo percentiles.
     last = [f["last_release_near_peg"] for f in facts if f["last_release_near_peg"]]
-    first = [f["first_release_near_peg"] for f in facts if f["first_release_near_peg"]]
+    first = [f["first_release_near_peg"] for f in facts if f["n_releases_near_peg"] > 1]
 
     def offsets(rows):
         if not rows:

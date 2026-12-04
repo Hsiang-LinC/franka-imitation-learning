@@ -18,13 +18,18 @@ Level 1, stage (mutually exclusive; horizon 400, success = robosuite ``_check_su
 - ``grasp``: the nut was never held (finger-pad contact while lifted, sustained).
 - ``transport``: held, but never released near the peg (lost or put down elsewhere, or still
   carried away from the peg at the horizon).
-- ``place``: released near the peg (or still held near it at the horizon), and the peg is not
-  through the nut's hole at the end.
-- ``insert``: the peg is through the hole at the end but the episode did not succeed: the nut
-  is stuck above success height, or it is seated while the gripper stays too close for
-  ``_check_success()`` (then the cause tag ``no_release`` is set).
+- ``place``: released near the peg (or still held near it at the horizon), and the peg never
+  came through the nut's hole for a sustained run.
+- ``insert``: the peg was through the hole for >= ``min_hold_steps`` consecutive steps at some
+  time (furthest stage reached, even if the nut was pulled off again), and the episode did not
+  succeed: stuck above success height, pulled out, or seated while the gripper stays too close
+  for ``_check_success()`` (then the cause tag ``no_release`` is set).
 
-Level 2, cause tags at the decisive event (booleans, may co-occur; ``None`` = not applicable):
+The stage is the furthest stage reached, not the final state.
+
+Level 2, cause tags at the decisive event (booleans, may co-occur; ``None`` = not applicable).
+``high_release`` and ``misaligned_release`` are evaluated at the last release near the peg and,
+with a ``first_`` prefix, at the first one:
 
 - ``no_release`` (place, insert): at the horizon the gripper still touches the nut, holds it,
   or stays within the ``_check_success()`` reach distance of it.
@@ -207,6 +212,43 @@ def gripper_closed_through(actions, step, before, after):
     return bool(np.all(np.asarray(actions)[lo:hi, -1] > 0))
 
 
+def threaded_mask(trace, thresholds):
+    """Steps where the peg top has come through the nut's hole (``state_flags`` threaded)."""
+    axis = np.abs(np.asarray(trace["axis_uv"], float)).max(axis=1)
+    return (axis < thresholds["hole_half_width"]) & (
+        np.asarray(trace["peg_top"])[:, 2] > thresholds["nut_half_thickness"])
+
+
+def threading_facts(trace, thresholds):
+    """When and how deep the nut was on the peg; a run counts if it lasts >= min_hold_steps."""
+    threaded = threaded_mask(trace, thresholds)
+    final = len(threaded) - 1
+    sustained = [(a, b) for a, b in runs(threaded) if b - a >= thresholds["min_hold_steps"]]
+    steps = np.concatenate([np.arange(a, b) for a, b in sustained]) if sustained else np.array([], int)
+    nut_z = np.asarray(trace["nut_z"])
+    return {
+        "ever_threaded": bool(sustained),
+        "first_threaded_step": int(sustained[0][0]) if sustained else None,
+        "last_threaded_step": int(sustained[-1][1] - 1) if sustained else None,
+        "longest_threaded_run": int(max((b - a for a, b in runs(threaded)), default=0)),
+        "min_nut_z_while_threaded": _round(nut_z[steps].min()) if steps.size else None,
+        "ever_seated": bool(steps.size and (nut_z[steps] <= thresholds["seated_z"]).any()),
+        "unthreaded_after_threading": bool(sustained and sustained[-1][1] - 1 < final),
+    }
+
+
+def release_tags(release, thresholds):
+    """``high_release``, ``misaligned_release`` and ``misaligned_by`` at one release."""
+    if release is None:
+        return {"high_release": None, "misaligned_release": None, "misaligned_by": None}
+    fired = [name for name, value, limit in (
+        ("xy", release["xy"], thresholds["release_xy_max"]),
+        ("yaw", abs(release["yaw_err_deg"]), thresholds["release_abs_yaw_max"]),
+        ("tilt", release["tilt_deg"], thresholds["release_tilt_max"])) if value > limit]
+    return {"high_release": release["height"] > thresholds["release_height_max"],
+            "misaligned_release": bool(fired), "misaligned_by": "+".join(fired) or None}
+
+
 def episode_facts(trace, thresholds, actions=None):
     """Reduce a per-step trace to the facts that explain the stage and cause tags."""
     held = held_mask(trace, thresholds)
@@ -242,8 +284,8 @@ def episode_facts(trace, thresholds, actions=None):
         **{f"final_{k}": v for k, v in state_flags(trace, final, thresholds).items()},
         "n_releases_near_peg": len(releases),
         "last_release_near_peg": release_offset(trace, releases[-1] if releases else None),
-        "first_release_near_peg": (release_offset(trace, releases[0])
-                                   if len(releases) > 1 else None),  # only if different
+        "first_release_near_peg": release_offset(trace, releases[0] if releases else None),
+        **threading_facts(trace, thresholds),
         # Last loss of a lifted nut before the horizon (holds first, else brief lifts).
         "last_loss_step": lost[-1] if lost else None,
         "last_loss_peg_xy": _round(trace["peg_xy"][lost[-1]]) if lost else None,
@@ -260,7 +302,7 @@ def stage(facts):
         return "success"
     if not facts["held"]:
         return "grasp"
-    if facts["final_threaded"]:
+    if facts["ever_threaded"]:  # furthest stage reached, not the final state
         return "insert"
     if facts["n_releases_near_peg"] or (facts["final_held"] and facts["final_near_peg"]):
         return "place"
@@ -268,24 +310,22 @@ def stage(facts):
 
 
 def cause_tags(facts, thresholds, level1):
-    """Level 2: ``{cause: bool or None}`` plus ``misaligned_by`` (None = not applicable)."""
+    """Level 2: ``{cause: bool or None}``, ``misaligned_by`` and the release tags at the first
+    release near the peg (``first_`` prefix; a retry must not hide the original cause).
+    None = not applicable."""
     tags = {cause: None for cause in CAUSES}
     tags["misaligned_by"] = None
+    first = {"first_high_release": None, "first_misaligned_release": None,
+             "first_misaligned_by": None}
     if level1 in ("place", "insert"):
         tags["no_release"] = bool(facts["final_grasp"] or facts["final_held"]
                                   or facts["final_eef_nut"] <= thresholds["eef_on_nut"])
-        release = facts["last_release_near_peg"]
-        if release is not None:
-            tags["high_release"] = release["height"] > thresholds["release_height_max"]
-            fired = [name for name, value, limit in (
-                ("xy", release["xy"], thresholds["release_xy_max"]),
-                ("yaw", abs(release["yaw_err_deg"]), thresholds["release_abs_yaw_max"]),
-                ("tilt", release["tilt_deg"], thresholds["release_tilt_max"])) if value > limit]
-            tags["misaligned_release"] = bool(fired)
-            tags["misaligned_by"] = "+".join(fired) or None
+        tags.update(release_tags(facts["last_release_near_peg"], thresholds))
+        first = {f"first_{k}": v for k, v in
+                 release_tags(facts["first_release_near_peg"], thresholds).items()}
     elif level1 in ("grasp", "transport") and facts["gripper_closed_at_loss"] is not None:
         tags["slip"] = facts["gripper_closed_at_loss"]
-    return tags
+    return {**tags, **first}
 
 
 def classify(facts, thresholds):

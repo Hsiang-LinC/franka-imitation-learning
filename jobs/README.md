@@ -30,7 +30,7 @@ or `FIL_MAX_SECONDS` + 30 min pass, one line per round (`tests/test_pull_watch.p
 (BC-RNN epoch 1100 re-runs 6199135 / 6199136 reproduced all 100 eval rows and init hashes).
 `failure_thresholds.py` (container: Square failure thresholds, rules, demo statistics incl. release offsets and cause-tag p95s
 and demo consistency checks from the 180 ph train demos, to `configs/square/failure_thresholds.json`, D14).
-`classify_failures.py SEED:DIR ...` (container: offline stage, cause tags and facts from saved states, optional cross-table with
+`classify_failures.py SEED:DIR ...` (container: offline stage, cause tags and facts from saved states, recursive so it re-labels a phase-2 tree, optional gallery and cross-table with
 `results/square_failure_modes.csv`; BC-RNN epoch 1100 rows in `results/square_failure_auto_epoch1100.csv`).
 `fetch_checkpoints.sh` (login node, read-only: pinned phase-2 checkpoints from
 `configs/square/phase2_eval_checkpoints.json`) + `eval_square_policy.sh GROUP SEED BLOCKS` + `.py` (container
