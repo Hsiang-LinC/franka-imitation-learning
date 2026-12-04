@@ -87,3 +87,34 @@ def test_dp_arguments_parse_in_lerobot(fakes, tmp_path):
     assert cfg.save_checkpoint_to_hub and cfg.trackio.enable and cfg.trackio.project == PROJECT
     assert cfg.dataset.repo_id == "fake/dataset" and cfg.dataset.episodes == [0, 1]
     assert Path(cfg.output_dir).name == "dp"
+
+
+def entrypoint_dataset(env: dict) -> list[str]:
+    """DATASET and DATASET_MANIFEST as cloud/entrypoint.sh resolves them under `env`."""
+    import subprocess
+
+    script = f'source <(grep -E "^DATASET(_MANIFEST)?=" {base.ENTRYPOINT}); echo "$DATASET" "$DATASET_MANIFEST"'
+    out = subprocess.run(["bash", "-c", script], env={"PATH": "/usr/bin:/bin", **env},
+                         capture_output=True, text=True, check=True).stdout
+    return out.split()
+
+
+def test_dataset_defaults_and_abs_env():
+    """Defaults reproduce the delta runs; dp_abs.env.json changes only checkpoint repo and dataset (D15)."""
+    load = lambda path: json.loads((base.ROOT / path).read_text())
+    delta_manifest_path = "results/lerobot_dataset_manifest.json"
+    assert entrypoint_dataset({}) == [load(delta_manifest_path)["repo_id"], delta_manifest_path]
+
+    dp, dp_abs = load("cloud/dp.env.json"), load("cloud/dp_abs.env.json")
+    changed = {k for k in dp.keys() | dp_abs.keys() if dp.get(k) != dp_abs.get(k)}
+    assert changed == {"FIL_DP_REPO", "FIL_DATASET", "FIL_DATASET_MANIFEST"}
+    assert dp_abs["FIL_DP_REPO"] != dp["FIL_DP_REPO"]
+    selected = {k: dp_abs[k] for k in ("FIL_DATASET", "FIL_DATASET_MANIFEST")}
+    assert entrypoint_dataset(selected) == [dp_abs["FIL_DATASET"], dp_abs["FIL_DATASET_MANIFEST"]]
+
+    delta, absolute = load(delta_manifest_path), load(dp_abs["FIL_DATASET_MANIFEST"])
+    assert absolute["repo_id"] == dp_abs["FIL_DATASET"]
+    assert absolute["splits"] == delta["splits"]
+    assert (absolute["episodes"], absolute["frames"], absolute["fps"]) == (delta["episodes"], delta["frames"], delta["fps"])
+    assert {k: v for k, v in absolute["features"].items() if k != "action"} == \
+        {k: v for k, v in delta["features"].items() if k != "action"}

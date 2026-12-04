@@ -19,6 +19,10 @@
 #   live Trackio snapshots) and optionally FIL_SYNC_SECONDS (snapshot interval, default 60).
 #   dp also FIL_WORKERS_DP, FIL_DP_REPO (private checkpoint repo), FIL_TRACKIO_BUCKET and
 #   optionally FIL_SYNC_SECONDS.
+#   Optional for smoke, act and dp: FIL_DATASET (dataset repo, default Hsiang-Lin/square-ph-image84)
+#   and FIL_DATASET_MANIFEST (manifest path in this repo at FIL_REF, default
+#   results/lerobot_dataset_manifest.json); act and dp require the manifest's repo_id to equal
+#   FIL_DATASET. dp_abs.env.json selects the absolute-action dataset (D15).
 # RunPod sets RUNPOD_POD_ID and RUNPOD_API_KEY (pod-scoped) itself.
 set -uo pipefail
 
@@ -30,7 +34,8 @@ TRACKIO_DEST=${FIL_TRACKIO_BUCKET:+hf://buckets/$FIL_TRACKIO_BUCKET/runs/${RUNPO
 mkdir -p "$OUT"
 exec > >(tee -a "$OUT/entrypoint.log") 2>&1
 RAW="https://raw.githubusercontent.com/Hsiang-LinC/franka-imitation-learning/${FIL_REF}"
-DATASET=Hsiang-Lin/square-ph-image84
+DATASET=${FIL_DATASET:-Hsiang-Lin/square-ph-image84}
+DATASET_MANIFEST=${FIL_DATASET_MANIFEST:-results/lerobot_dataset_manifest.json}
 log() { echo "[$(date -u +%H:%M:%S)] $*"; }
 
 delete_pod() {
@@ -193,7 +198,7 @@ PY
 }
 
 report_env() {
-    log "mode $FIL_MODE | repo ref $FIL_REF | pod ${RUNPOD_POD_ID:-?}"
+    log "mode $FIL_MODE | repo ref $FIL_REF | pod ${RUNPOD_POD_ID:-?} | dataset $DATASET ($DATASET_MANIFEST)"
     python3 - <<'PY' > "$OUT/env.json"
 import json, os, platform, shutil, subprocess
 from importlib.metadata import version
@@ -288,18 +293,20 @@ list_checkpoint() {  # list_checkpoint <name> <run dir>
 }
 
 prepare_training() {  # prepare_training <checkpoint repo>...; prints dataset repo, revision, episodes
-    timeout 120 python3 - "$RAW" "$OUT" "$@" <<'PY'
+    timeout 120 python3 - "$RAW" "$OUT" "$DATASET" "$DATASET_MANIFEST" "$@" <<'PY'
 import json, os, re, sys
 from pathlib import Path
 from urllib.request import urlopen
 
 from huggingface_hub import HfApi
 
-raw, out, *model_repos = sys.argv[1:]
+raw, out, dataset, manifest_path, *model_repos = sys.argv[1:]
 api = HfApi()
-with urlopen(f"{raw}/results/lerobot_dataset_manifest.json", timeout=30) as response:
+with urlopen(f"{raw}/{manifest_path}", timeout=30) as response:
     manifest = json.load(response)
 repo = manifest["repo_id"]
+if repo != dataset:
+    raise SystemExit(f"Manifest {manifest_path} is for {repo}, not FIL_DATASET={dataset}")
 revision = manifest["revisions"]["train"]["commit"]
 episodes = manifest["splits"]["train"]
 if not re.fullmatch(r"[0-9a-f]{40}", revision):
@@ -392,7 +399,7 @@ probe)
 smoke)
     report_env
     monitor
-    python3 -c "import urllib.request; urllib.request.urlretrieve('$RAW/results/lerobot_dataset_manifest.json', '/root/fil/manifest.json')"
+    python3 -c "import urllib.request; urllib.request.urlretrieve('$RAW/$DATASET_MANIFEST', '/root/fil/manifest.json')"
     TRAIN=$(python3 -c "import json; print(json.dumps(json.load(open('/root/fil/manifest.json'))['splits']['train']))")
     R=/root/fil/out/runs
     COMMON=(--policy.device=cuda --policy.push_to_hub=false "--dataset.repo_id=$DATASET" --dataset.revision=train

@@ -13,6 +13,7 @@ Output: a LeRobotDataset with RGB + proprioception only (DECISIONS D7). The priv
 | ``observation.images.eye_in_hand``| ``obs/robot0_eye_in_hand_image``                         |
 | ``observation.state`` (9)        | ``robot0_eef_pos`` (3) + ``robot0_eef_quat`` (4) + ``robot0_gripper_qpos`` (2) |
 | ``action`` (7)                   | ``actions``: OSC_POSE delta (3 pos, 3 axis-angle rot, 1 gripper), in [-1, 1] |
+| ``action`` (10), ``--actions-hdf5``| ``actions`` of :mod:`franka_il.abs_actions`: absolute (3 pos, rot6d, 1 gripper), D15 |
 
 Episode ``i`` is ``demo_i`` (Square ph has demo_0 ... demo_199 without gaps); robomimic's
 masks (``train``, ``valid``, ``20_percent_train``, ...) therefore map to episode indices
@@ -23,9 +24,12 @@ episode subset. :func:`budget_stats` aggregates LeRobot's per-episode stats over
 episodes of one budget, in the same format, so that file can replace ``meta/stats.json`` on a
 per-budget Hub branch.
 
+With ``--actions-hdf5`` only the action column changes: images and state still come from the
+rendered hdf5, actions (10-D absolute) from the file written by ``franka_il.abs_actions``.
+
 Run inside the LeRobot container (Python >= 3.12), e.g.:
     PYTHONPATH=src python -m franka_il.lerobot_convert --images IMAGE_HDF5 --root OUT_DIR \\
-        --repo-id USER/square-ph-image84 [--n 3]
+        --repo-id USER/square-ph-image84 [--n 3] [--actions-hdf5 ABS_ACTIONS_HDF5]
 """
 
 from __future__ import annotations
@@ -54,9 +58,14 @@ STATE_NAMES = [
     "gripper_qpos_left", "gripper_qpos_right",
 ]
 ACTION_NAMES = ["dx", "dy", "dz", "drx", "dry", "drz", "gripper"]
+ACTION_NAMES_ABS = [  # absolute position, rot6d, gripper (franka_il.abs_actions, D15)
+    "x", "y", "z",
+    "rot6d_0", "rot6d_1", "rot6d_2", "rot6d_3", "rot6d_4", "rot6d_5",
+    "gripper",
+]
 
 
-def features() -> dict:
+def features(action_names: list[str] = ACTION_NAMES) -> dict:
     """LeRobot feature spec. Images use dtype "image" (PNG in parquet), not "video" (lossy)."""
     feats = {
         name: {
@@ -67,7 +76,7 @@ def features() -> dict:
         for name in CAMERAS.values()
     }
     feats["observation.state"] = {"dtype": "float32", "shape": (len(STATE_NAMES),), "names": STATE_NAMES}
-    feats["action"] = {"dtype": "float32", "shape": (len(ACTION_NAMES),), "names": ACTION_NAMES}
+    feats["action"] = {"dtype": "float32", "shape": (len(action_names),), "names": action_names}
     return feats
 
 
@@ -77,12 +86,12 @@ def sorted_demos(f: h5py.File) -> list[str]:
     return demos
 
 
-def episode_arrays(demo: h5py.Group) -> dict[str, np.ndarray]:
-    """One demo as LeRobot-feature arrays (frame axis first)."""
+def episode_arrays(demo: h5py.Group, actions: h5py.Group | None = None) -> dict[str, np.ndarray]:
+    """One demo as LeRobot-feature arrays (frame axis first); ``actions`` overrides the action source."""
     obs = demo["obs"]
     out = {lr: obs[src][()] for src, lr in CAMERAS.items()}
     out["observation.state"] = np.concatenate([obs[k][()] for k in STATE_KEYS], axis=1).astype(np.float32)
-    out["action"] = demo["actions"][()].astype(np.float32)
+    out["action"] = (demo if actions is None else actions)["actions"][()].astype(np.float32)
     T = len(out["action"])
     for name, arr in out.items():
         assert len(arr) == T, (name, arr.shape, T)
@@ -99,7 +108,10 @@ def mask_episodes(low_dim_hdf5: Path, mask: str) -> list[int]:
 
 
 def convert(images_hdf5: Path, root: Path, repo_id: str, n: int | None = None,
-            image_writer_threads: int = 4, overwrite: bool = False) -> Path:
+            image_writer_threads: int = 4, overwrite: bool = False,
+            actions_hdf5: Path | None = None) -> Path:
+    from contextlib import nullcontext
+
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
 
     if root.exists():
@@ -109,17 +121,22 @@ def convert(images_hdf5: Path, root: Path, repo_id: str, n: int | None = None,
     ds = LeRobotDataset.create(
         repo_id=repo_id,
         fps=FPS,
-        features=features(),
+        features=features(ACTION_NAMES if actions_hdf5 is None else ACTION_NAMES_ABS),
         root=root,
         robot_type=ROBOT_TYPE,
         use_videos=False,
         image_writer_threads=image_writer_threads,
     )
     t0 = time.perf_counter()
-    with h5py.File(images_hdf5, "r") as f:
+    with h5py.File(images_hdf5, "r") as f, \
+            (nullcontext() if actions_hdf5 is None else h5py.File(actions_hdf5, "r")) as fa:
         demos = sorted_demos(f)[:n]
+        if fa is not None:
+            assert sorted_demos(fa) == sorted_demos(f), "action source has other demos"
         for i, demo in enumerate(demos):
-            arrs = episode_arrays(f[f"data/{demo}"])
+            arrs = episode_arrays(f[f"data/{demo}"], None if fa is None else fa[f"data/{demo}"])
+            if fa is not None:
+                assert arrs["action"].shape[1] == len(ACTION_NAMES_ABS), arrs["action"].shape
             for t in range(len(arrs["action"])):
                 frame = {name: arr[t] for name, arr in arrs.items()}
                 frame["task"] = TASK
@@ -179,8 +196,11 @@ def main() -> None:
     ap.add_argument("--repo-id", required=True)
     ap.add_argument("--n", type=int, default=None, help="convert only the first n demos")
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--actions-hdf5", type=Path, default=None,
+                    help="take 10-D absolute actions from this franka_il.abs_actions file (D15)")
     args = ap.parse_args()
-    convert(args.images, args.root, args.repo_id, n=args.n, overwrite=args.overwrite)
+    convert(args.images, args.root, args.repo_id, n=args.n, overwrite=args.overwrite,
+            actions_hdf5=args.actions_hdf5)
     print("written:", args.root)
 
 
