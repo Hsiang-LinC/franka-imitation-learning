@@ -245,9 +245,12 @@ trained checkpoints.
   The adapter must reproduce the phase-1 initial-state hashes (robosuite 1.5.1 NutAssembly:
   seed `np.random` after building the env). No OOD list in phase 2.
 - **Episode:** horizon 400 steps (20 s), stop on success; robosuite `_check_success()`.
-  Failures are classified automatically from simulator state (`grasp_miss`, `drop`,
-  `on_peg_top`, `wedged`, `other`; thresholds measured on demo trajectories and frozen before
-  evaluation), and sampled clips are checked by eye.
+  Failures are classified automatically from simulator state in two levels
+  (`src/franka_il/failure_modes.py`): the furthest stage reached (`grasp`, `transport`,
+  `place`, `insert`; a nut held or carried counts as reaching transport) and cause tags
+  (`no_release`, `high_release`, `misaligned_release`, `slip`, `off_handle_grasp`).
+  Thresholds are measured on the demos (`configs/square/failure_thresholds.json`) and frozen
+  before evaluation; sampled clips are checked by eye.
 - **Diffusion Policy settings** follow the official Square image config
   (`diffusion-policy.cs.columbia.edu/data/experiments/image/square_ph/diffusion_policy_cnn`),
   not LeRobot 0.7.0 defaults: ResNet18 from scratch (`pretrained_backbone_weights=None`),
@@ -297,3 +300,38 @@ trained checkpoints.
   attributable CPU/RAM and GPU time-series data were not recovered. Full-run throughput
   and upload overhead remain pending. The pod self-deleted and account spend rate
   returned to zero.
+
+- **ACT not extended (2026-12-04, recorded after seeing seed-0 results):** c08 still rises at
+  100k (35, 39, 42, 45, 47), but no extension rule was pre-registered for ACT and the budget goes
+  to the DP absolute arm (D15) and phase-3 VLA fine-tuning. Reports state that c08 may be
+  under-trained. The chunk-size comparison is reported as an observation with cheap follow-up
+  analyses (e.g. closed-loop drift from the demo state distribution), not a retraining sweep.
+
+## D15 · DP follow-up interventions (draft 2026-12-04, #14)
+
+Exploratory analysis of the seed-0 runs found DP (39/50) behind ACT c08 (47/50) mainly in grasp:
+12 of 27 pooled DP grasp-stage failures close on the wrong side of the nut (as if it were rotated
+90° or 180°), in specific scenes where ACT succeeds; DP's successful grasps are as precise as
+ACT's. One single-variable DP arm is retrained, identical to the D14 DP run except for the
+action representation; a second arm is deferred:
+- **Absolute actions:** OSC `input_type="absolute"`, 10-D action (position, rot6d, gripper) as
+  in the official recipe; axis-angle is not used because 179/200 demos have 2π flips. The
+  upstream converter's `control_delta=False` has no effect in robosuite 1.5.1; the evaluator
+  sets `input_type`. Gate: a full 200-demo absolute replay paired with delta (no evidence
+  that absolute replays worse) before the dataset is built.
+  The absolute dataset lives in its own private Hub dataset repo (`square-ph-image84-abs`),
+  same images, train-only stats. No per-step clip at evaluation (official behaviour); the missing 5 cm / 0.5 rad delta clip is
+  reported as a known difference.
+- **Pretrained vision encoder: deferred.** LeRobot 0.7.0 refuses pretrained weights with
+  GroupNorm (`modeling_diffusion.py:526-529`), so the only unpatched option also swaps GroupNorm
+  for BatchNorm, whose running statistics LeRobot's EMA does not average. The DP paper's Table 5
+  (Square ph) gives 0.94 from scratch vs 0.92 ImageNet-finetuned, so the scratch encoder is not
+  expected to be the bottleneck. Revisit only if the absolute arm leaves the grasp failures.
+- **Observation (not pursued):** episodes that hover over the nut and never close the gripper
+  occur only with RGB policies (ACT 12/750, DP 3/250 on seed 0) and never with state-only
+  BC-RNN (0/100); in the DP clips the arm occludes the nut handle in agentview while hovering.
+  Not significant at this rate and no targeted fix exists; checked again after the absolute arm.
+- **Comparison:** each arm selects its checkpoint on seed 0 by the D14 rule; the selected
+  checkpoints are compared with DP 160k once on the seed-1 report resets (paired exact
+  McNemar, Wilson intervals). Seed-0 curves and failure stages are exploratory.
+
