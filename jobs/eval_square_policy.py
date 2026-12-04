@@ -19,7 +19,7 @@ Pass:   every episode's initial-state hash equals the phase-1 hash in
 
 Usage (accepted container, 4 CPU threads):
     python3 jobs/eval_square_policy.py --checkpoint <dir>/pretrained_model --dataset <low_dim_v15.hdf5> \
-        --seed 0 --first 0 --count 50 --out <run dir> [--ddim] [--provenance '{"repo": ...}']
+        --seed 0 --first 0 --count 50 --out <run dir> [--ddim [STEPS]] [--provenance '{"repo": ...}']
 """
 
 import argparse
@@ -68,7 +68,8 @@ def main():
     parser.add_argument("--first", type=int, default=0, help="first episode index of this block")
     parser.add_argument("--count", type=int, default=50, help="episodes in this block")
     parser.add_argument("--horizon", type=int, default=400)
-    parser.add_argument("--ddim", action="store_true", help="DP only: DDIM 10 steps on the same weights")
+    parser.add_argument("--ddim", type=int, nargs="?", const=10, default=None, metavar="STEPS",
+                        help="DP only: DDIM with STEPS inference steps (default 10) on the same weights")
     parser.add_argument("--n_action_steps", type=int, default=8,
                         help="required executed steps per prediction (checked against the config)")
     parser.add_argument("--threads", type=int, default=4)
@@ -84,7 +85,8 @@ def main():
     config = json.loads((args.checkpoint / "config.json").read_text())
     if config.get("n_action_steps") != args.n_action_steps:
         raise SystemExit(f"checkpoint executes {config.get('n_action_steps')} steps, expected {args.n_action_steps}")
-    policy, pre, post = load_policy(args.checkpoint, ddim=args.ddim)
+    policy, pre, post = load_policy(args.checkpoint, ddim=args.ddim is not None,
+                                    ddim_steps=10 if args.ddim is None else args.ddim)
     env = build_square_env(args.dataset, args.seed, rgb=True)
     for _ in range(args.first):  # consume the earlier starts' placement draws
         reset_episode(env)
@@ -124,7 +126,7 @@ def main():
                        "model_sha256": sha256(args.checkpoint / "model.safetensors")},
         "settings": {"seed": args.seed, "first": args.first, "count": args.count,
                      "horizon": args.horizon, "n_action_steps": config.get("n_action_steps"),
-                     "sampler": ("DDIM 10" if args.ddim else
+                     "sampler": (f"DDIM {args.ddim}" if args.ddim is not None else
                                  f"{config.get('noise_scheduler_type')} {config.get('num_inference_steps')}")
                      if config["type"] == "diffusion" else None,
                      "threads": args.threads, "torch_seed": "seed * 1000 + episode"},

@@ -68,8 +68,12 @@ def initial_state_hash(state):
     return hashlib.sha1(np.round(values[1:], 6).tobytes()).hexdigest()[:12]
 
 
-def load_policy(checkpoint, *, ddim=False, processors_path=None):
-    """Load local LeRobot weights and their saved processors for CPU evaluation."""
+def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
+    """Load local LeRobot weights and their saved processors for CPU evaluation.
+
+    ``ddim=True`` samples a Diffusion Policy with DDIM in ``ddim_steps`` steps instead of its
+    trained DDPM schedule; weights and ``num_train_timesteps`` stay those of the checkpoint.
+    """
     from lerobot.configs.policies import PreTrainedConfig
     from lerobot.policies.factory import get_policy_class, make_pre_post_processors
 
@@ -82,9 +86,11 @@ def load_policy(checkpoint, *, ddim=False, processors_path=None):
     if ddim:
         if config.type != "diffusion":
             raise ValueError("The DDIM override requires a Diffusion Policy checkpoint")
+        if not 1 <= ddim_steps <= config.num_train_timesteps:
+            raise ValueError(f"ddim_steps must be in 1..{config.num_train_timesteps}, got {ddim_steps}")
         # Set the scheduler before construction. The saved weights are shared.
         config.noise_scheduler_type = "DDIM"
-        config.num_inference_steps = 10
+        config.num_inference_steps = ddim_steps
 
     policy = get_policy_class(config.type).from_pretrained(
         checkpoint, config=config, strict=True, local_files_only=True
