@@ -37,6 +37,9 @@ still be used for smoke runs. The prepaid balance limit and approval for top-ups
 
 ## Launch (each launch needs explicit approval)
 
+Work through the `runpod-launch` skill (`.claude/skills/runpod-launch/SKILL.md`) before,
+during and after every paid pod.
+
 The entrypoint is fetched from GitHub, so the commit must be pushed first.
 
 ```bash

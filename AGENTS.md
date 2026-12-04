@@ -31,7 +31,8 @@ for one decision at a time when the user needs to act ("Reply structure").
 ## Agent skills
 
 Procedures live in `.claude/skills/` (SKILL.md format; other agents can read them as plain
-Markdown): `session-resume`, `experiment-design`, `result-analysis`, all following
+Markdown): `session-resume`, `experiment-design`, `result-analysis`, `runpod-launch` (before, during
+and after every paid pod), all following
 `.claude/skills/_shared/COMMUNICATION.md`. Skills hold procedures and checklists, never facts:
 facts and decisions stay in `docs/`. Record decisions in docs/DECISIONS.md also while tentative.
 
