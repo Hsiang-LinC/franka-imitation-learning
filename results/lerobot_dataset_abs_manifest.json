@@ -4,17 +4,16 @@
  "private": true,
  "license": "mit (source robomimic/robomimic_datasets is MIT)",
  "format": "LeRobotDataset v3.0 (LeRobot 0.7.0), images as PNG (lossless)",
- "status": "draft: built and tested on CLAIX, not pushed (Hub fields pending; D15 replay gate and upload approval pending)",
  "revisions": {
   "main": {
-   "commit": "pending",
+   "commit": "8a0e810e2e0da89c37e4d773f1d72af02f1cf7e3",
    "tag": "v3.0",
    "stats": "dataset-wide (all 200 episodes)",
    "local_info_sha256": "d349a9f9d337989f21678ee2829a911e61bf9186b0cb20cb5e720b21fc974848",
    "local_stats_sha256": "f78f74d5e2c283b30adb8383c1c96d358c211795ae0e7a91b2611f78469db77b"
   },
   "train": {
-   "commit": "pending",
+   "commit": "e121c62baa83d1c342e6d58a2832f5afbea38a72",
    "stats": "meta/stats.json from the 180 train episodes",
    "stats_sha256": "7c22831afd2d9b2c8b4f34085c576a69c386373e993f03303542b08b8b127f14"
   }
@@ -240,10 +239,10 @@
   "source": "robomimic/robomimic_datasets v1.5/square/ph @ 74fa0184 (demo_v15.hdf5, low_dim_v15.hdf5 sha256 45d8cabb...14951)",
   "render": "jobs/render_images.sh, job 6124658, commit dfa0f0d; image_84.hdf5 sha256 8a5f02d5b2ca089cf9ae1c67f6a602b82faedd7fdf1fe9fc24f82d2eb43567ea (same images as Hsiang-Lin/square-ph-image84; only the action column differs)",
   "abs_actions": "src/franka_il/abs_actions.py (upstream robomimic RobomimicAbsoluteActionConverter on low_dim_v15.hdf5, read-only), CLAIX devel job 6236458, 123 s, container lerobot-square@sha256:c15771e77b63; abs_actions_10d.hdf5 sha256 e92f16a7470dc08ee9920bb8250cd37bfdfdb55b8db5419e79c796f9b1354b14; rot6d round-trip max matrix error 9.2e-07; 7-D goals identical to the feasibility probe npz",
-  "convert": "ACTIONS=abs jobs/convert_lerobot.sh, CLAIX devel job 6236495, on 6cfff66 + uncommitted D15 changes (replace with the commit)",
+  "convert": "ACTIONS=abs jobs/convert_lerobot.sh, CLAIX devel job 6236495; code committed as c8d3c1e",
   "tests": "tests/test_lerobot_dataset.py with FIL_ACTIONS_HDF5: 4 passed (T1-T4)",
-  "replay_gate": "pending (D15: full 200-demo absolute replay paired with delta)",
-  "push": "pending (jobs/push_lerobot_hub.py)"
+  "replay_gate": "passed 2026-12-04: full 200-demo replay, robosuite OSC input_type=absolute; delta 181/200, abs rot6d 190/200 (abs 7-D 191/200); delta-only 2 (demo_17, demo_21), rot6d-only 11; exact McNemar p=0.022; runs/abs_action_probe/full200/part0-3.json",
+  "push": "jobs/push_lerobot_hub.py from CLAIX login node, 2026-12-04"
  },
  "train_usage": "--dataset.repo_id=Hsiang-Lin/square-ph-image84-abs --dataset.revision=<train commit> --dataset.episodes=<splits.train>"
 }
