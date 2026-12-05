@@ -132,7 +132,9 @@ def convert(images_hdf5: Path, root: Path, repo_id: str, n: int | None = None,
             (nullcontext() if actions_hdf5 is None else h5py.File(actions_hdf5, "r")) as fa:
         demos = sorted_demos(f)[:n]
         if fa is not None:
-            assert sorted_demos(fa) == sorted_demos(f), "action source has other demos"
+            # A trial image file (N demos) is a subset of the full action source.
+            missing = sorted(set(demos) - set(sorted_demos(fa)))
+            assert not missing, f"action source lacks demos {missing[:5]}"
         for i, demo in enumerate(demos):
             arrs = episode_arrays(f[f"data/{demo}"], None if fa is None else fa[f"data/{demo}"])
             if fa is not None:
