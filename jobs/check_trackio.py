@@ -1,6 +1,6 @@
 """Flag silent failures in a pulled Trackio snapshot of the RunPod ACT sweep (#17).
 
-Reads the snapshot through Trackio's public CLI (`trackio list runs`, `trackio get metric --json`)
+Reads the snapshot through Trackio's public CLI (`trackio list runs`, `trackio get run|metric --json`)
 with TRACKIO_DIR set, gathers per-run facts and passes them to `rules`, which decides what is
 wrong. Standard library only; the Trackio CLI next to this interpreter is used if present.
 
@@ -26,6 +26,7 @@ RECENT = 10  # loss points (and throughput intervals) kept per run
 # Thresholds (2026-12-03 defaults; revisit after the first real run). A normal gap between logs is
 # about 30 s (log_freq 200 at ~0.17 s/step with three runs on one GPU) plus up to 60 s of sync
 # lag; a 20k-step checkpoint save and Hub upload adds a pause, so a stall means 15 min silent.
+# A run whose latest step has reached its configured `steps` has finished and is never stalled.
 STALL_SECONDS = 15 * 60
 SLOW_FRACTION = 0.5   # WARN when a run's median steps/s is below half the fastest other run's
 DIVERGE_FACTOR = 3.0  # WARN when the last 3 losses' median exceeds 3x the lowest loss seen
@@ -46,7 +47,7 @@ def trackio_json(trackio_dir: Path, *args: str) -> dict:
     return json.loads(result.stdout)
 
 
-def run_facts(values: list[dict], now: datetime) -> dict:
+def run_facts(values: list[dict], now: datetime, terminal_step: int | None = None) -> dict:
     """Facts of one run from its train/loss points (`step`, `timestamp`, `value`), by step."""
     points = sorted(values, key=lambda point: point["step"])
     times = [datetime.fromisoformat(point["timestamp"]) for point in points]
@@ -60,6 +61,7 @@ def run_facts(values: list[dict], now: datetime) -> dict:
     last_time = max(times) if times else None
     return {
         "latest_step": points[-1]["step"] if points else None,
+        "terminal_step": terminal_step,
         "num_points": len(points),
         "last_log_utc": last_time.isoformat() if last_time else None,
         "seconds_since_last_log": (now - last_time).total_seconds() if last_time else None,
@@ -74,12 +76,17 @@ def gather(trackio_dir: Path, project: str, now: datetime) -> dict[str, dict]:
     runs = trackio_json(trackio_dir, "list", "runs", "--project", project)["runs"]
     facts = {}
     for run in runs:
+        try:  # LeRobot logs its TrainPipelineConfig as the run config; `steps` is the last update
+            config = trackio_json(trackio_dir, "get", "run", "--project", project, "--run", run)
+            terminal_step = (config.get("config") or {}).get("steps")
+        except RuntimeError:
+            terminal_step = None
         try:
             values = trackio_json(trackio_dir, "get", "metric", "--project", project, "--run", run,
                                   "--metric", LOSS)["values"]
         except RuntimeError:  # no loss logged yet
             values = []
-        facts[run] = run_facts(values, now)
+        facts[run] = run_facts(values, now, terminal_step if isinstance(terminal_step, int) else None)
     return facts
 
 
@@ -88,6 +95,8 @@ def rules(runs: dict[str, dict]) -> list[tuple[str, str, str]]:
 
     `runs` maps each Trackio run name (e.g. `act-c08-1a2b3c4d`) to its facts:
       latest_step            int | None    highest logged training step (None: nothing logged yet)
+      terminal_step          int | None    configured number of training steps (`steps` in the
+                                           run config; None if the run logged no config)
       num_points             int           number of train/loss points logged so far
       last_log_utc           str | None    ISO time of the newest log (Trackio's flush time)
       seconds_since_last_log float | None  seconds from that log to when this check ran
@@ -106,7 +115,9 @@ def rules(runs: dict[str, dict]) -> list[tuple[str, str, str]]:
         if bad:
             findings.append(("ERROR", run, f"non-finite loss in last {len(f['recent_losses'])} points"))
         idle = f["seconds_since_last_log"]
-        if idle is not None and idle > STALL_SECONDS:
+        finished = f.get("terminal_step") is not None and f["latest_step"] is not None \
+            and f["latest_step"] >= f["terminal_step"]
+        if idle is not None and idle > STALL_SECONDS and not finished:
             findings.append(("ERROR", run, f"no new log for {idle / 60:.0f} min (step {f['latest_step']})"))
         others = [rate for other, rate in rates.items() if other != run]
         if run in rates and others and rates[run] < SLOW_FRACTION * max(others):

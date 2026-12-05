@@ -118,7 +118,8 @@ TRACKIO_DIR=$HPCWORK/franka-il/runs/trackio_live/<pod-id>/trackio trackio show -
 
 The pull swaps a symlink to the new snapshot atomically. `--check` runs
 `jobs/check_trackio.py`, which prints one line per ERROR/WARN finding (stalled steps, NaN
-loss, throughput drops, divergence) and exits 1 on any ERROR. Use the RunPod monitors for
+loss, throughput drops, divergence) and exits 1 on any ERROR. A run that has reached its
+configured `--steps` (from the Trackio run config) counts as finished, not stalled. Use the RunPod monitors for
 pod status and lifecycle logs.
 
 To follow a whole run, start one watcher in the background instead of an ad-hoc loop:
