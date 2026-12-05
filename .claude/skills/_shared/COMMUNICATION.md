@@ -87,10 +87,19 @@ chat is not where status lives.
   facts and decisions to `docs/` (link, do not copy). Result-analysis notebooks keep their outputs;
   lesson and working notebooks are committed without outputs (rule in `notebooks/README.md`).
 
+## Delegated work
+
+Work done by a subagent or another session is a claim, not evidence. Before relaying it to the
+user or building on it, check it yourself: rerun the key diff, count or test, and read every
+sentence it wrote into the repo for meaning (a reversed comparison passes every test). Say
+what you checked; label the rest `pending`.
+
 ## Never
 
 - Claim a result that is not in the output; call loss improvement task improvement.
 - Silently resolve a conflict between remote state (issues, Project) and `docs/`.
-- Spend money, publish (push, Hub, release) or install into existing envs/containers without an
-  explicit yes for that action.
+- Spend money, publish to the Hub or a release, merge a pull request, or install into existing
+  envs/containers without an explicit yes for that action. GitHub housekeeping (commit and
+  push to branches, issue comments and edits, closing issues with evidence, opening PRs) is
+  pre-authorized by the user (2026-12-05).
 - Put private paths, node names, credentials or personal logs in the repo or issues.

@@ -70,6 +70,7 @@ tests, power) and [baseline evidence](docs/BASELINE.md). Clips are re-rendered f
 | [Baseline](docs/BASELINE.md) | Version pins, upstream entry points, handoffs |
 | [Session context](docs/PROJECT_CONTEXT.md) | Current state and next step |
 | [Decisions](docs/DECISIONS.md) | Current design decisions and open questions |
+| [Research process](docs/RESEARCH_PROCESS.md) | How results are produced and checked, with example traces |
 | [Compute](docs/COMPUTE.md) | CPU simulation, H100 training, storage |
 | [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md) | Fair comparisons and run records |
 

@@ -52,3 +52,18 @@ can verify. Follow `.claude/skills/_shared/COMMUNICATION.md`.
   user's text polished (grammar, overclaims). Keep the executed outputs, within the limits in
   `notebooks/README.md`.
 - Update `docs/BASELINE.md` (or the relevant doc) by replacing stale lines, not appending logs.
+- If an analysis definition changes later (a classifier rule, a threshold, a metric), recompute
+  with provenance as in the `review-response` skill ("If the fix can change results").
+
+## Publish (README, model cards, figures, clips)
+
+- Each headline claim has one figure or clip and a confidence label; wording follows the test
+  ("consistent with", "no evidence of difference"), never stronger.
+- Model cards take every value from a source (train config on the Hub, run report, manifest,
+  episode CSV): checkpoint tag and commit, weights folder (EMA or not), inputs and action
+  format, dataset revision, hyperparameters, GPU and CPU model, image digest, launcher commit,
+  selection and report results, limitations, license chosen by the user. Read the card back
+  from the Hub after upload and check the tags did not move.
+- Captions and alt text are checked against the frames and actions they describe.
+- Before committing or uploading: scan for private paths, node names and tokens. Every Hub
+  upload needs an explicit yes (AGENTS.md).
