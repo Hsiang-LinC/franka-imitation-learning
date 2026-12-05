@@ -12,7 +12,7 @@
 #       instead of the 7-D delta actions; same images, separate output folder and stats file (`_abs`).
 # Submit from the repo root after jobs/render_images.sh:
 #   sbatch --job-name=square-convert --output="$HPCWORK/franka-il/runs/logs/%x-%j.out" jobs/convert_lerobot.sh
-#   ACTIONS=abs sbatch --job-name=square-convert-abs --output=... jobs/convert_lerobot.sh
+#   sbatch --export=ALL,ACTIONS=abs --job-name=square-convert-abs --output=... jobs/convert_lerobot.sh
 #SBATCH --job-name=convert
 #SBATCH --partition=devel
 #SBATCH --cpus-per-task=4
