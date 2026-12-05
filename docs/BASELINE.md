@@ -270,6 +270,15 @@ hashes match). Evidence, job IDs and Hub revisions: #14.
 - Absolute actions mainly remove grasp and place failures (seed-0 pooled over 5 checkpoints:
   grasp 30 → 15, place 23 → 16). Exploratory on seed 1: ACT vs DP delta 9 vs 2 (p = 0.065),
   ACT vs DP absolute 3 vs 3; no ranking (D13).
+- DP paper check (D13 pipeline check, exit gate): the paper's Table 2 (visual policy, Square ph)
+  gives DP-CNN 0.98 max / 0.92 mean of the last 10 checkpoints (3 training seeds, position
+  control; its footnote says robomimic evaluations used 22 initial states, not 50). Our DP
+  absolute 47/50 (Wilson 84–98%) contains 0.92, so the LeRobot pipeline reproduces the paper
+  within our uncertainty. DP delta (67–89%) lies below it, as expected for velocity-style
+  actions (paper §4.2, Fig. 4; whether Fig. 4 includes Square is not stated). Differences: one
+  training seed, 160k steps, LeRobot model details (D14), selection on seed 0 then one report
+  seed instead of a checkpoint mean. BC-RNN for reference: paper state-based LSTM-GMM
+  0.95 / 0.73 vs our 74% (state, seed 1).
 - DDIM (exploratory, seed 0, DP delta 160k): DDIM 10 40/50, DDIM 5 39/50 vs DDPM 100 39/50
   (p = 1), median 31 / 25 s vs 121 s per episode.
 - Analysis: `notebooks/05_phase2_results.ipynb` from `results/square_phase2_episodes.csv`
