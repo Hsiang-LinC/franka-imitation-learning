@@ -20,6 +20,9 @@ checked in notebook 04 §7).
 job 6153417: ~450 DP and ~860 ACT samples/s per worker; 4090 pods need 2 DP workers).
 `inference_timing.sh` + `.py` (container: DP/ACT chunk inference per thread count and batch, Square `env.step`
 with and without 84×84 rendering, to `results/inference_timing.json`; evaluation stays on CLAIX, D1; job 6162902).
+`pi0_cpu_feasibility.sh` + `.py` (container: load `lerobot/pi0_base` / `pi05_base` with the Square
+features, time one 50-step chunk per dtype and thread count on CPU, project evaluation core-h, to
+`results/pi0_cpu_feasibility.json`; snapshots downloaded on a copy node first; D16; job 6271866).
 `compare_replay.py REF CAND` pairs two `replay_check.py` reports per demo (exact McNemar, flip-rate
 bound, always-fail check); container acceptance (D9, #28): job 6002369 vs 5929426.
 `pull_trackio.sh POD [--check]` (login node: latest Trackio snapshot of a RunPod ACT sweep, or DP run with `FIL_TRACKIO_PROJECT=franka-square-dp`, from the private

@@ -340,3 +340,28 @@ action representation; a second arm is deferred:
   action representation later DP work uses. Details:
   docs/BASELINE.md, notebooks/05, #14.
 
+
+## D16 · Phase-3 scope follows job-relevant skills (tentative 2026-12-06, #22)
+
+The portfolio targets robot-learning engineering roles (VLA post-training, deployment to
+real-time control, evaluation rigor), not a research contribution, so phase 3 adds skills
+rather than repeating published sweeps. Tentative scope, revises D8:
+- **Pretrained VLA:** `pi0_base` + LoRA (LeRobot 0.7.0 built-in `--peft.*`) on the full
+  180-demo Square split, evaluated by the frozen protocol (D14) next to ACT and DP. Replaces
+  SmolVLA as the main arm; SmolVLA only as a cheap pipeline check if needed.
+- **Deployment:** execution-horizon sweep on existing checkpoints (evaluation only), inference
+  latency and, if feasible, quantization of the VLA, all judged by closed-loop success.
+- **Demoted:** the multi-budget data-efficiency sweep (D8) becomes optional (at most one extra
+  low budget); a harder task is not pursued.
+- **Feasibility (measured 2026-12-06, job 6271866, `results/pi0_cpu_feasibility.json`):**
+  `lerobot/pi0_base` and `pi05_base` load into the accepted container unchanged (all keys loaded)
+  and run on CLAIX CPU. pi0 per 50-step chunk at batch 1: float32 4.23 s (8 threads) / 2.93 s
+  (16); bfloat16 1.78 s / 1.35 s; pi05 is 5–20% slower. Job MaxRSS 37 GiB. Projected 100-episode
+  evaluation (upper bound, full 400 steps): pi0 bfloat16 at 8 threads about 30 core-h, so
+  evaluation stays on CLAIX. The PaliGemma tokenizer loads without `sentencepiece` (fast
+  tokenizer; task prompt 15 of 48 tokens, exact round trip), so no image rebuild is needed.
+  `google/paligemma-3b-pt-224` is gated: the Gemma license was accepted on the account
+  (2026-12-06); the RunPod token must also be able to read it (unchecked).
+- **Open:** training and evaluation dtype (bfloat16 is a protocol setting to record), LoRA
+  hyperparameters versus the upstream recipe, training steps; GPU cost is still the
+  unmeasured $10–25 estimate until a RunPod smoke.
