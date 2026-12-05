@@ -324,8 +324,8 @@
   "demo_cause_tags_at_last_release": {
    "high_release": 9,
    "misaligned_release": 27,
-   "no_release": 0,
-   "note": "demos tagged as if they had failed at the place stage; expected about 5% per release threshold and 0 no_release"
+   "no_release": 1,
+   "note": "demos tagged as if they had failed at the place stage; expected about 5% per release threshold; no_release is near 0 (it also fires when a gripper geom still touches a seated nut with the end effector out of reach)"
   },
   "carried": {
    "definition": "any gripper collision geom touches the nut while nut_z > lift_height, nut_low_z > support_low_z and not threaded, for >= min_hold_steps steps after settle_steps (no new threshold); all 200 demos (train + valid)",

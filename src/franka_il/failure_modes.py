@@ -322,6 +322,7 @@ def episode_facts(trace, thresholds, actions=None):
         "final_peg_top_w": _round(trace["peg_top"][final][2]),
         "final_eef_nut": _round(trace["eef_nut"][final]),
         "final_grasp": bool(trace["grasp"][final]),
+        "final_contact": bool(trace["contact"][final]),
         "final_held": bool(held[final]),
         "final_carried": bool(carried[final]),
         **{f"final_{k}": v for k, v in state_flags(trace, final, thresholds).items()},
@@ -363,7 +364,8 @@ def cause_tags(facts, thresholds, level1):
     first = {"first_high_release": None, "first_misaligned_release": None,
              "first_misaligned_by": None}
     if level1 in ("place", "insert"):
-        tags["no_release"] = bool(facts["final_grasp"] or facts["final_held"]
+        tags["no_release"] = bool(facts["final_grasp"] or facts["final_contact"]
+                                  or facts["final_held"]
                                   or facts["final_eef_nut"] <= thresholds["eef_on_nut"])
         tags.update(release_tags(facts["last_release_near_peg"], thresholds))
         first = {f"first_{k}": v for k, v in

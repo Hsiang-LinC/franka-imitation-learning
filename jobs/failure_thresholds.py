@@ -229,7 +229,8 @@ def main():
         "misaligned_release": sum(bool(t["misaligned_release"]) for t in demo_tags),
         "no_release": sum(bool(t["no_release"]) for t in demo_tags),
         "note": "demos tagged as if they had failed at the place stage; expected about 5% "
-                "per release threshold and 0 no_release",
+                "per release threshold; no_release is near 0 (it also fires when a gripper geom "
+                "still touches a seated nut with the end effector out of reach)",
     }
     n = len(tr)
     end_success = sum(bool(t["success"][-1]) for t in tr)

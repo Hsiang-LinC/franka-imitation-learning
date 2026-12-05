@@ -223,6 +223,19 @@ def test_hooked_carry_dropped_near_peg_is_place_without_release_tags():
     assert r["high_release"] is None  # release thresholds are calibrated on handle grasps
 
 
+def test_hooked_on_one_finger_at_peg_until_horizon_is_no_release():
+    # Carried on one finger to the peg and still touching it at the horizon, without a two-pad
+    # grasp or a hold and with the end effector beyond the _check_success() reach distance.
+    z = np.full(STEPS, REST)
+    z[10:] = 0.15
+    xy = np.full(STEPS, 0.3)
+    xy[40:] = 0.03
+    r = result(hooked(z, xy, axis_uv=0.03))
+    assert r["final_contact"] and not (r["final_grasp"] or r["final_held"])
+    assert r["final_eef_nut"] > T["eef_on_nut"]
+    assert r["stage"] == "place" and r["no_release"] is True
+
+
 def test_contact_on_table_or_on_peg_is_not_a_carry():
     # Tipped on its edge on the table (centre above lift_height, lowest corner on the table).
     tipped = hooked(np.full(STEPS, 0.044), 0.3, low=0.0)
