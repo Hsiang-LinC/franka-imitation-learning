@@ -1,20 +1,48 @@
 """Square rollout helpers shared by the phase-2 policies."""
 
+import copy
 import hashlib
 from pathlib import Path
 
 import numpy as np
 
-from franka_il.lerobot_convert import ACTION_NAMES, CAMERAS, IMAGE_SHAPE, STATE_KEYS
+from franka_il.lerobot_convert import ACTION_NAMES, ACTION_NAMES_ABS, CAMERAS, IMAGE_SHAPE, STATE_KEYS
+
+ACTION_MODES = {len(ACTION_NAMES): "delta", len(ACTION_NAMES_ABS): "absolute"}
 
 
-def build_square_env(dataset_path, seed, *, rgb=False):
-    """Build the pinned Square environment and seed phase-1 object placement."""
+def action_mode(config):
+    """``"delta"`` (7-D) or ``"absolute"`` (10-D, D15) from a policy config's output action shape.
+
+    ``config`` is a LeRobot ``PreTrainedConfig`` or the dict of its ``config.json``.
+    """
+    features = config["output_features"] if isinstance(config, dict) else config.output_features
+    action = features["action"]
+    shape = tuple(action["shape"] if isinstance(action, dict) else action.shape)
+    if len(shape) != 1 or shape[0] not in ACTION_MODES:
+        raise ValueError(f"Unsupported Square action shape {shape}; expected (7,) delta or (10,) absolute")
+    return ACTION_MODES[shape[0]]
+
+
+def controller_input_type(env):
+    """The right arm OSC's ``input_type`` ("delta" or "absolute") of a built Square env."""
+    return env.env.robots[0].part_controllers["right"].input_type
+
+
+def build_square_env(dataset_path, seed, *, rgb=False, absolute=False):
+    """Build the pinned Square environment and seed phase-1 object placement.
+
+    ``absolute=True`` builds the arm OSC with ``input_type="absolute"`` (world-frame goals, D15)
+    instead of the dataset's delta controller; everything else is the dataset metadata.
+    """
     from robomimic.utils import env_utils, file_utils, obs_utils
 
     metadata = file_utils.get_env_metadata_from_dataset(str(dataset_path))
     if metadata["env_name"] != "NutAssemblySquare":
         raise ValueError(f"Expected Square environment metadata, got {metadata['env_name']}")
+    if absolute:
+        metadata = copy.deepcopy(metadata)
+        metadata["env_kwargs"]["controller_configs"]["body_parts"]["right"]["input_type"] = "absolute"
 
     if rgb:
         # Use the same robomimic observation path that rendered the training dataset.
@@ -33,6 +61,9 @@ def build_square_env(dataset_path, seed, *, rgb=False):
         env = env_utils.create_env_from_metadata(
             env_meta=metadata, render=False, render_offscreen=False, use_image_obs=False
         )
+    expected = "absolute" if absolute else "delta"
+    if controller_input_type(env) != expected:
+        raise RuntimeError(f"Square OSC input_type is {controller_input_type(env)!r}, expected {expected!r}")
     # robosuite 1.5.1 uses NumPy's global RNG for Square placement. Phase 1
     # seeds it after environment construction, which itself samples placements.
     np.random.seed(seed)
@@ -105,12 +136,38 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
     return policy, preprocessor, postprocessor
 
 
-def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400):
-    """Execute up to one Square episode and return its outcome and replay states."""
+def simulator_action(action, *, absolute=False):
+    """One policy action, (1, 7) delta or (1, 10) absolute, -> the finite 7-D simulator action.
+
+    Absolute actions (position, rot6d, gripper) become position, axis-angle, gripper for an
+    absolute OSC (franka_il.abs_actions.rot6d_to_abs7). No per-step clipping (D15).
+    """
+    names = ACTION_NAMES_ABS if absolute else ACTION_NAMES
+    if action.shape != (1, len(names)) or not np.isfinite(action).all():
+        raise ValueError(f"Expected one finite {len(names)}-D Square action, got shape {action.shape}")
+    if absolute:
+        from franka_il.abs_actions import rot6d_to_abs7
+
+        action = rot6d_to_abs7(action)
+        if action.shape != (1, len(ACTION_NAMES)) or not np.isfinite(action).all():
+            raise ValueError(f"rot6d conversion gave a non-finite or misshaped action {action}")
+    return action[0]
+
+
+def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolute=False):
+    """Execute up to one Square episode and return its outcome and replay states.
+
+    ``absolute`` must match the policy's action mode (``action_mode``) and the env's OSC
+    (``build_square_env(..., absolute=...)``). ``actions`` holds the executed 7-D simulator
+    actions in both modes, so replay and failure classification stay in one action space.
+    """
     import torch
 
     if horizon < 1:
         raise ValueError("horizon must be positive")
+    expected = "absolute" if absolute else "delta"
+    if controller_input_type(env) != expected:
+        raise ValueError(f"env OSC input_type is {controller_input_type(env)!r}, policy actions are {expected}")
 
     policy.reset()
     preprocessor.reset()
@@ -122,10 +179,9 @@ def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400):
         for _ in range(horizon):
             batch = preprocessor(policy_observation(observation))
             action = postprocessor(policy.select_action(batch)).detach().cpu().numpy()
-            if action.shape != (1, len(ACTION_NAMES)) or not np.isfinite(action).all():
-                raise ValueError(f"Expected one finite Square action, got shape {action.shape}")
-            observation, _, done, info = env.step(action[0])
-            actions.append(action[0].copy())
+            executed = simulator_action(action, absolute=absolute)
+            observation, _, done, info = env.step(executed)
+            actions.append(executed.copy())
             states.append(env.env.sim.get_state().flatten())
             success = bool(info["is_success"]["task"])
             if success or done:

@@ -1,0 +1,58 @@
+{
+ "purpose": "Phase-2 selection evaluation of the absolute-action DP arm on phase-1 reset seed 0 (D15, #14). Tags resolved to commits with HfApi.list_repo_refs (read-only); 040000-080000 on 2026-12-04 during training, 120000-200000 on 2026-12-05 after the run (pod cnss0ibjrhk13s) ended.",
+ "settings": {
+  "seed": 0,
+  "episodes": 50,
+  "horizon": 400,
+  "executed_steps": 8,
+  "dp_sampler": "DDPM 100 (checkpoint config)",
+  "action": "absolute 10-D (position, rot6d, gripper), executed as 7-D on an absolute OSC"
+ },
+ "checkpoints": [
+  {
+   "name": "dpabs-040000",
+   "group": "dpabs",
+   "repo": "Hsiang-Lin/fil-square-dp-abs-v1",
+   "tag": "040000",
+   "commit": "8a2dd4b48294eb9e4e419529ea8bc54174694807",
+   "folder": "checkpoints/040000/pretrained_model_ema",
+   "ddim": false
+  },
+  {
+   "name": "dpabs-080000",
+   "group": "dpabs",
+   "repo": "Hsiang-Lin/fil-square-dp-abs-v1",
+   "tag": "080000",
+   "commit": "246215c570e13c1754049f698980b3e88e1319e0",
+   "folder": "checkpoints/080000/pretrained_model_ema",
+   "ddim": false
+  },
+  {
+   "name": "dpabs-120000",
+   "group": "dpabs",
+   "repo": "Hsiang-Lin/fil-square-dp-abs-v1",
+   "tag": "120000",
+   "commit": "8266f260d1da2d1edb4a98d0a96f0305e042a0a0",
+   "folder": "checkpoints/120000/pretrained_model_ema",
+   "ddim": false
+  },
+  {
+   "name": "dpabs-160000",
+   "group": "dpabs",
+   "repo": "Hsiang-Lin/fil-square-dp-abs-v1",
+   "tag": "160000",
+   "commit": "b147036074327336abfdc798118cdf34493f322e",
+   "folder": "checkpoints/160000/pretrained_model_ema",
+   "ddim": false
+  },
+  {
+   "name": "dpabs-200000",
+   "group": "dpabs",
+   "repo": "Hsiang-Lin/fil-square-dp-abs-v1",
+   "tag": "200000",
+   "commit": "982966d36e6b72df94e7edc40be2c3e07949ef20",
+   "folder": "checkpoints/200000/pretrained_model_ema",
+   "ddim": false
+  }
+ ]
+}

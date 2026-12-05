@@ -9,6 +9,11 @@ block are replayed without a policy (they only consume the placement draws), and
 torch generator is seeded per episode (seed * 1000 + i), so a block's results do not depend on
 the layout.
 
+The action mode comes from the checkpoint's output action shape (franka_il.rollout.action_mode):
+7-D delta actions run on the dataset's delta OSC; 10-D absolute actions (position, rot6d,
+gripper; D15) are converted to 7-D and run on an absolute OSC, without per-step clipping. Saved
+actions are the executed 7-D simulator actions in both modes; eval.json records the mode.
+
 Input:  a local ``pretrained_model`` (or ``pretrained_model_ema``) folder and the Square dataset
         (environment metadata only).
 Output: <out>/eval.json (versions, checkpoint provenance, settings, per-episode rows with the
@@ -35,8 +40,8 @@ import torch
 
 from franka_il.failure_modes import CAUSES, STAGES, THRESHOLDS_PATH, load_thresholds
 from franka_il.rollout import (
-    build_square_env, episode_record, initial_state_hash, load_episode, load_policy,
-    reset_episode, run_episode, save_episode,
+    action_mode, build_square_env, controller_input_type, episode_record, initial_state_hash,
+    load_episode, load_policy, reset_episode, run_episode, save_episode,
 )
 
 PHASE1 = Path(__file__).resolve().parents[1] / "results/square_eval_episodes.csv"
@@ -85,9 +90,15 @@ def main():
     config = json.loads((args.checkpoint / "config.json").read_text())
     if config.get("n_action_steps") != args.n_action_steps:
         raise SystemExit(f"checkpoint executes {config.get('n_action_steps')} steps, expected {args.n_action_steps}")
+    mode = action_mode(config)
+    absolute = mode == "absolute"
     policy, pre, post = load_policy(args.checkpoint, ddim=args.ddim is not None,
                                     ddim_steps=10 if args.ddim is None else args.ddim)
-    env = build_square_env(args.dataset, args.seed, rgb=True)
+    if action_mode(policy.config) != mode:
+        raise SystemExit("config.json and the loaded policy disagree on the action shape")
+    env = build_square_env(args.dataset, args.seed, rgb=True, absolute=absolute)
+    print(f"action mode {mode}: policy {policy.config.output_features['action'].shape[0]}-D, "
+          f"OSC input_type {controller_input_type(env)}", flush=True)
     for _ in range(args.first):  # consume the earlier starts' placement draws
         reset_episode(env)
 
@@ -96,7 +107,7 @@ def main():
     for i in episodes:
         torch.manual_seed(args.seed * 1000 + i)
         t0 = time.time()
-        episode = run_episode(env, policy, pre, post, horizon=args.horizon)
+        episode = run_episode(env, policy, pre, post, horizon=args.horizon, absolute=absolute)
         seconds = round(time.time() - t0, 1)
         sha = initial_state_hash(episode["initial_state"])
         if sha != expected[i]:
@@ -122,9 +133,10 @@ def main():
                      "robosuite": robosuite.__version__, "mujoco": mujoco.__version__,
                      "python": platform.python_version()},
         "checkpoint": {**json.loads(args.provenance), "folder": args.checkpoint.name,
-                       "type": config["type"],
+                       "type": config["type"], "action_mode": mode,
                        "model_sha256": sha256(args.checkpoint / "model.safetensors")},
-        "settings": {"seed": args.seed, "first": args.first, "count": args.count,
+        "settings": {"action_mode": mode, "osc_input_type": controller_input_type(env),
+                     "seed": args.seed, "first": args.first, "count": args.count,
                      "horizon": args.horizon, "n_action_steps": config.get("n_action_steps"),
                      "sampler": (f"DDIM {args.ddim}" if args.ddim is not None else
                                  f"{config.get('noise_scheduler_type')} {config.get('num_inference_steps')}")
@@ -141,7 +153,7 @@ def main():
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "eval.json").write_text(json.dumps(report, indent=1) + "\n")
-    print(f"{report['n_success']}/{report['n_episodes']} success, stages {report['stages']}, causes {report['cause_tags']}, "
+    print(f"{mode}: {report['n_success']}/{report['n_episodes']} success, stages {report['stages']}, causes {report['cause_tags']}, "
           f"paired with phase 1: {report['paired_with_phase1']}")
     return 1 if mismatched else 0
 
