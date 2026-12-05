@@ -16,6 +16,38 @@ Progress is measured by closed-loop task success, not training loss.
 Two tracks run side by side: upstream code (robomimic) produces reported
 results; small from-scratch implementations explain how the methods work.
 
+## Results so far
+
+Square (robomimic proficient-human demos, 180 for training), 50 held-out report resets
+(seed 1). Every policy runs in the same frozen evaluator: same initial states, 400-step horizon,
+robosuite success check, 8 executed steps per prediction. Checkpoints were chosen on a separate
+set of 50 selection resets (seed 0).
+
+| Policy (inputs) | Successes | 95% Wilson |
+|---|---|---|
+| BC-RNN, robomimic, epoch 1100 (state only: object pose + proprioception) | 37/50 (74%) | 60–84% |
+| ACT, LeRobot, chunk 8, 100k steps (RGB + proprioception) | 47/50 (94%) | 84–98% |
+| Diffusion Policy, LeRobot, delta actions, 160k (RGB + proprioception) | 40/50 (80%) | 67–89% |
+| Diffusion Policy, LeRobot, absolute actions, 160k (RGB + proprioception) | 47/50 (94%) | 84–98% |
+
+![Square report resets: success with 95% Wilson intervals](docs/figures/square_phase2_report.png)
+
+Findings, with how far each one holds:
+
+1. **RGB policies match or beat the state-only baseline** (descriptive): ACT and DP with absolute
+   actions reach 94% from camera images vs 74% for BC-RNN with the true object pose. Inputs, code and
+   training budget differ, so this is not a controlled comparison.
+2. **Absolute actions help Diffusion Policy** (consistent, not confirmed): +14 percentage points over
+   delta actions, in the same direction on both reset sets and in line with the Diffusion Policy
+   paper's position-control result. The pre-registered paired test gave p = 0.092 (power ≈ 0.29
+   at n = 50), so it is not significant.
+3. **DDIM with 10 steps runs about 4× faster than DDPM with 100 steps** (exploratory, selection resets):
+   39 vs 40/50 successes, no visible change.
+
+Details: [phase-2 analysis notebook](notebooks/05_phase2_results.ipynb) (failure stages, paired
+tests, power) and [baseline evidence](docs/BASELINE.md). The rollout clips in `docs/media/` show the
+phase-1 BC-RNN policy; ACT and DP clips are pending. A project page (DECISIONS D12) follows after phase 3.
+
 | Doc | Purpose |
 |---|---|
 | [Roadmap](docs/ROADMAP.md) | Phases, exit gates, issue mapping |
@@ -40,14 +72,10 @@ Upstream checkouts, datasets, checkpoints and videos live outside this repositor
 
 ## Status
 
-**Phase 1, step 0 — Lift warm-up complete.** All 200 Lift ph demonstrations
-succeeded in open-loop replay. The state-based BC-RNN trained for 200 epochs on
-CPU. After reloading, the selected checkpoint succeeded in 49/50 closed-loop
-rollouts on a fresh seed (seed 1).
-
-**Next in Phase 1.** Replay the Can ph demonstrations and record task success
-and a video before training. See the [baseline guide](docs/BASELINE.md) for
-run evidence and the [roadmap](docs/ROADMAP.md) for the remaining steps.
+**Phase 2 (ACT and Diffusion Policy on Square) reported**; see Results so far. Phase 1
+(Lift warm-up, Can and Square BC-RNN baselines) is complete. Next is phase 3: a VLA, demonstration
+budgets and the action execution horizon. See the [roadmap](docs/ROADMAP.md) and the
+[session context](docs/PROJECT_CONTEXT.md) for the current step.
 
 Track work in [Issues](https://github.com/Hsiang-LinC/franka-imitation-learning/issues)
 and the [Project](https://github.com/users/Hsiang-LinC/projects/3/views/1).
