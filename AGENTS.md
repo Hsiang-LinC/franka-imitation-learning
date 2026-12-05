@@ -59,7 +59,8 @@ Notebooks are learning narratives, small inspections and result analysis. One no
 has one purpose and explicit prerequisites/outputs. Do not run long training implicitly
 with Run All or depend on variables from another notebook. Use persisted manifests,
 configs, run IDs and checkpoint paths between chapters. Jobs run upstream entry points
-with explicit Python environments. Keep notebook outputs sanitized and small.
+with explicit Python environments. Result-analysis notebooks keep their outputs; others are committed without outputs
+(notebooks/README.md).
 
 Keep configs/ for project experiment settings, jobs/ for Slurm scripts and requirements/
 for tested dependencies. Add reusable src/ modules only when integration requires them.

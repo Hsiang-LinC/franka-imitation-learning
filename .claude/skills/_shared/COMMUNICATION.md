@@ -84,7 +84,8 @@ chat is not where status lives.
 - **Predictions**: the prompt goes in a cell before the result cell; the user answers below it.
 - **Chat replies** stay short: which cells changed, what needs the user, the one open decision.
 - The board is a working view, not the record: verified evidence still goes to the issue,
-  facts and decisions to `docs/` (link, do not copy). Strip outputs before committing.
+  facts and decisions to `docs/` (link, do not copy). Result-analysis notebooks keep their outputs;
+  lesson and working notebooks are committed without outputs (rule in `notebooks/README.md`).
 
 ## Never
 

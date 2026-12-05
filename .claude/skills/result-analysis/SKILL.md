@@ -49,5 +49,6 @@ can verify. Follow `.claude/skills/_shared/COMMUNICATION.md`.
   intervals/tests, explanation of flips/failures, what remains pending. No private paths or node
   names. If the user accepts a revised criterion, record the old and new criterion and why.
 - Notebook: small result files in `results/`; a figure per claim; a "Findings" cell with the
-  user's text polished (grammar, overclaims). Clear outputs before committing.
+  user's text polished (grammar, overclaims). Keep the executed outputs, within the limits in
+  `notebooks/README.md`.
 - Update `docs/BASELINE.md` (or the relevant doc) by replacing stale lines, not appending logs.

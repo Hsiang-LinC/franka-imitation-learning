@@ -5,7 +5,13 @@ validation run as scripts (`jobs/`, via Slurm on CLAIX or `!python jobs/...` on 
 they write small persisted artifacts (`results/*.csv`, `results/*.json`, run IDs, checkpoint
 paths). Notebooks only read those artifacts, so Run All never launches a job and each
 notebook reopens without running earlier ones. Each notebook opens with purpose, kernel/venv,
-inputs, outputs, runtime and success check. Keep outputs small and free of private paths.
+inputs, outputs, runtime and success check.
+
+**Committed outputs.** Result-analysis notebooks (00b, 01, 02, 05, 99) are committed executed, so
+figures and tables render on GitHub. Their outputs must contain no private paths, node names,
+tokens or long logs, and the notebook stays under about 1 MB; save each figure also to
+`docs/figures/`. Lesson and working notebooks (00, 03, 04, exercises) are committed without
+outputs.
 
 ## Chapters
 
