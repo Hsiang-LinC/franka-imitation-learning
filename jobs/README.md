@@ -12,8 +12,34 @@ upstream `dataset_states_to_obs.py`, then low-dim agreement with `low_dim_v15.hd
 in notebook 03; full run job 6124658: 200/200 pass, #16).
 `convert_lerobot.sh [N]` (container: `src/franka_il/lerobot_convert.py` to LeRobotDataset v3 with PNG images,
 `tests/test_lerobot_dataset.py` T1–T4, `train`-budget stats; job 6124874, 4 passed, #16).
+`policy_shapes.sh` + `policy_shapes.py` (container: real module shapes, call counts and parameter counts of
+LeRobot ACT and DP for the Square features, plus config defaults, to `results/policy_shapes.json`; job 6147130,
+checked in notebook 04 §7).
+`dataloader_throughput.sh` + `.py` (container, offline: LeRobot data-loading samples/s and RSS/PSS per
+`num_workers` for ACT and DP on CPU, to `results/dataloader_throughput.json`; sizes RunPod workers, #29;
+job 6153417: ~450 DP and ~860 ACT samples/s per worker; 4090 pods need 2 DP workers).
+`inference_timing.sh` + `.py` (container: DP/ACT chunk inference per thread count and batch, Square `env.step`
+with and without 84×84 rendering, to `results/inference_timing.json`; evaluation stays on CLAIX, D1; job 6162902).
 `compare_replay.py REF CAND` pairs two `replay_check.py` reports per demo (exact McNemar, flip-rate
 bound, always-fail check); container acceptance (D9, #28): job 6002369 vs 5929426.
+`pull_trackio.sh POD [--check]` (login node: latest Trackio snapshot of a RunPod ACT sweep, or DP run with `FIL_TRACKIO_PROJECT=franka-square-dp`, from the private
+bucket, atomic local swap for `trackio show`) + `check_trackio.py` (per-run facts and ERROR/WARN rules; #17;
+mocked in `tests/test_trackio_sync.py`); `--watch [--every MIN] [--env FILE]` repeats pull + check until the pod is gone
+or `FIL_MAX_SECONDS` + 30 min pass, one line per round (`tests/test_pull_watch.py`).
+`eval_cpu.sh` with `SAVE_STATES=1` / `eval_checkpoints.py --states_dir` keeps every episode's MuJoCo states
+(BC-RNN epoch 1100 re-runs 6199135 / 6199136 reproduced all 100 eval rows and init hashes).
+`failure_thresholds.py` (container: Square failure thresholds, rules, demo statistics incl. release offsets and cause-tag p95s
+and demo consistency checks from the 180 ph train demos, to `configs/square/failure_thresholds.json`, D14).
+`classify_failures.py SEED:DIR ...` (container: offline stage, cause tags and facts from saved states, recursive so it re-labels a phase-2 tree, optional gallery and cross-table with
+`results/square_failure_modes.csv`; BC-RNN epoch 1100 rows in `results/square_failure_auto_epoch1100.csv`).
+Stage = furthest stage reached: grasp (never held nor carried), transport, place, insert. Held = both finger pads on the
+lifted nut; carried = any gripper geom on the lifted, off-table, unthreaded nut (e.g. hooked on a finger), both for
+≥ `min_hold_steps`. Tags: `no_release`, `high_release`, `misaligned_release` (held releases only), `slip`, and
+`off_handle_grasp` (carried, never held; 0/200 demos). Definitions in `src/franka_il/failure_modes.py`.
+`fetch_checkpoints.sh` (login node, read-only: pinned phase-2 checkpoints from
+`configs/square/phase2_eval_checkpoints.json`) + `eval_square_policy.sh GROUP SEED BLOCKS` + `.py` (container
+array: LeRobot ACT/DP closed-loop eval in episode blocks, phase-1 hash check, states + failure stage and cause tags per episode;
+login-node smoke only, full runs pending).
 Jobs invoke upstream training/replay/rollout entry points with an explicit environment,
 configuration and external output location.
 

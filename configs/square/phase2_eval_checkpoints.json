@@ -1,0 +1,192 @@
+{
+ "purpose": "Phase-2 selection evaluation on phase-1 reset seed 0 (D14, #14). Tags resolved to commits on 2026-12-03 with HfApi.list_repo_refs (read-only).",
+ "settings": {
+  "seed": 0,
+  "episodes": 50,
+  "horizon": 400,
+  "executed_steps": 8,
+  "dp_sampler": "DDPM 100 (checkpoint config)"
+ },
+ "checkpoints": [
+  {
+   "name": "act-c08-020000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c08",
+   "tag": "020000",
+   "commit": "5f4a48bf0dccc0567e347b9b3e80e0d3ec64f46b",
+   "folder": "checkpoints/020000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c08-040000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c08",
+   "tag": "040000",
+   "commit": "b4a2d9c916f592972eb830628d104a115c0cf888",
+   "folder": "checkpoints/040000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c08-060000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c08",
+   "tag": "060000",
+   "commit": "e17e4e895ad6428f6c70f155a415e623e289afed",
+   "folder": "checkpoints/060000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c08-080000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c08",
+   "tag": "080000",
+   "commit": "6864206cdd5aa29135110857aed3fbdc76c1b5c0",
+   "folder": "checkpoints/080000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c08-100000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c08",
+   "tag": "100000",
+   "commit": "f357dad642d5b732039b6b032ac2243d3a750587",
+   "folder": "checkpoints/100000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c20-020000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c20",
+   "tag": "020000",
+   "commit": "7247fe1a1575f10347571b057d411a67db714956",
+   "folder": "checkpoints/020000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c20-040000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c20",
+   "tag": "040000",
+   "commit": "fe98d7ca2062d85e3d3f76a2074beeadd9e7c90c",
+   "folder": "checkpoints/040000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c20-060000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c20",
+   "tag": "060000",
+   "commit": "7dc19588ac1ada5032d5f157b120a721e291058a",
+   "folder": "checkpoints/060000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c20-080000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c20",
+   "tag": "080000",
+   "commit": "8eef43abf27fdd97e7d03745d5521d64abcb3f6c",
+   "folder": "checkpoints/080000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c20-100000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c20",
+   "tag": "100000",
+   "commit": "e15752ef7d2a5ec260db828f05c3bea1acb8da2d",
+   "folder": "checkpoints/100000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c40-020000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c40",
+   "tag": "020000",
+   "commit": "7cdca0e62746ae61e469a5856489c792667dc4c8",
+   "folder": "checkpoints/020000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c40-040000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c40",
+   "tag": "040000",
+   "commit": "fc62ecebf6a744b1aa2a148e2120cf98b9671b5e",
+   "folder": "checkpoints/040000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c40-060000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c40",
+   "tag": "060000",
+   "commit": "4fce0361acfcc037ac401bef518895e2faf611d6",
+   "folder": "checkpoints/060000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c40-080000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c40",
+   "tag": "080000",
+   "commit": "c21250aa6c928dddb10bc4e686d11bde197ee5ea",
+   "folder": "checkpoints/080000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "act-c40-100000",
+   "group": "act",
+   "repo": "Hsiang-Lin/fil-square-act-v1-c40",
+   "tag": "100000",
+   "commit": "860cfde9ddc5ac22491d56d7c28f449d3767c2f2",
+   "folder": "checkpoints/100000/pretrained_model",
+   "ddim": false
+  },
+  {
+   "name": "dp-040000",
+   "group": "dp",
+   "repo": "Hsiang-Lin/fil-square-dp-v1",
+   "tag": "040000",
+   "commit": "794a91016b80a52216e72565348489d0d17e6e3f",
+   "folder": "checkpoints/040000/pretrained_model_ema",
+   "ddim": false
+  },
+  {
+   "name": "dp-080000",
+   "group": "dp",
+   "repo": "Hsiang-Lin/fil-square-dp-v1",
+   "tag": "080000",
+   "commit": "b4238475e17646fa76d0a8a18bd36eaf7e32b0de",
+   "folder": "checkpoints/080000/pretrained_model_ema",
+   "ddim": false
+  },
+  {
+   "name": "dp-120000",
+   "group": "dp",
+   "repo": "Hsiang-Lin/fil-square-dp-v1",
+   "tag": "120000",
+   "commit": "71a3b57f6371c8969e7f5c0abacbedca9626ce17",
+   "folder": "checkpoints/120000/pretrained_model_ema",
+   "ddim": false
+  },
+  {
+   "name": "dp-160000",
+   "group": "dp",
+   "repo": "Hsiang-Lin/fil-square-dp-v1",
+   "tag": "160000",
+   "commit": "e63e28f9510ee1ea29d206136ceadeff44573432",
+   "folder": "checkpoints/160000/pretrained_model_ema",
+   "ddim": false
+  },
+  {
+   "name": "dp-200000",
+   "group": "dp",
+   "repo": "Hsiang-Lin/fil-square-dp-v1",
+   "tag": "200000",
+   "commit": "f1c5ea94e88cf929b63151c6e4ecd7b5cfed634a",
+   "folder": "checkpoints/200000/pretrained_model_ema",
+   "ddim": false
+  }
+ ]
+}

@@ -1,0 +1,1601 @@
+seed,arm,method,inputs,action_mode,chunk_size,step,sampler,checkpoint,hub_commit,episode,success,steps,seconds,init_sha1,stage,no_release,high_release,misaligned_release,slip,off_handle_grasp
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,0,1,156,21.8,e98d9158dd9d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,1,1,151,22.9,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,2,0,400,52.8,ea5724c2a9b0,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,3,0,400,54.4,95c35cf7b22b,place,1,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,4,1,143,21.9,4c38b315eecf,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,5,0,400,50.4,7d56ef7a3897,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,6,1,135,19.2,43406998b78f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,7,1,137,18.3,94a9658056b2,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,8,1,152,20.3,4e3d97354b89,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,9,1,155,21.7,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,10,1,129,18.8,b3dad14f5de8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,11,0,400,50.6,222c0d786878,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,12,0,400,51.9,0e0fd7e5aa09,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,13,1,124,19.2,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,14,1,135,19.3,34733ad339a0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,15,1,122,17.8,be005898ac9b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,16,1,203,27.4,8d2c17330a1f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,17,1,140,21.3,386a66f941d8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,18,1,129,19.8,79dd67033656,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,19,0,400,46.6,babdcc006c43,place,0,1,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,20,1,171,24.4,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,21,1,119,17.7,e42481791e19,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,22,0,400,51.6,3e8578d60388,place,1,1,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,23,1,130,17.9,f16f41a5ee67,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,24,0,400,45.9,138ee4ac046f,place,0,1,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,25,1,127,17.8,c2e469482431,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,26,1,115,16.0,216ef10cb307,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,27,1,121,16.6,d9d59434e79d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,28,1,129,17.7,cc2d6aac963c,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,29,1,122,16.6,aa79b31addde,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,30,1,166,20.0,5ca7edc228a6,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,31,1,152,19.7,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,32,1,170,22.8,a0043703621b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,33,1,134,18.3,8276fb493645,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,34,1,209,28.0,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,35,0,400,48.9,e6a7ac4f26c1,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,36,0,400,48.5,3e639992b00f,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,37,0,400,45.5,f3bbf63a98dd,place,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,38,1,138,19.1,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,39,1,230,29.4,0e5dfe164c71,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,40,1,142,18.7,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,41,0,400,49.2,363da587e43a,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,42,0,400,48.8,d63d6605ff17,place,0,1,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,43,0,400,50.8,a1a77bbaf275,place,0,1,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,44,0,400,49.7,236eaf87d5b8,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,45,1,140,19.6,804aaf867ac1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,46,1,163,21.4,2c41e4c525b4,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,47,1,329,38.4,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,48,1,120,16.8,37ba80253278,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,20000,,act-c08-020000,5f4a48bf,49,1,126,17.4,344f61eed1c5,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,0,1,121,24.2,e98d9158dd9d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,1,1,170,25.0,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,2,1,238,31.8,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,3,1,183,53.4,95c35cf7b22b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,4,0,400,69.5,4c38b315eecf,transport,0,0,0,1,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,5,1,148,24.2,7d56ef7a3897,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,6,1,155,23.4,43406998b78f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,7,1,152,25.2,94a9658056b2,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,8,0,400,118.0,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,9,1,125,17.3,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,10,1,112,16.7,b3dad14f5de8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,11,1,155,34.1,222c0d786878,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,12,0,400,55.7,0e0fd7e5aa09,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,13,0,400,53.7,bf935ee9fb4a,place,0,1,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,14,1,244,29.6,34733ad339a0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,15,1,119,16.5,be005898ac9b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,16,1,187,23.8,8d2c17330a1f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,17,1,238,32.5,386a66f941d8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,18,1,113,27.1,79dd67033656,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,19,1,163,24.5,babdcc006c43,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,20,1,117,18.2,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,21,0,400,51.6,e42481791e19,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,22,1,127,17.1,3e8578d60388,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,23,0,400,51.2,f16f41a5ee67,insert,1,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,24,1,154,31.0,138ee4ac046f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,25,0,400,47.4,c2e469482431,place,0,0,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,26,0,400,41.2,216ef10cb307,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,27,1,115,14.6,d9d59434e79d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,28,0,400,44.9,cc2d6aac963c,place,0,0,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,29,1,134,16.8,aa79b31addde,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,30,1,163,19.0,5ca7edc228a6,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,31,1,170,19.3,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,32,1,160,19.4,a0043703621b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,33,0,400,45.3,8276fb493645,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,34,1,164,21.1,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,35,1,159,19.9,e6a7ac4f26c1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,36,1,119,15.2,3e639992b00f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,37,1,121,15.3,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,38,1,116,15.3,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,39,1,129,16.0,0e5dfe164c71,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,40,1,138,16.7,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,41,0,400,41.1,363da587e43a,place,1,1,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,42,1,170,22.4,d63d6605ff17,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,43,1,277,34.6,a1a77bbaf275,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,44,1,216,27.1,236eaf87d5b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,45,1,117,16.5,804aaf867ac1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,46,1,124,15.5,2c41e4c525b4,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,47,1,163,18.4,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,48,1,119,15.0,37ba80253278,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,40000,,act-c08-040000,b4a2d9c9,49,1,158,19.2,344f61eed1c5,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,0,1,131,17.1,e98d9158dd9d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,1,1,131,18.0,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,2,1,215,27.3,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,3,1,172,22.4,95c35cf7b22b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,4,1,202,25.8,4c38b315eecf,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,5,1,156,19.8,7d56ef7a3897,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,6,1,136,16.7,43406998b78f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,7,1,168,18.7,94a9658056b2,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,8,0,400,41.9,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,9,1,156,19.0,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,10,0,400,43.6,b3dad14f5de8,insert,0,0,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,11,0,400,45.9,222c0d786878,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,12,1,175,20.3,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,13,1,205,24.3,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,14,1,140,16.3,34733ad339a0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,15,1,248,28.4,be005898ac9b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,16,1,161,18.2,8d2c17330a1f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,17,1,128,16.3,386a66f941d8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,18,1,114,14.6,79dd67033656,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,19,1,161,17.4,babdcc006c43,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,20,0,400,42.9,ad5b59bd2c32,transport,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,21,1,135,16.4,e42481791e19,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,22,1,123,15.3,3e8578d60388,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,23,1,237,28.4,f16f41a5ee67,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,24,1,189,22.6,138ee4ac046f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,25,1,118,18.5,c2e469482431,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,26,1,120,18.8,216ef10cb307,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,27,1,113,16.9,d9d59434e79d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,28,1,147,21.1,cc2d6aac963c,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,29,1,119,16.9,aa79b31addde,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,30,1,193,24.1,5ca7edc228a6,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,31,1,165,22.4,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,32,0,400,51.1,a0043703621b,insert,1,1,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,33,1,115,16.7,8276fb493645,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,34,1,143,20.8,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,35,1,148,21.9,e6a7ac4f26c1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,36,1,152,22.8,3e639992b00f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,37,0,400,50.0,f3bbf63a98dd,insert,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,38,1,178,26.5,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,39,0,400,49.3,0e5dfe164c71,insert,0,0,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,40,0,400,49.9,1d7194eb9b3d,insert,0,0,1,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,41,1,120,17.3,363da587e43a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,42,1,186,26.8,d63d6605ff17,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,43,1,127,20.6,a1a77bbaf275,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,44,1,160,23.7,236eaf87d5b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,45,1,115,17.3,804aaf867ac1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,46,1,164,22.0,2c41e4c525b4,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,47,1,161,24.3,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,48,1,116,17.3,37ba80253278,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,60000,,act-c08-060000,e17e4e89,49,1,124,22.0,344f61eed1c5,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,0,1,128,17.4,e98d9158dd9d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,1,1,169,23.4,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,2,1,179,23.9,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,3,1,155,21.2,95c35cf7b22b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,4,1,200,27.1,4c38b315eecf,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,5,1,146,19.9,7d56ef7a3897,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,6,1,194,25.3,43406998b78f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,7,1,152,19.1,94a9658056b2,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,8,0,400,47.6,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,9,1,181,23.1,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,10,1,193,24.8,b3dad14f5de8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,11,1,162,22.1,222c0d786878,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,12,1,124,16.6,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,13,1,128,17.6,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,14,1,144,18.9,34733ad339a0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,15,1,124,16.9,be005898ac9b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,16,1,159,19.5,8d2c17330a1f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,17,1,123,17.5,386a66f941d8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,18,1,108,15.5,79dd67033656,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,19,1,181,22.0,babdcc006c43,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,20,1,139,18.9,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,21,1,124,16.6,e42481791e19,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,22,1,150,19.4,3e8578d60388,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,23,1,163,20.7,f16f41a5ee67,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,24,1,168,20.7,138ee4ac046f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,25,0,400,51.0,c2e469482431,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,26,1,117,17.5,216ef10cb307,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,27,1,144,20.5,d9d59434e79d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,28,0,400,50.8,cc2d6aac963c,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,29,1,146,19.2,aa79b31addde,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,30,1,157,19.8,5ca7edc228a6,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,31,1,136,20.2,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,32,0,400,55.9,a0043703621b,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,33,1,149,21.7,8276fb493645,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,34,1,154,24.4,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,35,1,155,24.7,e6a7ac4f26c1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,36,1,128,21.5,3e639992b00f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,37,0,400,52.5,f3bbf63a98dd,insert,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,38,1,160,24.3,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,39,1,175,26.7,0e5dfe164c71,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,40,1,168,27.1,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,41,1,123,20.8,363da587e43a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,42,1,144,21.8,d63d6605ff17,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,43,1,162,26.0,a1a77bbaf275,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,44,1,139,20.4,236eaf87d5b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,45,1,122,18.4,804aaf867ac1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,46,1,129,21.0,2c41e4c525b4,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,47,1,174,23.3,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,48,1,174,26.3,37ba80253278,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,80000,,act-c08-080000,6864206c,49,1,130,20.8,344f61eed1c5,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,0,1,177,22.4,e98d9158dd9d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,1,1,157,21.4,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,2,1,171,22.6,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,3,1,210,26.8,95c35cf7b22b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,4,1,231,29.2,4c38b315eecf,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,5,1,222,27.2,7d56ef7a3897,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,6,1,145,18.9,43406998b78f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,7,1,159,18.8,94a9658056b2,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,8,0,400,46.1,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,9,1,152,19.4,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,10,1,158,20.3,b3dad14f5de8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,11,1,161,21.2,222c0d786878,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,12,1,135,16.9,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,13,1,135,16.9,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,14,1,139,17.3,34733ad339a0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,15,1,126,16.3,be005898ac9b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,16,1,207,23.5,8d2c17330a1f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,17,1,250,31.4,386a66f941d8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,18,1,131,17.6,79dd67033656,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,19,1,154,18.4,babdcc006c43,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,20,0,400,43.0,ad5b59bd2c32,insert,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,21,1,132,17.6,e42481791e19,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,22,1,119,16.2,3e8578d60388,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,23,1,149,19.4,f16f41a5ee67,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,24,1,188,23.2,138ee4ac046f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,25,1,128,17.4,c2e469482431,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,26,1,130,16.7,216ef10cb307,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,27,1,129,16.0,d9d59434e79d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,28,1,148,18.6,cc2d6aac963c,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,29,1,124,15.4,aa79b31addde,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,30,1,163,18.8,5ca7edc228a6,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,31,1,198,22.3,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,32,1,178,21.7,a0043703621b,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,33,1,114,15.0,8276fb493645,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,34,1,246,30.3,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,35,1,160,20.2,e6a7ac4f26c1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,36,1,143,20.0,3e639992b00f,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,37,1,377,48.0,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,38,1,125,18.5,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,39,1,131,18.8,0e5dfe164c71,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,40,1,145,20.2,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,41,1,120,17.2,363da587e43a,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,42,1,353,47.1,d63d6605ff17,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,43,1,334,44.6,a1a77bbaf275,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,44,1,127,17.6,236eaf87d5b8,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,45,1,129,18.7,804aaf867ac1,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,46,1,132,18.5,2c41e4c525b4,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,47,1,176,22.3,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,48,1,119,16.1,37ba80253278,success,0,0,0,0,0
+0,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,49,0,400,49.5,344f61eed1c5,place,1,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,0,1,140,19.4,e98d9158dd9d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,1,1,181,26.4,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,2,1,199,28.0,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,3,1,290,40.2,95c35cf7b22b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,4,1,184,25.9,4c38b315eecf,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,5,1,363,48.7,7d56ef7a3897,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,6,1,129,19.1,43406998b78f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,7,1,137,18.6,94a9658056b2,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,8,1,146,21.3,4e3d97354b89,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,9,1,145,20.2,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,10,1,112,16.5,b3dad14f5de8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,11,1,295,40.3,222c0d786878,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,12,1,128,18.0,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,13,1,125,18.1,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,14,1,146,20.1,34733ad339a0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,15,1,126,17.7,be005898ac9b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,16,1,150,20.1,8d2c17330a1f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,17,1,127,18.8,386a66f941d8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,18,1,119,17.7,79dd67033656,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,19,1,230,28.7,babdcc006c43,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,20,1,123,18.8,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,21,1,119,17.3,e42481791e19,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,22,0,400,51.8,3e8578d60388,place,1,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,23,1,147,20.3,f16f41a5ee67,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,24,0,400,43.7,138ee4ac046f,place,1,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,25,1,117,23.5,c2e469482431,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,26,1,128,19.8,216ef10cb307,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,27,1,116,16.3,d9d59434e79d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,28,0,400,45.7,cc2d6aac963c,transport,0,0,0,1,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,29,1,120,16.8,aa79b31addde,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,30,1,200,24.6,5ca7edc228a6,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,31,0,400,46.4,bc5ee6de65b8,place,0,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,32,0,400,43.1,a0043703621b,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,33,1,112,16.5,8276fb493645,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,34,1,198,30.6,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,35,0,400,57.7,e6a7ac4f26c1,place,0,1,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,36,1,113,16.6,3e639992b00f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,37,1,112,16.2,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,38,1,127,29.6,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,39,1,113,16.4,0e5dfe164c71,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,40,1,151,20.9,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,41,1,147,20.5,363da587e43a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,42,0,400,53.6,d63d6605ff17,place,1,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,43,0,400,58.9,a1a77bbaf275,place,1,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,44,1,175,23.4,236eaf87d5b8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,45,1,113,17.4,804aaf867ac1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,46,1,135,18.9,2c41e4c525b4,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,47,1,128,17.7,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,48,1,113,20.9,37ba80253278,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,20000,,act-c20-020000,7247fe1a,49,1,124,18.2,344f61eed1c5,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,0,1,133,18.3,e98d9158dd9d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,1,1,135,20.0,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,2,1,152,21.0,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,3,0,400,56.3,95c35cf7b22b,place,1,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,4,1,137,20.9,4c38b315eecf,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,5,1,166,24.1,7d56ef7a3897,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,6,1,171,23.8,43406998b78f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,7,1,136,17.8,94a9658056b2,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,8,0,400,44.8,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,9,1,127,17.9,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,10,1,128,18.1,b3dad14f5de8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,11,1,130,19.2,222c0d786878,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,12,1,178,23.4,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,13,1,141,19.7,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,14,0,400,48.5,34733ad339a0,transport,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,15,1,139,19.2,be005898ac9b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,16,1,177,22.2,8d2c17330a1f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,17,1,152,22.1,386a66f941d8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,18,1,114,17.2,79dd67033656,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,19,1,194,24.7,babdcc006c43,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,20,0,400,42.6,ad5b59bd2c32,insert,0,0,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,21,1,142,19.5,e42481791e19,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,22,0,400,48.2,3e8578d60388,transport,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,23,0,400,48.2,f16f41a5ee67,transport,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,24,1,129,17.2,138ee4ac046f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,25,1,137,23.9,c2e469482431,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,26,1,114,23.0,216ef10cb307,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,27,1,115,19.9,d9d59434e79d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,28,1,137,23.0,cc2d6aac963c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,29,1,111,20.3,aa79b31addde,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,30,0,400,54.3,5ca7edc228a6,place,0,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,31,1,220,39.1,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,32,0,400,70.8,a0043703621b,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,33,1,170,28.6,8276fb493645,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,34,1,151,29.5,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,35,1,136,26.1,e6a7ac4f26c1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,36,1,127,25.4,3e639992b00f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,37,1,116,19.0,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,38,1,150,18.6,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,39,1,155,31.9,0e5dfe164c71,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,40,1,144,25.2,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,41,1,133,25.8,363da587e43a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,42,1,128,23.3,d63d6605ff17,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,43,1,175,31.8,a1a77bbaf275,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,44,1,131,21.5,236eaf87d5b8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,45,1,113,27.6,804aaf867ac1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,46,1,197,33.8,2c41e4c525b4,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,47,1,143,23.6,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,48,1,219,34.7,37ba80253278,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,40000,,act-c20-040000,fe98d7ca,49,1,190,35.6,344f61eed1c5,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,0,0,400,48.6,e98d9158dd9d,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,1,0,400,52.5,c3c5ad5c26e1,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,2,1,158,21.2,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,3,1,225,31.0,95c35cf7b22b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,4,0,400,52.0,4c38b315eecf,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,5,1,159,21.8,7d56ef7a3897,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,6,1,129,17.8,43406998b78f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,7,1,144,18.5,94a9658056b2,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,8,0,400,46.3,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,9,1,301,37.5,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,10,1,128,18.0,b3dad14f5de8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,11,1,138,19.8,222c0d786878,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,12,1,167,21.9,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,13,1,125,17.5,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,14,1,156,20.2,34733ad339a0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,15,1,120,16.6,be005898ac9b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,16,1,165,20.3,8d2c17330a1f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,17,1,170,22.7,386a66f941d8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,18,1,114,16.5,79dd67033656,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,19,1,146,18.8,babdcc006c43,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,20,0,400,48.9,ad5b59bd2c32,place,1,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,21,1,164,21.6,e42481791e19,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,22,0,400,48.0,3e8578d60388,place,1,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,23,1,172,22.7,f16f41a5ee67,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,24,1,129,17.3,138ee4ac046f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,25,0,400,61.8,c2e469482431,place,0,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,26,1,127,28.0,216ef10cb307,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,27,1,116,17.1,d9d59434e79d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,28,1,125,22.3,cc2d6aac963c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,29,1,122,33.1,aa79b31addde,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,30,1,221,33.2,5ca7edc228a6,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,31,1,190,25.1,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,32,0,400,69.1,a0043703621b,place,0,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,33,1,138,30.4,8276fb493645,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,34,0,400,76.2,b2ee1a3d5d96,grasp,0,0,0,1,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,35,1,152,24.3,e6a7ac4f26c1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,36,1,132,26.3,3e639992b00f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,37,1,120,25.6,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,38,1,144,28.2,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,39,1,218,45.3,0e5dfe164c71,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,40,1,135,26.3,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,41,1,139,22.9,363da587e43a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,42,1,151,24.6,d63d6605ff17,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,43,1,274,56.2,a1a77bbaf275,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,44,1,174,41.3,236eaf87d5b8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,45,1,122,28.6,804aaf867ac1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,46,1,130,28.6,2c41e4c525b4,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,47,1,384,60.7,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,48,0,400,79.5,37ba80253278,place,0,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,60000,,act-c20-060000,7dc19588,49,1,171,33.2,344f61eed1c5,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,0,0,400,52.7,e98d9158dd9d,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,1,0,400,51.2,c3c5ad5c26e1,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,2,1,140,19.2,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,3,1,170,24.9,95c35cf7b22b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,4,0,400,54.3,4c38b315eecf,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,5,0,400,54.0,7d56ef7a3897,grasp,0,0,0,1,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,6,1,122,18.6,43406998b78f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,7,1,147,22.1,94a9658056b2,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,8,1,120,17.6,4e3d97354b89,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,9,1,125,18.2,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,10,1,125,19.1,b3dad14f5de8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,11,0,400,57.5,222c0d786878,insert,1,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,12,1,122,17.4,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,13,1,129,18.4,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,14,1,128,17.6,34733ad339a0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,15,1,120,16.6,be005898ac9b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,16,1,142,18.8,8d2c17330a1f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,17,1,139,20.0,386a66f941d8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,18,1,121,17.6,79dd67033656,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,19,1,142,18.7,babdcc006c43,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,20,1,123,18.2,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,21,1,127,18.9,e42481791e19,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,22,1,162,23.5,3e8578d60388,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,23,1,134,19.6,f16f41a5ee67,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,24,1,130,19.0,138ee4ac046f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,25,0,400,58.7,c2e469482431,place,1,0,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,26,1,123,18.4,216ef10cb307,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,27,1,136,20.1,d9d59434e79d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,28,1,161,24.0,cc2d6aac963c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,29,1,146,20.8,aa79b31addde,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,30,1,153,21.1,5ca7edc228a6,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,31,1,168,23.0,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,32,0,400,52.5,a0043703621b,grasp,0,0,0,1,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,33,1,97,15.4,8276fb493645,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,34,1,140,22.2,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,35,1,144,23.1,e6a7ac4f26c1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,36,0,400,55.1,3e639992b00f,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,37,1,292,41.2,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,38,1,163,25.9,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,39,1,120,18.9,0e5dfe164c71,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,40,1,133,19.4,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,41,1,139,20.3,363da587e43a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,42,1,144,22.4,d63d6605ff17,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,43,1,251,35.7,a1a77bbaf275,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,44,0,400,51.8,236eaf87d5b8,insert,1,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,45,1,119,18.3,804aaf867ac1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,46,1,131,19.3,2c41e4c525b4,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,47,1,150,21.8,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,48,1,116,17.3,37ba80253278,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,80000,,act-c20-080000,8eef43ab,49,1,130,19.7,344f61eed1c5,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,0,1,139,19.6,e98d9158dd9d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,1,1,152,22.9,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,2,0,400,51.7,ea5724c2a9b0,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,3,1,139,20.5,95c35cf7b22b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,4,0,400,54.3,4c38b315eecf,insert,1,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,5,0,400,52.2,7d56ef7a3897,grasp,0,0,0,1,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,6,1,127,19.0,43406998b78f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,7,1,145,19.7,94a9658056b2,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,8,0,400,45.9,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,9,1,169,23.4,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,10,0,400,51.7,b3dad14f5de8,insert,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,11,0,400,52.7,222c0d786878,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,12,1,186,25.0,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,13,1,116,17.3,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,14,1,189,25.3,34733ad339a0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,15,1,154,21.0,be005898ac9b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,16,1,160,20.9,8d2c17330a1f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,17,1,131,19.3,386a66f941d8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,18,1,126,18.6,79dd67033656,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,19,1,155,20.2,babdcc006c43,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,20,1,189,25.5,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,21,1,154,21.1,e42481791e19,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,22,1,122,17.4,3e8578d60388,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,23,0,400,49.2,f16f41a5ee67,transport,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,24,1,142,19.1,138ee4ac046f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,25,1,145,38.1,c2e469482431,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,26,1,178,27.2,216ef10cb307,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,27,1,139,31.1,d9d59434e79d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,28,1,124,42.6,cc2d6aac963c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,29,1,129,45.1,aa79b31addde,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,30,0,400,125.9,5ca7edc228a6,place,0,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,31,1,247,80.4,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,32,1,149,50.3,a0043703621b,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,33,1,101,35.8,8276fb493645,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,34,0,400,130.9,b2ee1a3d5d96,place,0,1,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,35,0,400,129.2,e6a7ac4f26c1,grasp,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,36,1,148,22.6,3e639992b00f,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,37,1,120,37.8,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,38,1,139,20.3,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,39,1,121,17.8,0e5dfe164c71,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,40,1,152,21.2,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,41,1,129,37.9,363da587e43a,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,42,0,400,71.8,d63d6605ff17,grasp,0,0,0,1,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,43,0,400,70.8,a1a77bbaf275,place,1,1,1,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,44,1,133,35.8,236eaf87d5b8,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,45,1,162,42.3,804aaf867ac1,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,46,1,125,40.1,2c41e4c525b4,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,47,1,143,38.7,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,48,1,130,23.6,37ba80253278,success,0,0,0,0,0
+0,act-c20,ACT,rgb+proprio,delta,20,100000,,act-c20-100000,e15752ef,49,1,125,18.4,344f61eed1c5,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,0,1,140,16.9,e98d9158dd9d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,1,1,143,18.3,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,2,0,400,40.4,ea5724c2a9b0,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,3,1,160,20.3,95c35cf7b22b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,4,1,162,20.6,4c38b315eecf,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,5,1,181,22.4,7d56ef7a3897,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,6,0,400,41.8,43406998b78f,place,0,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,7,1,145,16.8,94a9658056b2,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,8,0,400,55.1,4e3d97354b89,place,1,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,9,1,134,16.4,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,10,1,115,15.2,b3dad14f5de8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,11,1,138,17.8,222c0d786878,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,12,1,165,19.4,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,13,1,117,14.8,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,14,1,162,19.0,34733ad339a0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,15,1,123,15.1,be005898ac9b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,16,1,164,17.9,8d2c17330a1f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,17,1,118,15.2,386a66f941d8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,18,1,113,14.6,79dd67033656,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,19,1,191,20.8,babdcc006c43,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,20,1,129,18.0,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,21,1,137,16.8,e42481791e19,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,22,1,131,16.2,3e8578d60388,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,23,1,150,19.2,f16f41a5ee67,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,24,1,155,17.7,138ee4ac046f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,25,1,168,21.9,c2e469482431,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,26,1,111,15.9,216ef10cb307,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,27,1,111,15.2,d9d59434e79d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,28,0,400,52.7,cc2d6aac963c,place,1,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,29,1,114,15.9,aa79b31addde,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,30,1,168,18.1,5ca7edc228a6,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,31,1,171,18.3,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,32,1,244,30.1,a0043703621b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,33,1,115,17.0,8276fb493645,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,34,1,170,24.7,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,35,0,400,51.1,e6a7ac4f26c1,place,0,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,36,1,139,19.2,3e639992b00f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,37,1,121,17.1,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,38,1,130,18.5,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,39,1,119,16.9,0e5dfe164c71,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,40,1,168,21.8,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,41,1,150,20.2,363da587e43a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,42,1,248,33.5,d63d6605ff17,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,43,1,267,36.7,a1a77bbaf275,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,44,1,147,20.2,236eaf87d5b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,45,1,125,18.5,804aaf867ac1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,46,1,162,22.3,2c41e4c525b4,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,47,0,400,49.3,c0175b8b5b5c,place,1,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,48,1,112,16.9,37ba80253278,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,20000,,act-c40-020000,7cdca0e6,49,1,124,18.5,344f61eed1c5,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,0,1,159,22.8,e98d9158dd9d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,1,1,162,23.5,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,2,0,400,49.1,ea5724c2a9b0,grasp,0,0,0,1,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,3,0,400,44.2,95c35cf7b22b,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,4,0,400,56.2,4c38b315eecf,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,5,1,254,34.6,7d56ef7a3897,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,6,1,172,23.4,43406998b78f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,7,1,188,23.8,94a9658056b2,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,8,0,400,45.5,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,9,1,162,22.3,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,10,1,116,16.9,b3dad14f5de8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,11,0,400,52.3,222c0d786878,insert,1,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,12,1,169,22.7,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,13,1,131,18.7,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,14,1,299,37.6,34733ad339a0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,15,1,121,17.2,be005898ac9b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,16,1,165,21.2,8d2c17330a1f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,17,0,400,53.5,386a66f941d8,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,18,1,121,17.7,79dd67033656,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,19,1,179,22.4,babdcc006c43,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,20,1,229,30.9,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,21,1,150,20.9,e42481791e19,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,22,1,137,19.5,3e8578d60388,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,23,1,161,22.0,f16f41a5ee67,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,24,1,324,38.4,138ee4ac046f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,25,1,213,26.3,c2e469482431,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,26,1,112,14.8,216ef10cb307,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,27,1,135,17.2,d9d59434e79d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,28,0,400,45.9,cc2d6aac963c,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,29,1,118,15.4,aa79b31addde,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,30,1,342,34.5,5ca7edc228a6,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,31,1,166,19.9,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,32,0,400,45.0,a0043703621b,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,33,1,123,16.4,8276fb493645,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,34,1,162,21.5,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,35,1,183,23.6,e6a7ac4f26c1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,36,1,116,15.5,3e639992b00f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,37,1,199,24.4,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,38,1,280,33.7,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,39,1,118,15.5,0e5dfe164c71,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,40,1,180,21.9,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,41,1,160,19.8,363da587e43a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,42,1,162,21.5,d63d6605ff17,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,43,0,400,48.1,a1a77bbaf275,transport,0,0,0,1,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,44,1,133,17.2,236eaf87d5b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,45,1,126,17.0,804aaf867ac1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,46,0,400,46.1,2c41e4c525b4,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,47,0,400,41.8,c0175b8b5b5c,place,0,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,48,1,133,17.4,37ba80253278,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,40000,,act-c40-040000,fc62eceb,49,0,400,46.9,344f61eed1c5,insert,0,0,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,0,1,163,22.1,e98d9158dd9d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,1,1,166,24.1,c3c5ad5c26e1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,2,1,198,25.4,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,3,0,400,48.6,95c35cf7b22b,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,4,0,400,52.1,4c38b315eecf,place,0,1,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,5,1,173,24.6,7d56ef7a3897,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,6,0,400,46.4,43406998b78f,place,0,0,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,7,1,141,19.0,94a9658056b2,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,8,0,400,50.6,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,9,1,162,22.2,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,10,1,119,17.1,b3dad14f5de8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,11,1,314,41.0,222c0d786878,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,12,1,167,22.4,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,13,1,130,18.7,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,14,1,153,20.6,34733ad339a0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,15,1,131,18.2,be005898ac9b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,16,1,179,22.8,8d2c17330a1f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,17,0,400,54.1,386a66f941d8,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,18,1,120,17.6,79dd67033656,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,19,1,170,21.5,babdcc006c43,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,20,1,126,17.9,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,21,1,136,18.9,e42481791e19,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,22,1,145,20.1,3e8578d60388,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,23,1,157,21.0,f16f41a5ee67,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,24,1,170,21.9,138ee4ac046f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,25,1,139,19.6,c2e469482431,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,26,1,133,18.5,216ef10cb307,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,27,1,131,18.0,d9d59434e79d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,28,0,400,47.9,cc2d6aac963c,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,29,1,129,17.5,aa79b31addde,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,30,1,155,19.7,5ca7edc228a6,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,31,1,179,22.9,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,32,1,237,31.2,a0043703621b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,33,1,112,16.1,8276fb493645,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,34,1,138,20.3,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,35,0,400,49.9,e6a7ac4f26c1,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,36,1,170,22.5,3e639992b00f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,37,0,400,50.2,f3bbf63a98dd,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,38,0,400,52.9,c723b8dbbdf0,place,0,0,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,39,0,400,48.2,0e5dfe164c71,grasp,0,0,0,1,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,40,1,157,20.9,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,41,1,162,21.8,363da587e43a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,42,1,144,21.1,d63d6605ff17,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,43,1,177,25.0,a1a77bbaf275,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,44,1,157,20.8,236eaf87d5b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,45,1,115,16.8,804aaf867ac1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,46,1,170,23.0,2c41e4c525b4,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,47,1,160,21.1,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,48,1,185,25.1,37ba80253278,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,60000,,act-c40-060000,4fce0361,49,1,136,19.1,344f61eed1c5,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,0,1,137,21.4,e98d9158dd9d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,1,0,400,56.8,c3c5ad5c26e1,transport,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,2,1,141,21.2,ea5724c2a9b0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,3,1,185,28.9,95c35cf7b22b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,4,0,400,54.3,4c38b315eecf,grasp,0,0,0,1,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,5,1,148,21.5,7d56ef7a3897,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,6,1,119,17.9,43406998b78f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,7,1,151,20.8,94a9658056b2,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,8,0,400,54.9,4e3d97354b89,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,9,1,155,25.2,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,10,1,118,18.4,b3dad14f5de8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,11,1,172,26.2,222c0d786878,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,12,1,146,21.7,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,13,1,126,19.2,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,14,1,178,25.0,34733ad339a0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,15,1,118,18.1,be005898ac9b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,16,1,159,22.5,8d2c17330a1f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,17,1,131,20.2,386a66f941d8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,18,1,120,19.0,79dd67033656,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,19,1,171,23.9,babdcc006c43,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,20,0,400,56.4,ad5b59bd2c32,place,0,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,21,1,130,20.3,e42481791e19,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,22,1,143,21.9,3e8578d60388,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,23,1,203,27.2,f16f41a5ee67,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,24,1,160,22.5,138ee4ac046f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,25,1,131,20.4,c2e469482431,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,26,1,123,16.4,216ef10cb307,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,27,1,120,15.7,d9d59434e79d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,28,0,400,44.8,cc2d6aac963c,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,29,1,132,16.7,aa79b31addde,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,30,1,145,18.3,5ca7edc228a6,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,31,1,169,22.9,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,32,0,400,56.1,a0043703621b,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,33,1,124,20.1,8276fb493645,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,34,1,332,47.0,b2ee1a3d5d96,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,35,0,400,51.4,e6a7ac4f26c1,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,36,1,143,20.1,3e639992b00f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,37,1,121,17.7,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,38,1,137,18.2,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,39,1,127,16.1,0e5dfe164c71,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,40,1,148,17.7,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,41,1,140,16.5,363da587e43a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,42,1,127,16.6,d63d6605ff17,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,43,1,171,22.3,a1a77bbaf275,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,44,1,142,19.5,236eaf87d5b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,45,1,112,17.0,804aaf867ac1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,46,1,131,19.0,2c41e4c525b4,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,47,1,205,34.6,c0175b8b5b5c,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,48,1,116,19.0,37ba80253278,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,80000,,act-c40-080000,c21250aa,49,1,240,34.9,344f61eed1c5,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,0,1,173,23.2,e98d9158dd9d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,1,0,400,48.6,c3c5ad5c26e1,transport,0,0,0,1,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,2,0,400,47.3,ea5724c2a9b0,transport,0,0,0,1,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,3,0,400,48.1,95c35cf7b22b,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,4,0,400,45.3,4c38b315eecf,place,0,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,5,0,400,54.1,7d56ef7a3897,place,0,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,6,1,143,21.7,43406998b78f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,7,1,149,21.2,94a9658056b2,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,8,1,175,24.1,4e3d97354b89,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,9,1,145,20.7,5d6625a8ea9a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,10,1,119,18.0,b3dad14f5de8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,11,1,161,23.1,222c0d786878,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,12,1,145,20.2,0e0fd7e5aa09,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,13,1,119,17.5,bf935ee9fb4a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,14,1,170,22.6,34733ad339a0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,15,1,116,15.4,be005898ac9b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,16,1,177,19.9,8d2c17330a1f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,17,0,400,44.4,386a66f941d8,grasp,0,0,0,1,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,18,1,125,16.1,79dd67033656,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,19,0,400,47.5,babdcc006c43,place,0,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,20,1,124,18.1,ad5b59bd2c32,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,21,1,142,19.9,e42481791e19,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,22,1,177,24.6,3e8578d60388,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,23,1,159,21.8,f16f41a5ee67,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,24,1,143,19.5,138ee4ac046f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,25,1,133,23.9,c2e469482431,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,26,1,115,16.3,216ef10cb307,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,27,1,115,16.4,d9d59434e79d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,28,1,139,19.4,cc2d6aac963c,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,29,1,147,19.7,aa79b31addde,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,30,1,128,17.0,5ca7edc228a6,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,31,1,148,19.2,bc5ee6de65b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,32,1,290,38.0,a0043703621b,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,33,1,127,17.9,8276fb493645,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,34,0,400,52.1,b2ee1a3d5d96,place,1,1,1,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,35,0,400,47.8,e6a7ac4f26c1,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,36,1,153,20.8,3e639992b00f,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,37,1,130,18.3,f3bbf63a98dd,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,38,1,250,31.7,c723b8dbbdf0,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,39,1,135,18.5,0e5dfe164c71,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,40,1,170,22.4,1d7194eb9b3d,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,41,1,135,18.5,363da587e43a,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,42,1,129,19.0,d63d6605ff17,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,43,0,400,50.5,a1a77bbaf275,grasp,0,0,0,1,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,44,1,137,18.6,236eaf87d5b8,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,45,1,114,16.7,804aaf867ac1,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,46,1,167,22.1,2c41e4c525b4,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,47,0,400,49.4,c0175b8b5b5c,grasp,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,48,1,146,22.5,37ba80253278,success,0,0,0,0,0
+0,act-c40,ACT,rgb+proprio,delta,40,100000,,act-c40-100000,860cfde9,49,1,138,19.6,344f61eed1c5,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,0,1,143,,e98d9158dd9d,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,1,1,198,,c3c5ad5c26e1,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,2,1,200,,ea5724c2a9b0,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,3,0,400,,95c35cf7b22b,grasp,0,0,0,1,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,4,1,170,,4c38b315eecf,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,5,0,400,,7d56ef7a3897,place,0,1,1,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,6,1,137,,43406998b78f,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,7,0,400,,94a9658056b2,place,0,1,1,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,8,1,151,,4e3d97354b89,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,9,1,130,,5d6625a8ea9a,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,10,0,400,,b3dad14f5de8,insert,0,0,1,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,11,1,168,,222c0d786878,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,12,1,136,,0e0fd7e5aa09,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,13,0,400,,bf935ee9fb4a,insert,1,1,1,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,14,1,138,,34733ad339a0,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,15,1,136,,be005898ac9b,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,16,1,141,,8d2c17330a1f,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,17,1,149,,386a66f941d8,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,18,1,142,,79dd67033656,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,19,1,146,,babdcc006c43,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,20,1,238,,ad5b59bd2c32,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,21,1,143,,e42481791e19,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,22,0,400,,3e8578d60388,place,0,1,1,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,23,1,153,,f16f41a5ee67,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,24,1,151,,138ee4ac046f,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,25,1,158,,c2e469482431,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,26,1,134,,216ef10cb307,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,27,1,119,,d9d59434e79d,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,28,1,160,,cc2d6aac963c,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,29,1,139,,aa79b31addde,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,30,1,131,,5ca7edc228a6,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,31,1,162,,bc5ee6de65b8,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,32,0,400,,a0043703621b,place,0,1,1,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,33,1,183,,8276fb493645,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,34,0,400,,b2ee1a3d5d96,place,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,35,1,141,,e6a7ac4f26c1,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,36,1,127,,3e639992b00f,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,37,1,121,,f3bbf63a98dd,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,38,0,400,,c723b8dbbdf0,place,1,0,1,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,39,1,147,,0e5dfe164c71,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,40,1,148,,1d7194eb9b3d,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,41,1,135,,363da587e43a,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,42,1,161,,d63d6605ff17,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,43,1,315,,a1a77bbaf275,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,44,1,140,,236eaf87d5b8,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,45,1,130,,804aaf867ac1,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,46,1,130,,2c41e4c525b4,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,47,1,170,,c0175b8b5b5c,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,48,1,126,,37ba80253278,success,0,0,0,0,0
+0,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,49,1,121,,344f61eed1c5,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,0,1,140,132.1,e98d9158dd9d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,1,1,181,185.7,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,2,1,217,224.4,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,3,0,400,367.3,95c35cf7b22b,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,4,1,225,183.3,4c38b315eecf,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,5,0,400,377.6,7d56ef7a3897,place,0,1,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,6,1,165,162.9,43406998b78f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,7,1,167,160.9,94a9658056b2,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,8,0,400,310.6,4e3d97354b89,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,9,1,153,107.3,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,10,1,161,161.5,b3dad14f5de8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,11,1,160,155.9,222c0d786878,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,12,1,142,140.8,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,13,1,141,141.5,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,14,1,151,148.9,34733ad339a0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,15,1,129,123.6,be005898ac9b,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,16,1,204,199.8,8d2c17330a1f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,17,1,127,125.8,386a66f941d8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,18,1,140,140.0,79dd67033656,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,19,1,157,154.0,babdcc006c43,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,20,1,162,160.2,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,21,1,142,139.8,e42481791e19,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,22,1,140,137.6,3e8578d60388,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,23,1,140,139.5,f16f41a5ee67,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,24,1,158,154.4,138ee4ac046f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,25,1,162,163.2,c2e469482431,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,26,1,124,125.4,216ef10cb307,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,27,1,127,125.1,d9d59434e79d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,28,0,400,358.3,cc2d6aac963c,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,29,1,128,82.3,aa79b31addde,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,30,1,152,136.7,5ca7edc228a6,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,31,0,400,378.2,bc5ee6de65b8,insert,0,0,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,32,1,220,214.0,a0043703621b,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,33,1,144,137.4,8276fb493645,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,34,1,167,145.1,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,35,1,127,122.7,e6a7ac4f26c1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,36,1,146,146.6,3e639992b00f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,37,0,400,382.7,f3bbf63a98dd,transport,0,0,0,1,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,38,1,176,167.3,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,39,1,123,120.6,0e5dfe164c71,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,40,1,154,153.3,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,41,1,123,124.7,363da587e43a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,42,0,400,390.8,d63d6605ff17,transport,0,0,0,1,1
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,43,1,159,153.0,a1a77bbaf275,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,44,1,184,157.9,236eaf87d5b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,45,0,400,391.2,804aaf867ac1,place,1,1,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,46,1,155,157.6,2c41e4c525b4,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,47,0,400,371.5,c0175b8b5b5c,place,1,0,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,48,1,143,107.7,37ba80253278,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,40000,DDPM 100,dpabs-040000,8a2dd4b4,49,1,139,96.9,344f61eed1c5,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,0,0,400,346.3,e98d9158dd9d,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,1,1,171,174.5,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,2,1,240,236.7,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,3,0,400,365.4,95c35cf7b22b,transport,0,0,0,1,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,4,1,150,115.1,4c38b315eecf,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,5,1,159,133.6,7d56ef7a3897,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,6,1,162,162.5,43406998b78f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,7,0,400,383.8,94a9658056b2,place,1,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,8,1,211,206.9,4e3d97354b89,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,9,1,149,148.2,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,10,1,155,148.3,b3dad14f5de8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,11,1,168,167.0,222c0d786878,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,12,1,154,156.0,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,13,1,119,120.3,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,14,1,156,144.1,34733ad339a0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,15,1,144,133.3,be005898ac9b,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,16,1,154,149.1,8d2c17330a1f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,17,1,140,137.6,386a66f941d8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,18,1,134,131.6,79dd67033656,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,19,1,150,145.3,babdcc006c43,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,20,1,131,128.9,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,21,1,121,123.0,e42481791e19,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,22,1,125,123.0,3e8578d60388,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,23,1,136,131.0,f16f41a5ee67,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,24,1,177,174.2,138ee4ac046f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,25,1,159,142.5,c2e469482431,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,26,0,400,376.0,216ef10cb307,place,0,0,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,27,1,114,117.1,d9d59434e79d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,28,0,400,345.8,cc2d6aac963c,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,29,1,151,113.4,aa79b31addde,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,30,0,400,368.7,5ca7edc228a6,place,1,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,31,1,139,137.3,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,32,0,400,369.1,a0043703621b,transport,0,0,0,1,1
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,33,1,115,89.2,8276fb493645,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,34,1,176,126.7,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,35,1,129,131.6,e6a7ac4f26c1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,36,1,158,154.7,3e639992b00f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,37,1,127,123.7,f3bbf63a98dd,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,38,1,316,306.4,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,39,1,123,123.3,0e5dfe164c71,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,40,1,170,107.5,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,41,1,130,84.1,363da587e43a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,42,0,400,245.6,d63d6605ff17,grasp,0,0,0,1,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,43,1,175,110.1,a1a77bbaf275,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,44,1,140,89.3,236eaf87d5b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,45,1,125,86.8,804aaf867ac1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,46,1,136,91.6,2c41e4c525b4,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,47,1,161,111.0,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,48,1,156,106.6,37ba80253278,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,80000,DDPM 100,dpabs-080000,246215c5,49,1,126,85.6,344f61eed1c5,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,0,1,126,91.3,e98d9158dd9d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,1,1,138,110.5,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,2,1,382,270.5,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,3,0,400,293.3,95c35cf7b22b,grasp,0,0,0,1,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,4,1,156,115.8,4c38b315eecf,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,5,1,148,118.8,7d56ef7a3897,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,6,1,149,118.0,43406998b78f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,7,0,400,300.9,94a9658056b2,place,1,0,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,8,0,400,261.8,4e3d97354b89,grasp,0,0,0,1,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,9,1,126,79.0,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,10,1,156,125.5,b3dad14f5de8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,11,1,170,135.2,222c0d786878,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,12,1,143,112.3,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,13,1,154,123.5,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,14,1,138,110.4,34733ad339a0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,15,1,146,140.1,be005898ac9b,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,16,1,156,158.1,8d2c17330a1f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,17,1,117,121.6,386a66f941d8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,18,1,133,139.0,79dd67033656,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,19,1,169,174.6,babdcc006c43,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,20,1,180,174.8,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,21,1,143,138.8,e42481791e19,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,22,1,139,138.1,3e8578d60388,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,23,1,161,161.2,f16f41a5ee67,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,24,1,144,132.9,138ee4ac046f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,25,1,136,135.3,c2e469482431,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,26,1,118,116.7,216ef10cb307,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,27,1,123,123.5,d9d59434e79d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,28,0,400,366.2,cc2d6aac963c,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,29,1,122,76.6,aa79b31addde,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,30,1,146,137.3,5ca7edc228a6,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,31,1,147,148.4,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,32,0,400,383.4,a0043703621b,grasp,0,0,0,1,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,33,0,400,303.5,8276fb493645,place,0,0,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,34,1,171,104.7,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,35,0,400,381.7,e6a7ac4f26c1,place,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,36,1,136,132.8,3e639992b00f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,37,1,126,126.8,f3bbf63a98dd,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,38,1,150,143.6,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,39,1,118,89.6,0e5dfe164c71,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,40,1,166,162.6,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,41,1,129,134.1,363da587e43a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,42,1,170,175.0,d63d6605ff17,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,43,1,154,160.3,a1a77bbaf275,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,44,1,133,130.4,236eaf87d5b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,45,1,125,124.7,804aaf867ac1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,46,1,154,154.0,2c41e4c525b4,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,47,1,151,151.0,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,48,1,110,110.9,37ba80253278,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,120000,DDPM 100,dpabs-120000,8266f260,49,1,126,124.8,344f61eed1c5,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,0,1,126,100.8,e98d9158dd9d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,1,1,140,128.6,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,2,1,175,172.7,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,3,0,400,386.5,95c35cf7b22b,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,4,1,162,133.6,4c38b315eecf,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,5,1,160,131.2,7d56ef7a3897,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,6,1,148,144.4,43406998b78f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,7,0,400,381.6,94a9658056b2,place,1,0,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,8,1,168,158.0,4e3d97354b89,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,9,1,130,99.8,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,10,1,161,154.2,b3dad14f5de8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,11,1,166,164.7,222c0d786878,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,12,1,141,140.2,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,13,1,155,160.9,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,14,1,153,145.1,34733ad339a0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,15,1,142,138.4,be005898ac9b,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,16,1,154,153.8,8d2c17330a1f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,17,1,136,137.3,386a66f941d8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,18,1,132,138.4,79dd67033656,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,19,1,163,161.4,babdcc006c43,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,20,1,136,132.5,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,21,1,129,134.4,e42481791e19,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,22,1,152,151.8,3e8578d60388,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,23,1,140,144.2,f16f41a5ee67,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,24,1,144,141.8,138ee4ac046f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,25,1,149,138.5,c2e469482431,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,26,1,120,118.5,216ef10cb307,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,27,1,125,126.6,d9d59434e79d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,28,1,151,149.1,cc2d6aac963c,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,29,1,125,126.8,aa79b31addde,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,30,1,147,139.2,5ca7edc228a6,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,31,1,148,142.0,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,32,0,400,368.8,a0043703621b,place,1,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,33,1,127,98.2,8276fb493645,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,34,1,152,114.7,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,35,0,400,373.7,e6a7ac4f26c1,place,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,36,1,145,144.2,3e639992b00f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,37,1,126,120.3,f3bbf63a98dd,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,38,1,149,115.4,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,39,1,126,97.0,0e5dfe164c71,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,40,1,168,155.5,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,41,1,124,122.9,363da587e43a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,42,0,400,381.1,d63d6605ff17,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,43,1,155,152.6,a1a77bbaf275,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,44,1,131,126.3,236eaf87d5b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,45,1,125,122.7,804aaf867ac1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,46,1,159,151.1,2c41e4c525b4,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,47,0,400,374.0,c0175b8b5b5c,place,1,0,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,48,1,151,144.7,37ba80253278,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,49,1,126,120.7,344f61eed1c5,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,0,1,152,102.7,e98d9158dd9d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,1,1,138,138.3,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,2,0,400,382.4,ea5724c2a9b0,transport,0,0,0,1,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,3,0,400,377.0,95c35cf7b22b,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,4,1,132,93.3,4c38b315eecf,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,5,1,174,108.5,7d56ef7a3897,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,6,1,152,94.4,43406998b78f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,7,0,400,239.2,94a9658056b2,place,1,0,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,8,1,166,102.9,4e3d97354b89,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,9,1,108,69.8,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,10,1,157,148.4,b3dad14f5de8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,11,1,163,166.5,222c0d786878,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,12,1,144,143.3,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,13,1,135,133.2,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,14,1,150,149.9,34733ad339a0,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,15,1,153,145.8,be005898ac9b,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,16,1,154,151.5,8d2c17330a1f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,17,1,192,182.1,386a66f941d8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,18,1,130,129.7,79dd67033656,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,19,1,148,139.4,babdcc006c43,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,20,1,178,173.5,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,21,1,130,130.1,e42481791e19,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,22,1,155,152.2,3e8578d60388,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,23,1,142,136.2,f16f41a5ee67,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,24,1,175,154.0,138ee4ac046f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,25,0,400,366.0,c2e469482431,insert,0,1,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,26,1,124,123.6,216ef10cb307,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,27,1,118,116.6,d9d59434e79d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,28,1,126,122.3,cc2d6aac963c,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,29,1,134,128.4,aa79b31addde,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,30,1,173,162.6,5ca7edc228a6,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,31,1,143,137.7,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,32,0,400,371.1,a0043703621b,place,0,0,0,0,1
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,33,1,134,129.7,8276fb493645,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,34,1,151,123.3,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,35,0,400,377.7,e6a7ac4f26c1,grasp,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,36,1,143,138.1,3e639992b00f,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,37,1,128,124.1,f3bbf63a98dd,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,38,0,400,321.6,c723b8dbbdf0,place,1,1,1,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,39,1,155,96.8,0e5dfe164c71,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,40,1,155,119.9,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,41,1,125,98.1,363da587e43a,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,42,0,400,301.0,d63d6605ff17,grasp,0,0,0,1,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,43,1,153,109.3,a1a77bbaf275,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,44,1,140,87.9,236eaf87d5b8,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,45,1,151,116.8,804aaf867ac1,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,46,1,157,120.8,2c41e4c525b4,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,47,1,170,130.8,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,48,1,120,91.5,37ba80253278,success,0,0,0,0,0
+0,dp-abs,DP,rgb+proprio,absolute,,200000,DDPM 100,dpabs-200000,982966d3,49,1,127,96.4,344f61eed1c5,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,0,1,125,78.3,e98d9158dd9d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,1,0,400,240.3,c3c5ad5c26e1,place,0,1,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,2,1,184,113.4,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,3,1,166,108.7,95c35cf7b22b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,4,0,400,249.5,4c38b315eecf,grasp,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,5,1,384,296.6,7d56ef7a3897,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,6,1,136,108.1,43406998b78f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,7,1,159,125.5,94a9658056b2,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,8,1,171,186.9,4e3d97354b89,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,9,1,116,107.2,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,10,1,180,119.2,b3dad14f5de8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,11,0,400,251.7,222c0d786878,place,1,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,12,1,141,90.8,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,13,1,114,74.0,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,14,0,400,245.5,34733ad339a0,place,1,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,15,0,400,445.7,be005898ac9b,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,16,1,161,157.5,8d2c17330a1f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,17,1,199,195.3,386a66f941d8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,18,1,144,144.4,79dd67033656,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,19,0,400,364.9,babdcc006c43,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,20,1,178,124.3,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,21,1,315,215.4,e42481791e19,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,22,0,400,265.7,3e8578d60388,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,23,1,169,116.0,f16f41a5ee67,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,24,1,123,88.8,138ee4ac046f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,25,0,400,269.4,c2e469482431,place,1,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,26,1,115,85.9,216ef10cb307,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,27,1,137,101.0,d9d59434e79d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,28,0,400,278.2,cc2d6aac963c,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,29,1,116,84.2,aa79b31addde,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,30,1,169,183.7,5ca7edc228a6,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,31,0,400,317.3,bc5ee6de65b8,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,32,0,400,270.5,a0043703621b,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,33,1,112,79.7,8276fb493645,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,34,0,400,271.4,b2ee1a3d5d96,insert,0,0,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,35,0,400,284.5,e6a7ac4f26c1,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,36,0,400,271.3,3e639992b00f,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,37,0,400,274.8,f3bbf63a98dd,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,38,1,175,128.2,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,39,1,135,99.8,0e5dfe164c71,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,40,1,176,116.4,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,41,0,400,275.6,363da587e43a,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,42,1,128,96.3,d63d6605ff17,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,43,1,145,102.7,a1a77bbaf275,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,44,1,140,101.9,236eaf87d5b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,45,1,119,82.0,804aaf867ac1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,46,1,122,90.7,2c41e4c525b4,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,47,1,198,140.5,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,48,1,164,115.8,37ba80253278,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,40000,DDPM 100,dp-040000,794a9101,49,0,400,284.2,344f61eed1c5,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,0,1,130,82.8,e98d9158dd9d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,1,1,168,103.5,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,2,1,164,123.9,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,3,1,287,186.5,95c35cf7b22b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,4,0,400,295.6,4c38b315eecf,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,5,1,242,228.7,7d56ef7a3897,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,6,1,122,111.0,43406998b78f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,7,1,139,125.3,94a9658056b2,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,8,1,173,165.2,4e3d97354b89,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,9,1,102,102.6,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,10,1,139,100.6,b3dad14f5de8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,11,1,156,110.1,222c0d786878,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,12,1,140,127.8,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,13,1,123,110.9,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,14,0,400,290.4,34733ad339a0,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,15,1,156,95.1,be005898ac9b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,16,0,400,297.2,8d2c17330a1f,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,17,1,160,124.8,386a66f941d8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,18,1,153,105.1,79dd67033656,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,19,0,400,253.4,babdcc006c43,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,20,1,124,79.9,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,21,0,400,244.5,e42481791e19,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,22,0,400,244.9,3e8578d60388,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,23,0,400,239.1,f16f41a5ee67,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,24,1,162,103.1,138ee4ac046f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,25,1,126,85.4,c2e469482431,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,26,1,136,92.5,216ef10cb307,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,27,1,120,81.2,d9d59434e79d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,28,0,400,264.9,cc2d6aac963c,transport,0,0,0,1,1
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,29,1,113,81.0,aa79b31addde,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,30,1,149,103.1,5ca7edc228a6,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,31,1,167,123.6,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,32,0,400,281.9,a0043703621b,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,33,1,127,89.2,8276fb493645,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,34,1,174,122.4,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,35,0,400,460.7,e6a7ac4f26c1,place,1,0,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,36,0,400,394.2,3e639992b00f,transport,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,37,1,143,147.0,f3bbf63a98dd,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,38,1,158,175.7,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,39,1,132,138.1,0e5dfe164c71,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,40,1,168,142.3,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,41,1,125,208.1,363da587e43a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,42,1,126,152.8,d63d6605ff17,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,43,1,133,104.6,a1a77bbaf275,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,44,1,134,91.2,236eaf87d5b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,45,1,112,68.9,804aaf867ac1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,46,1,141,91.5,2c41e4c525b4,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,47,1,267,170.1,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,48,1,170,114.2,37ba80253278,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,80000,DDPM 100,dp-080000,b4238475,49,1,147,96.0,344f61eed1c5,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,0,1,126,79.5,e98d9158dd9d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,1,1,142,91.4,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,2,1,164,106.9,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,3,1,240,150.9,95c35cf7b22b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,4,0,400,249.7,4c38b315eecf,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,5,1,242,178.3,7d56ef7a3897,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,6,1,121,101.4,43406998b78f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,7,1,150,115.8,94a9658056b2,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,8,1,158,124.2,4e3d97354b89,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,9,1,106,89.0,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,10,1,141,91.5,b3dad14f5de8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,11,1,210,136.7,222c0d786878,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,12,0,400,246.9,0e0fd7e5aa09,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,13,1,123,82.1,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,14,0,400,247.1,34733ad339a0,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,15,1,119,95.5,be005898ac9b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,16,0,400,305.5,8d2c17330a1f,transport,0,0,0,1,1
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,17,1,164,133.2,386a66f941d8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,18,1,144,93.4,79dd67033656,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,19,0,400,298.0,babdcc006c43,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,20,1,124,95.8,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,21,0,400,282.4,e42481791e19,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,22,0,400,287.5,3e8578d60388,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,23,0,400,278.5,f16f41a5ee67,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,24,1,154,118.7,138ee4ac046f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,25,0,400,435.4,c2e469482431,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,26,1,121,74.4,216ef10cb307,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,27,1,118,79.8,d9d59434e79d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,28,0,400,231.1,cc2d6aac963c,grasp,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,29,1,124,142.3,aa79b31addde,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,30,1,183,123.8,5ca7edc228a6,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,31,1,177,123.3,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,32,0,400,260.6,a0043703621b,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,33,1,140,94.1,8276fb493645,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,34,0,400,278.6,b2ee1a3d5d96,place,1,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,35,1,274,203.6,e6a7ac4f26c1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,36,0,400,286.9,3e639992b00f,grasp,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,37,0,400,288.4,f3bbf63a98dd,transport,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,38,1,159,101.6,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,39,1,145,94.7,0e5dfe164c71,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,40,1,167,128.8,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,41,1,130,104.6,363da587e43a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,42,1,127,98.0,d63d6605ff17,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,43,0,400,311.3,a1a77bbaf275,place,0,0,0,0,1
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,44,1,129,108.4,236eaf87d5b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,45,1,136,100.1,804aaf867ac1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,46,1,154,115.0,2c41e4c525b4,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,47,1,146,105.0,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,48,1,162,118.8,37ba80253278,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,120000,DDPM 100,dp-120000,71a3b57f,49,1,129,94.6,344f61eed1c5,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,0,1,128,86.5,e98d9158dd9d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,1,1,139,102.2,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,2,1,173,120.2,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,3,1,284,188.7,95c35cf7b22b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,4,0,400,267.0,4c38b315eecf,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,5,1,388,279.0,7d56ef7a3897,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,6,1,141,101.7,43406998b78f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,7,1,183,127.5,94a9658056b2,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,8,1,154,113.3,4e3d97354b89,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,9,1,106,80.2,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,10,1,153,147.9,b3dad14f5de8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,11,1,161,156.8,222c0d786878,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,12,1,139,132.0,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,13,1,140,119.9,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,14,0,400,357.7,34733ad339a0,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,15,1,128,91.8,be005898ac9b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,16,0,400,279.4,8d2c17330a1f,place,1,1,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,17,1,170,121.3,386a66f941d8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,18,1,141,99.5,79dd67033656,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,19,0,400,273.4,babdcc006c43,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,20,1,165,122.7,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,21,0,400,280.5,e42481791e19,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,22,0,400,274.2,3e8578d60388,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,23,1,149,103.7,f16f41a5ee67,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,24,1,154,102.7,138ee4ac046f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,25,1,169,198.1,c2e469482431,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,26,1,126,161.3,216ef10cb307,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,27,1,120,96.6,d9d59434e79d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,28,0,400,386.1,cc2d6aac963c,place,0,0,0,0,1
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,29,1,117,90.9,aa79b31addde,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,30,1,154,96.3,5ca7edc228a6,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,31,1,144,88.2,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,32,0,400,229.9,a0043703621b,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,33,1,146,83.3,8276fb493645,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,34,1,158,93.4,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,35,0,400,353.4,e6a7ac4f26c1,insert,1,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,36,0,400,328.4,3e639992b00f,transport,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,37,0,400,259.4,f3bbf63a98dd,transport,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,38,1,156,114.1,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,39,1,133,104.0,0e5dfe164c71,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,40,1,163,140.5,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,41,1,128,108.3,363da587e43a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,42,1,127,108.5,d63d6605ff17,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,43,1,159,135.8,a1a77bbaf275,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,44,1,127,108.9,236eaf87d5b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,45,1,130,117.4,804aaf867ac1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,46,1,141,118.9,2c41e4c525b4,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,47,1,199,162.5,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,48,1,161,137.0,37ba80253278,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,49,1,135,103.6,344f61eed1c5,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,0,0,400,78.6,e98d9158dd9d,transport,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,1,1,143,36.5,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,2,1,178,38.5,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,3,1,196,41.9,95c35cf7b22b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,4,1,139,29.9,4c38b315eecf,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,5,1,176,36.3,7d56ef7a3897,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,6,1,118,25.4,43406998b78f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,7,1,131,26.7,94a9658056b2,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,8,1,172,34.2,4e3d97354b89,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,9,1,128,26.8,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,10,0,400,73.3,b3dad14f5de8,insert,0,0,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,11,1,171,36.0,222c0d786878,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,12,1,135,27.9,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,13,1,115,23.6,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,14,0,400,67.5,34733ad339a0,transport,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,15,1,126,29.8,be005898ac9b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,16,1,132,31.1,8d2c17330a1f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,17,1,123,31.6,386a66f941d8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,18,1,124,31.9,79dd67033656,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,19,0,400,88.5,babdcc006c43,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,20,0,400,79.3,ad5b59bd2c32,place,1,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,21,0,400,74.7,e42481791e19,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,22,0,400,79.3,3e8578d60388,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,23,1,179,34.6,f16f41a5ee67,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,24,1,154,30.2,138ee4ac046f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,25,1,140,28.3,c2e469482431,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,26,1,121,23.7,216ef10cb307,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,27,1,138,26.5,d9d59434e79d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,28,0,400,68.9,cc2d6aac963c,place,1,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,29,1,122,21.3,aa79b31addde,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,30,1,170,29.5,5ca7edc228a6,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,31,1,184,30.5,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,32,0,400,66.7,a0043703621b,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,33,1,154,27.8,8276fb493645,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,34,1,151,27.7,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,35,1,324,60.5,e6a7ac4f26c1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,36,0,400,69.7,3e639992b00f,place,1,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,37,1,163,30.6,f3bbf63a98dd,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,38,1,184,34.3,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,39,1,128,24.3,0e5dfe164c71,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,40,1,146,28.2,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,41,1,133,26.1,363da587e43a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,42,1,124,26.1,d63d6605ff17,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,43,1,195,39.5,a1a77bbaf275,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,44,1,138,26.7,236eaf87d5b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,45,1,151,29.7,804aaf867ac1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,46,1,141,28.1,2c41e4c525b4,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,47,1,164,31.2,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,48,1,148,28.8,37ba80253278,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 10,dp-160000-ddim10,e63e28f9,49,1,137,26.4,344f61eed1c5,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,0,0,400,52.8,e98d9158dd9d,grasp,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,1,1,150,22.9,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,2,1,179,25.5,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,3,1,179,26.0,95c35cf7b22b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,4,1,136,19.4,4c38b315eecf,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,5,1,176,25.4,7d56ef7a3897,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,6,1,117,17.6,43406998b78f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,7,1,140,19.2,94a9658056b2,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,8,1,183,24.5,4e3d97354b89,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,9,1,128,18.2,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,10,1,163,28.5,b3dad14f5de8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,11,1,172,30.5,222c0d786878,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,12,1,136,23.6,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,13,1,113,20.7,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,14,0,400,59.7,34733ad339a0,transport,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,15,1,126,22.6,be005898ac9b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,16,1,174,28.3,8d2c17330a1f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,17,1,120,22.5,386a66f941d8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,18,1,124,23.3,79dd67033656,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,19,0,400,62.5,babdcc006c43,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,20,1,151,26.2,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,21,0,400,64.0,e42481791e19,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,22,0,400,61.3,3e8578d60388,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,23,1,157,25.7,f16f41a5ee67,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,24,1,160,23.9,138ee4ac046f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,25,1,136,24.6,c2e469482431,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,26,1,167,29.3,216ef10cb307,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,27,1,148,25.1,d9d59434e79d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,28,0,400,62.5,cc2d6aac963c,place,1,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,29,1,121,20.3,aa79b31addde,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,30,1,176,34.4,5ca7edc228a6,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,31,1,161,31.5,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,32,0,400,67.5,a0043703621b,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,33,0,400,64.9,8276fb493645,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,34,1,146,25.7,b2ee1a3d5d96,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,35,0,400,77.4,e6a7ac4f26c1,insert,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,36,0,400,70.2,3e639992b00f,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,37,0,400,57.1,f3bbf63a98dd,transport,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,38,1,137,21.8,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,39,1,128,20.2,0e5dfe164c71,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,40,1,156,24.7,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,41,1,130,21.0,363da587e43a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,42,1,123,21.6,d63d6605ff17,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,43,1,144,24.7,a1a77bbaf275,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,44,1,133,21.5,236eaf87d5b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,45,1,151,28.7,804aaf867ac1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,46,1,138,23.0,2c41e4c525b4,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,47,1,145,24.7,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,48,1,182,29.0,37ba80253278,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,160000,DDIM 5,dp-160000-ddim5,e63e28f9,49,1,128,21.0,344f61eed1c5,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,0,1,126,83.8,e98d9158dd9d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,1,1,138,91.1,c3c5ad5c26e1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,2,1,169,110.7,ea5724c2a9b0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,3,0,400,247.5,95c35cf7b22b,insert,0,0,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,4,0,400,247.1,4c38b315eecf,insert,0,0,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,5,1,347,244.6,7d56ef7a3897,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,6,1,162,113.6,43406998b78f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,7,1,159,106.5,94a9658056b2,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,8,1,122,86.2,4e3d97354b89,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,9,1,127,85.9,5d6625a8ea9a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,10,1,157,125.5,b3dad14f5de8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,11,1,128,102.1,222c0d786878,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,12,1,153,104.4,0e0fd7e5aa09,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,13,1,141,94.1,bf935ee9fb4a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,14,0,400,251.4,34733ad339a0,transport,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,15,1,137,88.6,be005898ac9b,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,16,1,160,98.2,8d2c17330a1f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,17,1,164,103.9,386a66f941d8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,18,1,178,113.4,79dd67033656,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,19,0,400,244.5,babdcc006c43,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,20,1,131,126.8,ad5b59bd2c32,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,21,1,337,322.0,e42481791e19,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,22,0,400,376.1,3e8578d60388,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,23,0,400,325.7,f16f41a5ee67,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,24,1,154,142.1,138ee4ac046f,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,25,0,400,266.2,c2e469482431,insert,0,0,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,26,0,400,257.5,216ef10cb307,insert,0,0,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,27,1,119,86.7,d9d59434e79d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,28,0,400,265.3,cc2d6aac963c,place,0,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,29,1,115,86.9,aa79b31addde,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,30,1,143,100.0,5ca7edc228a6,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,31,1,145,99.0,bc5ee6de65b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,32,0,400,280.7,a0043703621b,grasp,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,33,1,131,97.9,8276fb493645,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,34,0,400,281.2,b2ee1a3d5d96,place,1,1,1,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,35,1,301,206.1,e6a7ac4f26c1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,36,0,400,267.1,3e639992b00f,grasp,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,37,0,400,259.6,f3bbf63a98dd,transport,0,0,0,1,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,38,1,156,108.4,c723b8dbbdf0,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,39,1,133,91.3,0e5dfe164c71,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,40,1,159,268.6,1d7194eb9b3d,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,41,1,139,131.8,363da587e43a,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,42,1,123,174.0,d63d6605ff17,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,43,1,175,369.7,a1a77bbaf275,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,44,1,135,94.9,236eaf87d5b8,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,45,1,130,205.1,804aaf867ac1,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,46,1,141,142.0,2c41e4c525b4,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,47,1,179,143.4,c0175b8b5b5c,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,48,1,161,117.0,37ba80253278,success,0,0,0,0,0
+0,dp-delta,DP,rgb+proprio,delta,,200000,DDPM 100,dp-200000,f1c5ea94,49,1,147,108.7,344f61eed1c5,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,0,0,400,45.1,6c3672d395ed,insert,0,0,1,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,1,1,128,16.2,f93f9747aa21,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,2,1,118,14.3,7a45e14a47f8,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,3,1,305,35.7,dd8e7df24abe,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,4,1,121,14.8,bbc972a6911e,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,5,1,386,40.1,0ef1db5b8741,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,6,1,243,27.7,7273c6d09b34,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,7,1,127,15.8,5a84930d9874,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,8,1,138,16.5,07e4d750c767,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,9,1,127,15.1,e1db4e0a4c0b,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,10,1,126,16.0,1d73e8e9fc2e,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,11,1,117,14.5,ae5dbdd4f9f4,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,12,1,132,16.3,4424a756102c,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,13,0,400,39.3,5b402208f4ef,place,0,1,1,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,14,1,152,18.3,b1be067bc3f6,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,15,1,154,17.9,a90cd4438069,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,16,1,224,23.7,7f7a860f1857,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,17,1,141,17.3,bcd2ab005024,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,18,1,142,17.0,8526d6905b5c,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,19,1,146,16.6,bc18679d2e1f,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,20,1,184,22.2,65fa1897f7ca,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,21,1,179,19.4,ed1af5dc4c8c,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,22,1,149,18.1,61b55bc43849,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,23,1,124,15.3,9d12b69ce475,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,24,1,141,16.3,104f661bb624,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,25,1,164,19.0,527a9f358df7,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,26,1,259,27.9,ad70a3c0d54b,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,27,1,151,17.1,8d82de0cccb1,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,28,1,142,16.9,f8abf877a158,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,29,1,166,19.0,126d83657f74,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,30,1,131,16.0,834fc4b071ac,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,31,1,138,16.3,410882483115,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,32,1,223,24.8,a671532e8f89,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,33,1,136,15.9,b705e7030bc9,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,34,1,172,18.7,1ce8cd971046,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,35,1,115,14.1,43941b249707,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,36,1,142,16.4,465326505e98,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,37,1,141,16.3,56d49ffe25bc,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,38,1,117,14.5,9368e3d0864c,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,39,1,129,15.8,dfa968078744,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,40,1,247,29.3,02bbc464b31f,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,41,1,144,16.5,126ebe0fdc0e,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,42,1,275,30.0,dfc1fc61209a,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,43,1,194,22.5,6f5a3a2c03a9,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,44,1,139,15.4,be2a71874e55,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,45,0,400,44.1,74d3c5b1aef9,place,1,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,46,1,216,24.3,58e5490a829d,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,47,1,151,17.8,fa9b18bf4b38,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,48,1,172,19.7,d93cad8b6d06,success,0,0,0,0,0
+1,act-c08,ACT,rgb+proprio,delta,8,100000,,act-c08-100000,f357dad6,49,1,152,17.6,1382e3e497cc,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,0,1,125,,6c3672d395ed,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,1,0,400,,f93f9747aa21,place,0,1,1,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,2,1,127,,7a45e14a47f8,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,3,1,333,,dd8e7df24abe,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,4,1,140,,bbc972a6911e,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,5,1,182,,0ef1db5b8741,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,6,0,400,,7273c6d09b34,transport,0,0,0,1,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,7,1,135,,5a84930d9874,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,8,1,150,,07e4d750c767,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,9,1,136,,e1db4e0a4c0b,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,10,0,400,,1d73e8e9fc2e,grasp,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,11,1,141,,ae5dbdd4f9f4,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,12,1,153,,4424a756102c,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,13,0,400,,5b402208f4ef,grasp,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,14,1,305,,b1be067bc3f6,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,15,1,150,,a90cd4438069,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,16,1,151,,7f7a860f1857,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,17,1,137,,bcd2ab005024,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,18,0,400,,8526d6905b5c,grasp,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,19,1,149,,bc18679d2e1f,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,20,0,400,,65fa1897f7ca,place,0,0,1,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,21,1,145,,ed1af5dc4c8c,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,22,0,400,,61b55bc43849,insert,1,0,1,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,23,1,141,,9d12b69ce475,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,24,1,157,,104f661bb624,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,25,1,151,,527a9f358df7,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,26,1,167,,ad70a3c0d54b,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,27,0,400,,8d82de0cccb1,grasp,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,28,1,144,,f8abf877a158,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,29,0,400,,126d83657f74,insert,1,0,1,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,30,1,172,,834fc4b071ac,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,31,1,140,,410882483115,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,32,1,139,,a671532e8f89,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,33,1,140,,b705e7030bc9,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,34,0,400,,1ce8cd971046,grasp,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,35,1,148,,43941b249707,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,36,1,154,,465326505e98,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,37,1,138,,56d49ffe25bc,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,38,1,146,,9368e3d0864c,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,39,1,121,,dfa968078744,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,40,0,400,,02bbc464b31f,place,0,1,1,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,41,1,167,,126ebe0fdc0e,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,42,0,400,,dfc1fc61209a,place,0,1,1,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,43,0,400,,6f5a3a2c03a9,place,0,1,1,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,44,1,160,,be2a71874e55,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,45,1,178,,74d3c5b1aef9,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,46,1,141,,58e5490a829d,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,47,1,121,,fa9b18bf4b38,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,48,1,148,,d93cad8b6d06,success,0,0,0,0,0
+1,bc-rnn,BC-RNN,state-only,delta,,1100,,bc-rnn-epoch1100,,49,1,152,,1382e3e497cc,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,0,1,125,117.3,6c3672d395ed,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,1,0,400,384.3,f93f9747aa21,place,0,1,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,2,1,155,154.7,7a45e14a47f8,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,3,1,170,151.2,dd8e7df24abe,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,4,1,135,107.1,bbc972a6911e,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,5,1,157,151.3,0ef1db5b8741,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,6,1,130,131.3,7273c6d09b34,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,7,1,167,162.1,5a84930d9874,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,8,1,150,147.0,07e4d750c767,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,9,0,400,323.0,e1db4e0a4c0b,grasp,0,0,0,1,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,10,1,117,121.0,1d73e8e9fc2e,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,11,1,142,141.0,ae5dbdd4f9f4,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,12,1,133,131.9,4424a756102c,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,13,1,171,169.3,5b402208f4ef,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,14,1,116,116.7,b1be067bc3f6,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,15,1,352,331.6,a90cd4438069,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,16,1,159,155.3,7f7a860f1857,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,17,1,137,142.5,bcd2ab005024,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,18,1,225,220.6,8526d6905b5c,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,19,1,159,121.8,bc18679d2e1f,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,20,1,183,179.1,65fa1897f7ca,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,21,1,157,156.7,ed1af5dc4c8c,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,22,1,142,142.0,61b55bc43849,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,23,1,148,147.9,9d12b69ce475,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,24,1,185,186.6,104f661bb624,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,25,0,400,384.9,527a9f358df7,grasp,0,0,0,1,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,26,1,184,180.4,ad70a3c0d54b,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,27,1,173,171.5,8d82de0cccb1,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,28,1,138,124.3,f8abf877a158,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,29,1,147,109.2,126d83657f74,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,30,1,127,115.3,834fc4b071ac,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,31,1,189,184.9,410882483115,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,32,1,128,126.1,a671532e8f89,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,33,1,144,141.3,b705e7030bc9,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,34,1,168,164.4,1ce8cd971046,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,35,1,131,128.0,43941b249707,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,36,1,241,235.6,465326505e98,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,37,1,158,153.9,56d49ffe25bc,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,38,1,147,146.7,9368e3d0864c,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,39,1,126,100.4,dfa968078744,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,40,1,131,135.3,02bbc464b31f,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,41,1,127,126.3,126ebe0fdc0e,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,42,1,143,141.2,dfc1fc61209a,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,43,1,157,157.8,6f5a3a2c03a9,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,44,1,134,135.9,be2a71874e55,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,45,1,193,124.3,74d3c5b1aef9,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,46,1,130,86.2,58e5490a829d,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,47,1,134,88.0,fa9b18bf4b38,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,48,1,124,83.0,d93cad8b6d06,success,0,0,0,0,0
+1,dp-abs,DP,rgb+proprio,absolute,,160000,DDPM 100,dpabs-160000,b1470360,49,1,145,99.5,1382e3e497cc,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,0,0,400,308.9,6c3672d395ed,grasp,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,1,1,241,195.7,f93f9747aa21,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,2,1,125,101.4,7a45e14a47f8,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,3,1,170,116.8,dd8e7df24abe,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,4,1,135,85.3,bbc972a6911e,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,5,1,222,178.0,0ef1db5b8741,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,6,1,126,103.2,7273c6d09b34,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,7,1,139,117.5,5a84930d9874,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,8,1,147,121.1,07e4d750c767,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,9,1,128,103.1,e1db4e0a4c0b,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,10,1,109,100.2,1d73e8e9fc2e,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,11,1,132,131.1,ae5dbdd4f9f4,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,12,0,400,383.2,4424a756102c,place,1,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,13,1,156,155.2,5b402208f4ef,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,14,1,153,120.4,b1be067bc3f6,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,15,1,167,158.7,a90cd4438069,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,16,1,155,152.2,7f7a860f1857,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,17,1,122,123.8,bcd2ab005024,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,18,1,135,134.9,8526d6905b5c,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,19,1,195,190.0,bc18679d2e1f,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,20,1,175,170.7,65fa1897f7ca,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,21,1,159,153.9,ed1af5dc4c8c,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,22,1,159,157.5,61b55bc43849,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,23,0,400,353.2,9d12b69ce475,transport,0,0,0,1,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,24,1,137,89.7,104f661bb624,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,25,1,155,105.0,527a9f358df7,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,26,1,182,120.4,ad70a3c0d54b,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,27,1,135,89.9,8d82de0cccb1,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,28,1,171,116.2,f8abf877a158,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,29,1,156,106.3,126d83657f74,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,30,0,400,257.9,834fc4b071ac,grasp,0,0,0,1,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,31,1,136,90.5,410882483115,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,32,1,149,100.8,a671532e8f89,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,33,1,145,100.9,b705e7030bc9,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,34,0,400,263.3,1ce8cd971046,grasp,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,35,0,400,379.1,43941b249707,insert,1,1,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,36,1,199,196.8,465326505e98,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,37,1,131,134.4,56d49ffe25bc,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,38,1,163,164.3,9368e3d0864c,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,39,1,131,133.7,dfa968078744,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,40,1,240,228.2,02bbc464b31f,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,41,1,155,155.4,126ebe0fdc0e,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,42,0,400,385.7,dfc1fc61209a,place,1,1,1,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,43,0,400,322.1,6f5a3a2c03a9,grasp,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,44,0,400,235.9,be2a71874e55,place,0,1,1,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,45,1,167,167.7,74d3c5b1aef9,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,46,0,400,386.8,58e5490a829d,place,0,0,1,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,47,1,148,150.9,fa9b18bf4b38,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,48,1,128,126.6,d93cad8b6d06,success,0,0,0,0,0
+1,dp-delta,DP,rgb+proprio,delta,,160000,DDPM 100,dp-160000,e63e28f9,49,1,136,135.1,1382e3e497cc,success,0,0,0,0,0

@@ -20,6 +20,7 @@ Usage:
     python jobs/eval_checkpoints.py ... --n_rollouts 3 --horizon 100     # quick smoke test
     python jobs/eval_checkpoints.py ... --video_dir <dir> --video_episodes 5
     python jobs/eval_checkpoints.py ... --video_dir <dir> --video_list 5 35   # chosen episodes only
+    python jobs/eval_checkpoints.py ... --states_dir <dir>   # keep every episode's MuJoCo states
 """
 
 from __future__ import annotations
@@ -48,6 +49,9 @@ def parse_args() -> argparse.Namespace:
                    help="record exactly these episode indices instead (all episodes still run, "
                         "so episode i keeps its paired initial state)")
     p.add_argument("--camera", default="agentview")
+    p.add_argument("--states_dir", type=Path, default=None,
+                   help="save <ckpt>/ep<NNN>.npz per episode (flat states incl. the final one, actions, "
+                        "model XML) for offline failure classification and clips")
     return p.parse_args()
 
 
@@ -127,6 +131,20 @@ def episode_record(index: int, stats: dict, traj: dict, obj: slice) -> dict:
     }
 
 
+def save_states(path: Path, env, stats: dict, traj: dict) -> None:
+    """Save one episode's simulator states in the layout of franka_il.rollout.run_episode.
+
+    Upstream ``rollout()`` stores the state *before* each action; the env still holds the state
+    after the last action, so it is appended (steps + 1 states, as in the phase-2 adapter).
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    initial = traj["initial_state_dict"]
+    states = np.concatenate([np.asarray(traj["states"]), env.get_state()["states"][None]])
+    np.savez_compressed(path, states=states, actions=np.asarray(traj["actions"]),
+                        success=bool(stats["Success_Rate"]),
+                        model=initial.get("model", ""), ep_meta=initial.get("ep_meta", ""))
+
+
 def check_paired(results: list[dict]) -> bool:
     """True if episode i started from the same full initial state for every checkpoint."""
     # Rows = checkpoints, columns = episodes; paired means every column is constant.
@@ -168,6 +186,8 @@ def evaluate_checkpoint(ckpt_path: Path, args) -> dict:
             video_skip=1, camera_names=[args.camera],
         )
         episodes.append(episode_record(i, stats, traj, obj))
+        if args.states_dir is not None:
+            save_states(args.states_dir / ckpt_path.stem / f"ep{i:03d}.npz", env, stats, traj)
     if writer is not None:
         writer.close()
 

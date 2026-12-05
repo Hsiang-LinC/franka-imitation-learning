@@ -3,12 +3,14 @@
 ## Goal and teaching workflow
 
 Build an end-to-end imitation-learning project on fixed simulated Franka manipulation
-(robomimic Lift → Can → Square; docs/DECISIONS.md D1). Study how policy methods, demonstration budgets and action execution settings
-affect closed-loop task performance. The robot stays fixed; the learned policy and
-its execution settings are the experimental variables.
+(robomimic Lift → Can → Square; docs/DECISIONS.md D1). Show a working progression of policy
+methods (BC-RNN → ACT → Diffusion Policy → VLA) on one task and evaluator, and how demonstration
+budgets and action execution settings affect closed-loop success. It is a portfolio with honest
+numbers, not a benchmark paper: keep comparisons light (D13). The robot stays fixed; the
+learned policy and its execution settings are the experimental variables.
 
-Follow three phases: (1) upstream BC-RNN baseline, (2) matched ACT and Diffusion Policy
-comparison, (3) controlled improvements and portfolio. BC-RNN is required for phase 1;
+Follow three phases: (1) upstream BC-RNN baseline, (2) ACT and Diffusion Policy
+on the shared evaluator (D13), (3) controlled improvements and portfolio. BC-RNN is required for phase 1;
 start phase 1 with a robomimic Lift warm-up on the same pins (docs/DECISIONS.md D4).
 Gymnasium and FK/IK exercises are optional supporting lessons, not entry gates.
 
@@ -20,11 +22,17 @@ The user is the learner and main implementer. Explain purpose, inputs, outputs a
 success checks before each hands-on step. Discuss workflow and scope before creating
 new abstractions. Do not jump from planning to installing or training without a user
 request to proceed. Carry out explicitly requested repository maintenance normally.
+Track progress on the notebook in use, not in chat: a status board at its top plus
+per-section intent (`.claude/skills/_shared/COMMUNICATION.md`, "Notebook whiteboard").
+Every agent (Claude, Codex or other) follows `.claude/skills/_shared/COMMUNICATION.md` for
+every reply. Lead with the answer or status, use the reply markers where helpful, and ask
+for one decision at a time when the user needs to act ("Reply structure").
 
 ## Agent skills
 
 Procedures live in `.claude/skills/` (SKILL.md format; other agents can read them as plain
-Markdown): `session-resume`, `experiment-design`, `result-analysis`, all following
+Markdown): `session-resume`, `experiment-design`, `result-analysis`, `runpod-launch` (before, during
+and after every paid pod), all following
 `.claude/skills/_shared/COMMUNICATION.md`. Skills hold procedures and checklists, never facts:
 facts and decisions stay in `docs/`. Record decisions in docs/DECISIONS.md also while tentative.
 
@@ -51,7 +59,8 @@ Notebooks are learning narratives, small inspections and result analysis. One no
 has one purpose and explicit prerequisites/outputs. Do not run long training implicitly
 with Run All or depend on variables from another notebook. Use persisted manifests,
 configs, run IDs and checkpoint paths between chapters. Jobs run upstream entry points
-with explicit Python environments. Keep notebook outputs sanitized and small.
+with explicit Python environments. Result-analysis notebooks keep their outputs; others are committed without outputs
+(notebooks/README.md).
 
 Keep configs/ for project experiment settings, jobs/ for Slurm scripts and requirements/
 for tested dependencies. Add reusable src/ modules only when integration requires them.
@@ -72,6 +81,13 @@ under action replay first, newer version on ties; robomimic stays shared.
 Verify action playback before training. Use CLAIX CPU jobs for simulation and low-dim
 training, H100 jobs for image-based training (docs/DECISIONS.md D1). GPU interactive display is an optional, separately verified workflow.
 Obtain explicit approval before paid cloud GPU provisioning or spend.
+Watch RunPod pods with `cloud/watch_pod.sh` (`status` and `logs` modes, one line per event; run
+both as background monitors) instead of writing new polling scripts; see cloud/README.md.
+Use the `hf` CLI (never the deprecated `huggingface-cli`) and `trackio` CLI; the user-level
+`hf-cli` skill lists their syntax, and cloud/README.md lists this project's Hub repos, Spaces
+and secrets. Create Hub repos, Spaces and Buckets private. Uploads, deletions, visibility or
+hardware changes need an explicit yes per action. Pin Hub revisions in manifests and never
+print tokens (`hf auth token` does).
 
 Record commands, commits, versions, seeds, artifact checksums and actual outcomes.
 Mark unrun checks pending. Keep datasets, credentials, university connection details,

@@ -246,6 +246,47 @@ pairing is checked by the initial-state hash.
   ![failure modes](figures/square_failure_modes.png)
   ![nut yaw](figures/square_yaw.png)
 
+### Square ACT and Diffusion Policy (phase 2, RGB + proprioception)
+
+LeRobot 0.7.0 ACT and DP trained on RunPod (one training seed per setting, D14), evaluated on
+CLAIX in the accepted image `c15771e7…` with `jobs/eval_square_policy.sh` (horizon 400, 8
+executed steps, DDPM 100 for DP). Same 50 + 50 starts as the BC-RNN baseline (initial-state
+hashes match). Evidence, job IDs and Hub revisions: #14.
+
+- Selection (seed 0, D14 rule): ACT c08 100k (47/50; c20 best 42, c40 best 44), DP delta
+  160k (39/50), DP absolute actions 160k (44/50, D15). No 400k extension.
+
+| Report, seed 1 | Successes | 95% Wilson |
+|---|---|---|
+| BC-RNN epoch 1100 (state-only) | 37/50 | 60–84% |
+| ACT c08 100k | 47/50 | 84–98% |
+| DP delta 160k | 40/50 | 67–89% |
+| DP absolute 160k | 47/50 | 84–98% |
+
+- D15 (pre-registered, seed 1): absolute vs delta actions, 10 vs 3 discordant pairs, 0 both
+  fail; exact McNemar p = 0.092, paired difference +14 pp (Newcombe 95% CI −0.3 to +28 pp).
+  Consistent with seed 0 (9 vs 4) but not confirmed at α = 0.05; power ≈ 0.29 at n = 50 for
+  an effect of this size (0.80 needs n ≈ 150).
+- Absolute actions mainly remove grasp and place failures (seed-0 pooled over 5 checkpoints:
+  grasp 30 → 15, place 23 → 16). Exploratory on seed 1: ACT vs DP delta 9 vs 2 (p = 0.065),
+  ACT vs DP absolute 3 vs 3; no ranking (D13).
+- DP paper check (D13 pipeline check, exit gate): the paper's Table 2 (visual policy, Square ph)
+  gives DP-CNN 0.98 max / 0.92 mean of the last 10 checkpoints (3 training seeds, position
+  control; its footnote says robomimic evaluations used 22 initial states, not 50). Our DP
+  absolute 47/50 (Wilson 84–98%) contains 0.92, so the LeRobot pipeline reproduces the paper
+  within our uncertainty. DP delta (67–89%) lies below it, as expected for velocity-style
+  actions (paper §4.2, Fig. 4; whether Fig. 4 includes Square is not stated). Differences: one
+  training seed, 160k steps, LeRobot model details (D14), selection on seed 0 then one report
+  seed instead of a checkpoint mean. BC-RNN for reference: paper state-based LSTM-GMM
+  0.95 / 0.73 vs our 74% (state, seed 1).
+- DDIM (exploratory, seed 0, DP delta 160k): DDIM 10 40/50, DDIM 5 39/50 vs DDPM 100 39/50
+  (p = 1), median 31 / 25 s vs 121 s per episode.
+- Analysis: `notebooks/05_phase2_results.ipynb` from `results/square_phase2_episodes.csv`
+  (`jobs/collect_phase2.py`) →
+  ![seed-0 selection](figures/square_phase2_selection.png)
+  ![seed-1 report](figures/square_phase2_report.png)
+  ![paired outcomes](figures/square_phase2_paired.png)
+
 ### Known install issue: egl_probe (robomimic dependency)
 
 `egl_probe` 1.0.2 declares `cmake_minimum_required(VERSION 2.8.12)`, which CMake ≥4 rejects,
@@ -270,7 +311,7 @@ before installing robomimic. On nodes without a GPU, `get_available_devices()` r
 ```text
 Hub raw data -> CLAIX CPU: replay check, render images, convert -> Hub dataset (private)
   -> training: CLAIX CPU (BC-RNN low-dim) | RunPod Secure Cloud GPU (ACT, DP, SmolVLA;
-     every checkpoint -> private Hub repo, metrics -> Trackio Space)
+     every checkpoint -> private Hub repo, metrics -> Trackio snapshots in a private HF Bucket)
   -> same GPU host (container, OSMesa): checkpoint selection, frozen evaluation
   -> selected checkpoint -> Hub model repo; episode logs + videos -> $HPCWORK
   -> analysis notebooks -> project page (D12); run evidence -> issue

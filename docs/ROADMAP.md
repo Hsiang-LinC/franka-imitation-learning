@@ -9,8 +9,10 @@ phases below define the order. Live status:
 | Phase | Legacy issues | Exit gate |
 |---|---|---|
 | 1 · BC-RNN baseline | M0 compute #2; M3 env/replay #8–9; M4 data #10–11; M5 BC-RNN #12 (state), #13 (vision, optional); report #15 | Own checkpoint reloads into the matching simulator; closed-loop success counts and success/failure videos with recorded settings |
-| 2 · ACT vs Diffusion Policy | M6 frozen benchmark #14; M7 data #16, ACT #17, Diffusion #21 | Both methods evaluated on Square with matched RGB + proprioception inputs (D7), data, actions and identical held-out resets |
+| 2 · ACT vs Diffusion Policy | M6 frozen benchmark #14; M7 data #16, ACT #17, Diffusion #21 | Both methods evaluated on Square with the same RGB + proprioception inputs (D7), data, executed horizon and held-out resets; DP checked against its paper's Square result; ACT sweep reported (D13) |
 | 3 · Improvements + portfolio | M8 ablations #18, analysis #19; pretrained VLA PEFT #22 (D8); M9 portfolio #20 | Data-budget sweep that includes a PEFT-fine-tuned pretrained VLA, execution-horizon sweep, both with uncertainty; failure analysis, reproducible report and videos |
+
+Phase-3 candidates, to be decided after phase 2: OOD evaluation (initial poses outside the demo range, visual perturbation, mid-episode pushes for recovery; no new demos needed), RL fine-tuning of Diffusion Policy with robosuite's shaped reward (DPPO-style), robomimic Square mh (300 demos from 6 operators of three quality tiers; quality vs quantity with the built-in filter keys; whether its demos contain recoveries is unverified). Absolute vs delta actions for DP was tested in phase 2 (D15).
 
 Optional: M1 Gymnasium #3–4, M2 FK/IK #5–7. Stretch after the portfolio: LIBERO (D8).
 
@@ -48,11 +50,15 @@ Rough schedule: steps 2–5 about one week; 6–8 about two; 9 about two; 10 two
    dataset-wide `meta/stats.json` even when training on an episode subset (source read, not
    run), so each budget gets a Hub branch whose stats are aggregated from its training
    episodes. The robosuite evaluation adapter for LeRobot policies belongs to #14.
-8. GPU setup (D11, #29): Colab pilot on the Square dataset (step time, peak memory, resume);
-   RunPod Secure Cloud account with prepaid cap; replay check on the GPU host (D9); measure
-   cost per training step and size the sweeps.
-9. Freeze the benchmark and the action horizons (#14, D9); train ACT and DP on Square
-   RGB + proprioception, 3 seeds; evaluate on the GPU host (phase-2 exit).
+8. GPU setup (D11, #29): Colab pilot and RunPod Secure Cloud RTX 4090 smoke (step time,
+   peak memory, checkpoint resume); use CLAIX CPU for evaluation.
+9. Train ACT and DP on Square RGB + proprioception on RunPod, one training seed per setting
+   (D14). Prepare the CLAIX evaluator (#14) while training. Freeze the evaluation protocol
+   and failure labels before scoring trained checkpoints.
+   Done: seed-1 report ACT c08 47/50, DP delta 40/50, DP absolute 47/50 (D15)
+   (docs/BASELINE.md, `notebooks/05_phase2_results.ipynb`); DP paper check passed (DP absolute 84–98% contains the
+   paper's 0.92). Issues #14, #16, #17, #21, #29 closed 2026-12-05; checkpoints on the Hub with
+   model cards.
 10. Pretrained VLA vs from scratch on Square across demonstration budgets (D8 arms),
     with inference latency; execution-horizon sweep.
 11. Project page and README (D12).

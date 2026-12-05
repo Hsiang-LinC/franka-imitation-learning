@@ -52,3 +52,21 @@ def mcnemar_exact(a, b):
     only_a, only_b = discordant(a, b)
     m = len(only_a) + len(only_b)
     return 1.0 if m == 0 else stats.binomtest(len(only_a), m, 0.5).pvalue
+
+
+def paired_diff_ci(a, b, z=1.96):
+    """Difference p_a - p_b of two paired success rates with Newcombe's (1998) hybrid score
+    interval for paired data (his method 10): Wilson limits of each margin, combined with
+    the phi coefficient of the 2x2 table (phi = 0 if a margin is empty)."""
+    a, b = np.asarray(a, dtype=bool), np.asarray(b, dtype=bool)
+    n = len(a)
+    both, only_a, only_b, neither = [int(x) for x in
+                                     ((a & b).sum(), (a & ~b).sum(), (~a & b).sum(), (~a & ~b).sum())]
+    pa, pb = a.mean(), b.mean()
+    (la, ua), (lb, ub) = wilson(a.sum(), n, z), wilson(b.sum(), n, z)
+    margins = (both + only_a) * (only_b + neither) * (both + only_b) * (only_a + neither)
+    phi = 0.0 if margins == 0 else (both * neither - only_a * only_b) / np.sqrt(margins)
+    d = pa - pb
+    lo = d - np.sqrt((pa - la) ** 2 - 2 * phi * (pa - la) * (ub - pb) + (ub - pb) ** 2)
+    hi = d + np.sqrt((ua - pa) ** 2 - 2 * phi * (ua - pa) * (pb - lb) + (pb - lb) ** 2)
+    return d, lo, hi

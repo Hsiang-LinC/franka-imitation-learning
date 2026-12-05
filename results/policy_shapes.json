@@ -1,0 +1,2229 @@
+{
+ "versions": {
+  "lerobot": "0.7.0",
+  "torch": "2.11.0+cu128"
+ },
+ "setting": {
+  "cameras": [
+   "observation.images.agentview",
+   "observation.images.eye_in_hand"
+  ],
+  "img": 84,
+  "state": 9,
+  "action": 7,
+  "train_batch": 2,
+  "note": "random weights and inputs; ACT backbone without ImageNet weights"
+ },
+ "defaults": {
+  "ACTConfig": {
+   "n_obs_steps": 1,
+   "input_features": {},
+   "output_features": {},
+   "device": "cpu",
+   "dtype": null,
+   "use_amp": false,
+   "use_peft": false,
+   "push_to_hub": true,
+   "repo_id": null,
+   "private": null,
+   "tags": null,
+   "license": null,
+   "pretrained_path": null,
+   "pretrained_revision": null,
+   "chunk_size": 100,
+   "n_action_steps": 100,
+   "normalization_mapping": {
+    "VISUAL": "MEAN_STD",
+    "STATE": "MEAN_STD",
+    "ACTION": "MEAN_STD"
+   },
+   "vision_backbone": "resnet18",
+   "pretrained_backbone_weights": "ResNet18_Weights.IMAGENET1K_V1",
+   "replace_final_stride_with_dilation": false,
+   "pre_norm": false,
+   "dim_model": 512,
+   "n_heads": 8,
+   "dim_feedforward": 3200,
+   "feedforward_activation": "relu",
+   "n_encoder_layers": 4,
+   "n_decoder_layers": 1,
+   "use_vae": true,
+   "latent_dim": 32,
+   "n_vae_encoder_layers": 4,
+   "temporal_ensemble_coeff": null,
+   "dropout": 0.1,
+   "kl_weight": 10.0,
+   "optimizer_lr": 1e-05,
+   "optimizer_weight_decay": 0.0001,
+   "optimizer_lr_backbone": 1e-05,
+   "optimizer_fused": null
+  },
+  "DiffusionConfig": {
+   "n_obs_steps": 2,
+   "input_features": {},
+   "output_features": {},
+   "device": "cpu",
+   "dtype": null,
+   "use_amp": false,
+   "use_peft": false,
+   "push_to_hub": true,
+   "repo_id": null,
+   "private": null,
+   "tags": null,
+   "license": null,
+   "pretrained_path": null,
+   "pretrained_revision": null,
+   "horizon": 64,
+   "n_action_steps": 32,
+   "normalization_mapping": {
+    "VISUAL": "MEAN_STD",
+    "STATE": "MIN_MAX",
+    "ACTION": "MIN_MAX"
+   },
+   "drop_n_last_frames": 7,
+   "vision_backbone": "resnet18",
+   "resize_shape": null,
+   "crop_ratio": 1.0,
+   "crop_shape": null,
+   "crop_is_random": true,
+   "pretrained_backbone_weights": "ResNet18_Weights.IMAGENET1K_V1",
+   "use_group_norm": false,
+   "spatial_softmax_num_keypoints": 32,
+   "use_separate_rgb_encoder_per_camera": true,
+   "down_dims": [
+    512,
+    1024,
+    2048
+   ],
+   "kernel_size": 5,
+   "n_groups": 8,
+   "diffusion_step_embed_dim": 128,
+   "use_film_scale_modulation": true,
+   "gradient_checkpointing": false,
+   "noise_scheduler_type": "DDPM",
+   "num_train_timesteps": 100,
+   "beta_schedule": "squaredcos_cap_v2",
+   "beta_start": 0.0001,
+   "beta_end": 0.02,
+   "prediction_type": "epsilon",
+   "clip_sample": true,
+   "clip_sample_range": 1.0,
+   "num_inference_steps": null,
+   "compile_model": false,
+   "compile_mode": "reduce-overhead",
+   "do_mask_loss_for_padding": false,
+   "optimizer_lr": 0.0001,
+   "optimizer_betas": [
+    0.95,
+    0.999
+   ],
+   "optimizer_eps": 1e-08,
+   "optimizer_weight_decay": 1e-06,
+   "scheduler_name": "cosine",
+   "scheduler_warmup_steps": 500
+  }
+ },
+ "used": {
+  "ACT": {
+   "n_obs_steps": 1,
+   "input_features": "{'observation.state': PolicyFeature(type=<FeatureType.STATE: 'STATE'>, shape=(9,)), 'observation.images.agentview': PolicyFeature(type=<FeatureType.VISUAL: 'VISUAL'>, shape=(3, 84, 84)), 'observation.images.eye_in_hand': PolicyFeature(type=<FeatureType.VISUAL: 'VISUAL'>, shape=(3, 84, 84))}",
+   "output_features": "{'action': PolicyFeature(type=<FeatureType.ACTION: 'ACTION'>, shape=(7,))}",
+   "device": "cpu",
+   "dtype": null,
+   "use_amp": false,
+   "use_peft": false,
+   "push_to_hub": true,
+   "repo_id": null,
+   "private": null,
+   "tags": null,
+   "license": null,
+   "pretrained_path": null,
+   "pretrained_revision": null,
+   "chunk_size": 40,
+   "n_action_steps": 8,
+   "normalization_mapping": {
+    "VISUAL": "MEAN_STD",
+    "STATE": "MEAN_STD",
+    "ACTION": "MEAN_STD"
+   },
+   "vision_backbone": "resnet18",
+   "pretrained_backbone_weights": null,
+   "replace_final_stride_with_dilation": false,
+   "pre_norm": false,
+   "dim_model": 512,
+   "n_heads": 8,
+   "dim_feedforward": 3200,
+   "feedforward_activation": "relu",
+   "n_encoder_layers": 4,
+   "n_decoder_layers": 1,
+   "use_vae": true,
+   "latent_dim": 32,
+   "n_vae_encoder_layers": 4,
+   "temporal_ensemble_coeff": null,
+   "dropout": 0.1,
+   "kl_weight": 10.0,
+   "optimizer_lr": 1e-05,
+   "optimizer_weight_decay": 0.0001,
+   "optimizer_lr_backbone": 1e-05,
+   "optimizer_fused": null
+  },
+  "DP": {
+   "n_obs_steps": 2,
+   "input_features": "{'observation.state': PolicyFeature(type=<FeatureType.STATE: 'STATE'>, shape=(9,)), 'observation.images.agentview': PolicyFeature(type=<FeatureType.VISUAL: 'VISUAL'>, shape=(3, 84, 84)), 'observation.images.eye_in_hand': PolicyFeature(type=<FeatureType.VISUAL: 'VISUAL'>, shape=(3, 84, 84))}",
+   "output_features": "{'action': PolicyFeature(type=<FeatureType.ACTION: 'ACTION'>, shape=(7,))}",
+   "device": "cpu",
+   "dtype": null,
+   "use_amp": false,
+   "use_peft": false,
+   "push_to_hub": true,
+   "repo_id": null,
+   "private": null,
+   "tags": null,
+   "license": null,
+   "pretrained_path": null,
+   "pretrained_revision": null,
+   "horizon": 16,
+   "n_action_steps": 8,
+   "normalization_mapping": {
+    "VISUAL": "MEAN_STD",
+    "STATE": "MIN_MAX",
+    "ACTION": "MIN_MAX"
+   },
+   "drop_n_last_frames": 7,
+   "vision_backbone": "resnet18",
+   "resize_shape": null,
+   "crop_ratio": 1.0,
+   "crop_shape": null,
+   "crop_is_random": true,
+   "pretrained_backbone_weights": "ResNet18_Weights.IMAGENET1K_V1",
+   "use_group_norm": false,
+   "spatial_softmax_num_keypoints": 32,
+   "use_separate_rgb_encoder_per_camera": true,
+   "down_dims": [
+    512,
+    1024,
+    2048
+   ],
+   "kernel_size": 5,
+   "n_groups": 8,
+   "diffusion_step_embed_dim": 128,
+   "use_film_scale_modulation": true,
+   "gradient_checkpointing": false,
+   "noise_scheduler_type": "DDPM",
+   "num_train_timesteps": 100,
+   "beta_schedule": "squaredcos_cap_v2",
+   "beta_start": 0.0001,
+   "beta_end": 0.02,
+   "prediction_type": "epsilon",
+   "clip_sample": true,
+   "clip_sample_range": 1.0,
+   "num_inference_steps": null,
+   "compile_model": false,
+   "compile_mode": "reduce-overhead",
+   "do_mask_loss_for_padding": false,
+   "optimizer_lr": 0.0001,
+   "optimizer_betas": [
+    0.95,
+    0.999
+   ],
+   "optimizer_eps": 1e-08,
+   "optimizer_weight_decay": 1e-06,
+   "scheduler_name": "cosine",
+   "scheduler_warmup_steps": 500
+  }
+ },
+ "ACT": {
+  "params": {
+   "total": 51570567,
+   "model": 51570567,
+   "model.vae_encoder": 17332736,
+   "model.vae_encoder_cls_embed": 512,
+   "model.vae_encoder_robot_state_input_proj": 5120,
+   "model.vae_encoder_action_input_proj": 4096,
+   "model.vae_encoder_latent_output_proj": 32832,
+   "model.backbone": 11166912,
+   "model.encoder": 17332736,
+   "model.decoder": 5385856,
+   "model.encoder_robot_state_input_proj": 5120,
+   "model.encoder_latent_input_proj": 16896,
+   "model.encoder_img_feat_input_proj": 262656,
+   "model.encoder_1d_feature_pos_embed": 1024,
+   "model.encoder_cam_feat_pos_embed": 0,
+   "model.decoder_pos_embed": 20480,
+   "model.action_head": 3591
+  },
+  "train": {
+   "loss": 103.53504180908203,
+   "info": {
+    "l1_loss": 1.0872652530670166,
+    "kld_loss": 10.24477767944336
+   },
+   "seconds": 0.32,
+   "modules": {
+    "model.vae_encoder_robot_state_input_proj": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       2,
+       9
+      ]
+     ],
+     "out": [
+      2,
+      512
+     ]
+    },
+    "model.vae_encoder_action_input_proj": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       2,
+       40,
+       7
+      ]
+     ],
+     "out": [
+      2,
+      40,
+      512
+     ]
+    },
+    "model.vae_encoder.norm": {
+     "calls": 1,
+     "type": "Identity",
+     "in": [
+      [
+       42,
+       2,
+       512
+      ]
+     ],
+     "out": [
+      42,
+      2,
+      512
+     ]
+    },
+    "model.vae_encoder": {
+     "calls": 1,
+     "type": "ACTEncoder",
+     "in": [
+      [
+       42,
+       2,
+       512
+      ]
+     ],
+     "out": [
+      42,
+      2,
+      512
+     ],
+     "kwargs": {
+      "pos_embed": [
+       42,
+       1,
+       512
+      ],
+      "key_padding_mask": [
+       2,
+       42
+      ]
+     }
+    },
+    "model.vae_encoder_latent_output_proj": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       2,
+       512
+      ]
+     ],
+     "out": [
+      2,
+      64
+     ]
+    },
+    "model.encoder_latent_input_proj": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       2,
+       32
+      ]
+     ],
+     "out": [
+      2,
+      512
+     ]
+    },
+    "model.encoder_robot_state_input_proj": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       2,
+       9
+      ]
+     ],
+     "out": [
+      2,
+      512
+     ]
+    },
+    "model.backbone.conv1": {
+     "calls": 2,
+     "type": "Conv2d",
+     "in": [
+      [
+       2,
+       3,
+       84,
+       84
+      ]
+     ],
+     "out": [
+      2,
+      64,
+      42,
+      42
+     ]
+    },
+    "model.backbone.bn1": {
+     "calls": 2,
+     "type": "FrozenBatchNorm2d",
+     "in": [
+      [
+       2,
+       64,
+       42,
+       42
+      ]
+     ],
+     "out": [
+      2,
+      64,
+      42,
+      42
+     ]
+    },
+    "model.backbone.relu": {
+     "calls": 2,
+     "type": "ReLU",
+     "in": [
+      [
+       2,
+       64,
+       42,
+       42
+      ]
+     ],
+     "out": [
+      2,
+      64,
+      42,
+      42
+     ]
+    },
+    "model.backbone.maxpool": {
+     "calls": 2,
+     "type": "MaxPool2d",
+     "in": [
+      [
+       2,
+       64,
+       42,
+       42
+      ]
+     ],
+     "out": [
+      2,
+      64,
+      21,
+      21
+     ]
+    },
+    "model.backbone.layer1": {
+     "calls": 2,
+     "type": "Sequential",
+     "in": [
+      [
+       2,
+       64,
+       21,
+       21
+      ]
+     ],
+     "out": [
+      2,
+      64,
+      21,
+      21
+     ]
+    },
+    "model.backbone.layer2": {
+     "calls": 2,
+     "type": "Sequential",
+     "in": [
+      [
+       2,
+       64,
+       21,
+       21
+      ]
+     ],
+     "out": [
+      2,
+      128,
+      11,
+      11
+     ]
+    },
+    "model.backbone.layer3": {
+     "calls": 2,
+     "type": "Sequential",
+     "in": [
+      [
+       2,
+       128,
+       11,
+       11
+      ]
+     ],
+     "out": [
+      2,
+      256,
+      6,
+      6
+     ]
+    },
+    "model.backbone.layer4": {
+     "calls": 2,
+     "type": "Sequential",
+     "in": [
+      [
+       2,
+       256,
+       6,
+       6
+      ]
+     ],
+     "out": [
+      2,
+      512,
+      3,
+      3
+     ]
+    },
+    "model.backbone": {
+     "calls": 2,
+     "type": "IntermediateLayerGetter",
+     "in": [
+      [
+       2,
+       3,
+       84,
+       84
+      ]
+     ],
+     "out": {
+      "feature_map": [
+       2,
+       512,
+       3,
+       3
+      ]
+     }
+    },
+    "model.encoder_cam_feat_pos_embed": {
+     "calls": 2,
+     "type": "ACTSinusoidalPositionEmbedding2d",
+     "in": [
+      [
+       2,
+       512,
+       3,
+       3
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      3,
+      3
+     ]
+    },
+    "model.encoder_img_feat_input_proj": {
+     "calls": 2,
+     "type": "Conv2d",
+     "in": [
+      [
+       2,
+       512,
+       3,
+       3
+      ]
+     ],
+     "out": [
+      2,
+      512,
+      3,
+      3
+     ]
+    },
+    "model.encoder.norm": {
+     "calls": 1,
+     "type": "Identity",
+     "in": [
+      [
+       20,
+       2,
+       512
+      ]
+     ],
+     "out": [
+      20,
+      2,
+      512
+     ]
+    },
+    "model.encoder": {
+     "calls": 1,
+     "type": "ACTEncoder",
+     "in": [
+      [
+       20,
+       2,
+       512
+      ]
+     ],
+     "out": [
+      20,
+      2,
+      512
+     ],
+     "kwargs": {
+      "pos_embed": [
+       20,
+       1,
+       512
+      ]
+     }
+    },
+    "model.decoder.norm": {
+     "calls": 1,
+     "type": "LayerNorm",
+     "in": [
+      [
+       40,
+       2,
+       512
+      ]
+     ],
+     "out": [
+      40,
+      2,
+      512
+     ]
+    },
+    "model.decoder": {
+     "calls": 1,
+     "type": "ACTDecoder",
+     "in": [
+      [
+       40,
+       2,
+       512
+      ],
+      [
+       20,
+       2,
+       512
+      ]
+     ],
+     "out": [
+      40,
+      2,
+      512
+     ],
+     "kwargs": {
+      "encoder_pos_embed": [
+       20,
+       1,
+       512
+      ],
+      "decoder_pos_embed": [
+       40,
+       1,
+       512
+      ]
+     }
+    },
+    "model.action_head": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       2,
+       40,
+       512
+      ]
+     ],
+     "out": [
+      2,
+      40,
+      7
+     ]
+    },
+    "model": {
+     "calls": 1,
+     "type": "ACT",
+     "in": [
+      {
+       "observation.state": [
+        2,
+        9
+       ],
+       "observation.images.agentview": [
+        2,
+        3,
+        84,
+        84
+       ],
+       "observation.images.eye_in_hand": [
+        2,
+        3,
+        84,
+        84
+       ],
+       "action": [
+        2,
+        40,
+        7
+       ],
+       "action_is_pad": [
+        2,
+        40
+       ],
+       "observation.images": [
+        [
+         2,
+         3,
+         84,
+         84
+        ],
+        [
+         2,
+         3,
+         84,
+         84
+        ]
+       ]
+      }
+     ],
+     "out": [
+      [
+       2,
+       40,
+       7
+      ],
+      [
+       [
+        2,
+        32
+       ],
+       [
+        2,
+        32
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "infer": {
+   "select_action_out": [
+    1,
+    7
+   ],
+   "seconds": 0.03,
+   "modules": {
+    "model.encoder_latent_input_proj": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       1,
+       32
+      ]
+     ],
+     "out": [
+      1,
+      512
+     ]
+    },
+    "model.encoder_robot_state_input_proj": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       1,
+       9
+      ]
+     ],
+     "out": [
+      1,
+      512
+     ]
+    },
+    "model.backbone.conv1": {
+     "calls": 2,
+     "type": "Conv2d",
+     "in": [
+      [
+       1,
+       3,
+       84,
+       84
+      ]
+     ],
+     "out": [
+      1,
+      64,
+      42,
+      42
+     ]
+    },
+    "model.backbone.bn1": {
+     "calls": 2,
+     "type": "FrozenBatchNorm2d",
+     "in": [
+      [
+       1,
+       64,
+       42,
+       42
+      ]
+     ],
+     "out": [
+      1,
+      64,
+      42,
+      42
+     ]
+    },
+    "model.backbone.relu": {
+     "calls": 2,
+     "type": "ReLU",
+     "in": [
+      [
+       1,
+       64,
+       42,
+       42
+      ]
+     ],
+     "out": [
+      1,
+      64,
+      42,
+      42
+     ]
+    },
+    "model.backbone.maxpool": {
+     "calls": 2,
+     "type": "MaxPool2d",
+     "in": [
+      [
+       1,
+       64,
+       42,
+       42
+      ]
+     ],
+     "out": [
+      1,
+      64,
+      21,
+      21
+     ]
+    },
+    "model.backbone.layer1": {
+     "calls": 2,
+     "type": "Sequential",
+     "in": [
+      [
+       1,
+       64,
+       21,
+       21
+      ]
+     ],
+     "out": [
+      1,
+      64,
+      21,
+      21
+     ]
+    },
+    "model.backbone.layer2": {
+     "calls": 2,
+     "type": "Sequential",
+     "in": [
+      [
+       1,
+       64,
+       21,
+       21
+      ]
+     ],
+     "out": [
+      1,
+      128,
+      11,
+      11
+     ]
+    },
+    "model.backbone.layer3": {
+     "calls": 2,
+     "type": "Sequential",
+     "in": [
+      [
+       1,
+       128,
+       11,
+       11
+      ]
+     ],
+     "out": [
+      1,
+      256,
+      6,
+      6
+     ]
+    },
+    "model.backbone.layer4": {
+     "calls": 2,
+     "type": "Sequential",
+     "in": [
+      [
+       1,
+       256,
+       6,
+       6
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      3,
+      3
+     ]
+    },
+    "model.backbone": {
+     "calls": 2,
+     "type": "IntermediateLayerGetter",
+     "in": [
+      [
+       1,
+       3,
+       84,
+       84
+      ]
+     ],
+     "out": {
+      "feature_map": [
+       1,
+       512,
+       3,
+       3
+      ]
+     }
+    },
+    "model.encoder_cam_feat_pos_embed": {
+     "calls": 2,
+     "type": "ACTSinusoidalPositionEmbedding2d",
+     "in": [
+      [
+       1,
+       512,
+       3,
+       3
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      3,
+      3
+     ]
+    },
+    "model.encoder_img_feat_input_proj": {
+     "calls": 2,
+     "type": "Conv2d",
+     "in": [
+      [
+       1,
+       512,
+       3,
+       3
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      3,
+      3
+     ]
+    },
+    "model.encoder.norm": {
+     "calls": 1,
+     "type": "Identity",
+     "in": [
+      [
+       20,
+       1,
+       512
+      ]
+     ],
+     "out": [
+      20,
+      1,
+      512
+     ]
+    },
+    "model.encoder": {
+     "calls": 1,
+     "type": "ACTEncoder",
+     "in": [
+      [
+       20,
+       1,
+       512
+      ]
+     ],
+     "out": [
+      20,
+      1,
+      512
+     ],
+     "kwargs": {
+      "pos_embed": [
+       20,
+       1,
+       512
+      ]
+     }
+    },
+    "model.decoder.norm": {
+     "calls": 1,
+     "type": "LayerNorm",
+     "in": [
+      [
+       40,
+       1,
+       512
+      ]
+     ],
+     "out": [
+      40,
+      1,
+      512
+     ]
+    },
+    "model.decoder": {
+     "calls": 1,
+     "type": "ACTDecoder",
+     "in": [
+      [
+       40,
+       1,
+       512
+      ],
+      [
+       20,
+       1,
+       512
+      ]
+     ],
+     "out": [
+      40,
+      1,
+      512
+     ],
+     "kwargs": {
+      "encoder_pos_embed": [
+       20,
+       1,
+       512
+      ],
+      "decoder_pos_embed": [
+       40,
+       1,
+       512
+      ]
+     }
+    },
+    "model.action_head": {
+     "calls": 1,
+     "type": "Linear",
+     "in": [
+      [
+       1,
+       40,
+       512
+      ]
+     ],
+     "out": [
+      1,
+      40,
+      7
+     ]
+    },
+    "model": {
+     "calls": 1,
+     "type": "ACT",
+     "in": [
+      {
+       "observation.state": [
+        1,
+        9
+       ],
+       "observation.images.agentview": [
+        1,
+        3,
+        84,
+        84
+       ],
+       "observation.images.eye_in_hand": [
+        1,
+        3,
+        84,
+        84
+       ],
+       "observation.images": [
+        [
+         1,
+         3,
+         84,
+         84
+        ],
+        [
+         1,
+         3,
+         84,
+         84
+        ]
+       ]
+      }
+     ],
+     "out": [
+      [
+       1,
+       40,
+       7
+      ],
+      [
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "action_queue": 7
+  }
+ },
+ "DP": {
+  "params": {
+   "total": 277995463,
+   "diffusion": 277995463,
+   "diffusion.rgb_encoder": 22394176,
+   "diffusion.unet": 255601287
+  },
+  "train": {
+   "loss": 1.2345114946365356,
+   "info": {},
+   "seconds": 0.24,
+   "modules": {
+    "diffusion.rgb_encoder.0": {
+     "calls": 1,
+     "type": "DiffusionRgbEncoder",
+     "in": [
+      [
+       4,
+       3,
+       84,
+       84
+      ]
+     ],
+     "out": [
+      4,
+      64
+     ]
+    },
+    "diffusion.rgb_encoder.1": {
+     "calls": 1,
+     "type": "DiffusionRgbEncoder",
+     "in": [
+      [
+       4,
+       3,
+       84,
+       84
+      ]
+     ],
+     "out": [
+      4,
+      64
+     ]
+    },
+    "diffusion.unet.diffusion_step_encoder": {
+     "calls": 1,
+     "type": "Sequential",
+     "in": [
+      [
+       2
+      ]
+     ],
+     "out": [
+      2,
+      128
+     ]
+    },
+    "diffusion.unet.down_modules.0.0": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       7,
+       16
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      512,
+      16
+     ]
+    },
+    "diffusion.unet.down_modules.0.1": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       512,
+       16
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      512,
+      16
+     ]
+    },
+    "diffusion.unet.down_modules.0.2": {
+     "calls": 1,
+     "type": "Conv1d",
+     "in": [
+      [
+       2,
+       512,
+       16
+      ]
+     ],
+     "out": [
+      2,
+      512,
+      8
+     ]
+    },
+    "diffusion.unet.down_modules.1.0": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       512,
+       8
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      1024,
+      8
+     ]
+    },
+    "diffusion.unet.down_modules.1.1": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       1024,
+       8
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      1024,
+      8
+     ]
+    },
+    "diffusion.unet.down_modules.1.2": {
+     "calls": 1,
+     "type": "Conv1d",
+     "in": [
+      [
+       2,
+       1024,
+       8
+      ]
+     ],
+     "out": [
+      2,
+      1024,
+      4
+     ]
+    },
+    "diffusion.unet.down_modules.2.0": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       1024,
+       4
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.down_modules.2.1": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.down_modules.2.2": {
+     "calls": 1,
+     "type": "Identity",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.0.conv1": {
+     "calls": 1,
+     "type": "DiffusionConv1dBlock",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.0.cond_encoder": {
+     "calls": 1,
+     "type": "Sequential",
+     "in": [
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      4096
+     ]
+    },
+    "diffusion.unet.mid_modules.0.conv2": {
+     "calls": 1,
+     "type": "DiffusionConv1dBlock",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.0.residual_conv": {
+     "calls": 1,
+     "type": "Identity",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.0": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.1.conv1": {
+     "calls": 1,
+     "type": "DiffusionConv1dBlock",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.1.cond_encoder": {
+     "calls": 1,
+     "type": "Sequential",
+     "in": [
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      4096
+     ]
+    },
+    "diffusion.unet.mid_modules.1.conv2": {
+     "calls": 1,
+     "type": "DiffusionConv1dBlock",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.1.residual_conv": {
+     "calls": 1,
+     "type": "Identity",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.1": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       2048,
+       4
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.up_modules.0.0": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       4096,
+       4
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      1024,
+      4
+     ]
+    },
+    "diffusion.unet.up_modules.0.1": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       1024,
+       4
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      1024,
+      4
+     ]
+    },
+    "diffusion.unet.up_modules.0.2": {
+     "calls": 1,
+     "type": "ConvTranspose1d",
+     "in": [
+      [
+       2,
+       1024,
+       4
+      ]
+     ],
+     "out": [
+      2,
+      1024,
+      8
+     ]
+    },
+    "diffusion.unet.up_modules.1.0": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       2048,
+       8
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      512,
+      8
+     ]
+    },
+    "diffusion.unet.up_modules.1.1": {
+     "calls": 1,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       2,
+       512,
+       8
+      ],
+      [
+       2,
+       402
+      ]
+     ],
+     "out": [
+      2,
+      512,
+      8
+     ]
+    },
+    "diffusion.unet.up_modules.1.2": {
+     "calls": 1,
+     "type": "ConvTranspose1d",
+     "in": [
+      [
+       2,
+       512,
+       8
+      ]
+     ],
+     "out": [
+      2,
+      512,
+      16
+     ]
+    },
+    "diffusion.unet.final_conv": {
+     "calls": 1,
+     "type": "Sequential",
+     "in": [
+      [
+       2,
+       512,
+       16
+      ]
+     ],
+     "out": [
+      2,
+      7,
+      16
+     ]
+    },
+    "diffusion.unet": {
+     "calls": 1,
+     "type": "DiffusionConditionalUnet1d",
+     "in": [
+      [
+       2,
+       16,
+       7
+      ],
+      [
+       2
+      ]
+     ],
+     "out": [
+      2,
+      16,
+      7
+     ],
+     "kwargs": {
+      "global_cond": [
+       2,
+       274
+      ]
+     }
+    }
+   }
+  },
+  "infer": {
+   "select_action_out": [
+    1,
+    7
+   ],
+   "seconds": 4.91,
+   "modules": {
+    "diffusion.rgb_encoder.0": {
+     "calls": 1,
+     "type": "DiffusionRgbEncoder",
+     "in": [
+      [
+       2,
+       3,
+       84,
+       84
+      ]
+     ],
+     "out": [
+      2,
+      64
+     ]
+    },
+    "diffusion.rgb_encoder.1": {
+     "calls": 1,
+     "type": "DiffusionRgbEncoder",
+     "in": [
+      [
+       2,
+       3,
+       84,
+       84
+      ]
+     ],
+     "out": [
+      2,
+      64
+     ]
+    },
+    "diffusion.unet.diffusion_step_encoder": {
+     "calls": 100,
+     "type": "Sequential",
+     "in": [
+      [
+       1
+      ]
+     ],
+     "out": [
+      1,
+      128
+     ]
+    },
+    "diffusion.unet.down_modules.0.0": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       7,
+       16
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      16
+     ]
+    },
+    "diffusion.unet.down_modules.0.1": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       512,
+       16
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      16
+     ]
+    },
+    "diffusion.unet.down_modules.0.2": {
+     "calls": 100,
+     "type": "Conv1d",
+     "in": [
+      [
+       1,
+       512,
+       16
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      8
+     ]
+    },
+    "diffusion.unet.down_modules.1.0": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       512,
+       8
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      1024,
+      8
+     ]
+    },
+    "diffusion.unet.down_modules.1.1": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       1024,
+       8
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      1024,
+      8
+     ]
+    },
+    "diffusion.unet.down_modules.1.2": {
+     "calls": 100,
+     "type": "Conv1d",
+     "in": [
+      [
+       1,
+       1024,
+       8
+      ]
+     ],
+     "out": [
+      1,
+      1024,
+      4
+     ]
+    },
+    "diffusion.unet.down_modules.2.0": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       1024,
+       4
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.down_modules.2.1": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.down_modules.2.2": {
+     "calls": 100,
+     "type": "Identity",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.0.conv1": {
+     "calls": 100,
+     "type": "DiffusionConv1dBlock",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.0.cond_encoder": {
+     "calls": 100,
+     "type": "Sequential",
+     "in": [
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      4096
+     ]
+    },
+    "diffusion.unet.mid_modules.0.conv2": {
+     "calls": 100,
+     "type": "DiffusionConv1dBlock",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.0.residual_conv": {
+     "calls": 100,
+     "type": "Identity",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.0": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.1.conv1": {
+     "calls": 100,
+     "type": "DiffusionConv1dBlock",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.1.cond_encoder": {
+     "calls": 100,
+     "type": "Sequential",
+     "in": [
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      4096
+     ]
+    },
+    "diffusion.unet.mid_modules.1.conv2": {
+     "calls": 100,
+     "type": "DiffusionConv1dBlock",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.1.residual_conv": {
+     "calls": 100,
+     "type": "Identity",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.mid_modules.1": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       2048,
+       4
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      2048,
+      4
+     ]
+    },
+    "diffusion.unet.up_modules.0.0": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       4096,
+       4
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      1024,
+      4
+     ]
+    },
+    "diffusion.unet.up_modules.0.1": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       1024,
+       4
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      1024,
+      4
+     ]
+    },
+    "diffusion.unet.up_modules.0.2": {
+     "calls": 100,
+     "type": "ConvTranspose1d",
+     "in": [
+      [
+       1,
+       1024,
+       4
+      ]
+     ],
+     "out": [
+      1,
+      1024,
+      8
+     ]
+    },
+    "diffusion.unet.up_modules.1.0": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       2048,
+       8
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      8
+     ]
+    },
+    "diffusion.unet.up_modules.1.1": {
+     "calls": 100,
+     "type": "DiffusionConditionalResidualBlock1d",
+     "in": [
+      [
+       1,
+       512,
+       8
+      ],
+      [
+       1,
+       402
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      8
+     ]
+    },
+    "diffusion.unet.up_modules.1.2": {
+     "calls": 100,
+     "type": "ConvTranspose1d",
+     "in": [
+      [
+       1,
+       512,
+       8
+      ]
+     ],
+     "out": [
+      1,
+      512,
+      16
+     ]
+    },
+    "diffusion.unet.final_conv": {
+     "calls": 100,
+     "type": "Sequential",
+     "in": [
+      [
+       1,
+       512,
+       16
+      ]
+     ],
+     "out": [
+      1,
+      7,
+      16
+     ]
+    },
+    "diffusion.unet": {
+     "calls": 100,
+     "type": "DiffusionConditionalUnet1d",
+     "in": [
+      [
+       1,
+       16,
+       7
+      ],
+      [
+       1
+      ]
+     ],
+     "out": [
+      1,
+      16,
+      7
+     ],
+     "kwargs": {
+      "global_cond": [
+       1,
+       274
+      ]
+     }
+    }
+   },
+   "queues": {
+    "observation.state": 2,
+    "action": 7,
+    "observation.images": 2
+   }
+  }
+ }
+}

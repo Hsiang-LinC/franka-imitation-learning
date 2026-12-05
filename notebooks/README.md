@@ -5,7 +5,13 @@ validation run as scripts (`jobs/`, via Slurm on CLAIX or `!python jobs/...` on 
 they write small persisted artifacts (`results/*.csv`, `results/*.json`, run IDs, checkpoint
 paths). Notebooks only read those artifacts, so Run All never launches a job and each
 notebook reopens without running earlier ones. Each notebook opens with purpose, kernel/venv,
-inputs, outputs, runtime and success check. Keep outputs small and free of private paths.
+inputs, outputs, runtime and success check.
+
+**Committed outputs.** Result-analysis notebooks (00b, 01, 02, 05, 99) are committed executed, so
+figures and tables render on GitHub. Their outputs must contain no private paths, node names,
+tokens or long logs, and the notebook stays under about 1 MB; save each figure also to
+`docs/figures/`. Lesson and working notebooks (00, 03, 04, exercises) are committed without
+outputs.
 
 ## Chapters
 
@@ -18,10 +24,12 @@ Numbered in reading order; one purpose per notebook.
 | 01_can_square_data | A | Can and Square ph datasets → object/action/length inspection, `results/data_manifest.json` |
 | 02_bc_rnn_baseline | A | Can and Square paired eval results → checkpoint selection, report-seed success, failure clips |
 | 03_square_image_data | A | Square ph `demo_v15`/`low_dim_v15`, one demo rendered live (kernel `franka sim-square (OSMesa)`) → orientation, low-dim agreement, render time, 84×84 insertion visibility |
+| 04_policy_architectures | A | LeRobot 0.7.0 ACT/DP config defaults + #14 settings (no data) → vector diagrams of data flow, tensor shapes and execution windows |
+| 05_phase2_results | A | `results/square_phase2_episodes.csv` (`jobs/collect_phase2.py`) → ACT/DP seed-0 selection, seed-1 report, D15 paired test and power, failure stages and delta→abs failure moves, DDIM, pairing with BC-RNN |
 | Minimal diffusion policy (paused, D9) | B | Low-dim Lift data → own DP, compared with upstream |
 | Minimal action chunking (ACT-style, paused) | B | Same data → own chunking policy, compared with upstream |
 | Later: method comparison, sweeps | A | Frozen evaluator results → figures |
-| 99_summary | – | Results of all chapters → portfolio overview (rendered to the project page, D12) |
+| 99_summary | – | `results/square_phase2_episodes.csv`, `results/square_eval_episodes.csv` → question, setup, seed-1 headline table, findings with confidence labels, links to chapter analyses; phase-3 sections pending (project-page source, D12) |
 
 ## Videos
 

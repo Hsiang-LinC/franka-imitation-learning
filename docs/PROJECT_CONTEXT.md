@@ -1,27 +1,25 @@
 # Session handoff
 
-## Current state (2026-12-01)
+## Current state (2026-12-05)
 
-- Phase 1 done: Lift warm-up (#23), Can and Square BC-RNN state-based baselines (#12, #15),
-  PR #26 merged (42714f7). Results: docs/BASELINE.md. Optional open questions (not phase-2
-  prerequisites): (a) are some Square insertion failures simulator-consistency effects
-  (replay fails 19/200 demos post-contact)? (b) nut yaw: mod-90 effect did not replicate on
-  seed 1; full handle direction is an untested hypothesis needing a fresh seed.
-- Container image accepted on CLAIX (#28, job 6138711): replay 181/200, same failures as
-  `sim-square`; re-rendered pixels identical to the training images (400/400 sampled frames).
-- Phase 2, roadmap step 7 (#16) on branch `phase2/square-lerobot-dataset` (PR #31): images
-  rendered (200/200 checks pass), LeRobotDataset converted (T1–T4 pass), pushed to the private
-  Hub repo (`main` + `train` stats branch, `results/lerobot_dataset_manifest.json`). Converted
-  float32 actions replay 179/200 (demo_44, demo_174 flip near the end; accepted).
-  Next: step 8 Colab pilot; ACT/DP theory in parallel.
-- Compute rule (D1, D11, revised 2026-11-30): GPU-bound work on rented GPUs (Colab free pilot,
-  then RunPod Secure Cloud, prepaid cap ≤ €50 own money); CPU-bound work on CLAIX. GCP and
-  Azure for Students gave no usable GPU credit or quota.
-- Action horizons: LeRobot defaults differ from the papers; the aligned proposal (both execute
-  8 steps) is frozen with the benchmark (D9, #14).
-- Teaching mode: Claude writes the code; the user decides designs, predicts results before
-  seeing them, runs CLAIX jobs and approves every spend and publication.
-- Track B (D5) paused until after phase 2. ACT, DP and SmolVLA come from LeRobot 0.7.0 (D9).
+- **Where we are:** phase 2 is reported and its issues are closed (#14, #16, #17, #21). Branch
+  `phase2/act-dp-theory` is to be merged into `main` by PR. Phase 3 has not started.
+- **Phase-2 results:** seed-1 report ACT c08 47/50, DP delta 40/50, DP absolute 47/50, BC-RNN
+  (state-only) 37/50; D15 absolute vs delta p = 0.092 (docs/BASELINE.md,
+  `notebooks/05_phase2_results.ipynb`, summary skeleton `notebooks/99_summary.ipynb`). The
+  selected checkpoints are on the Hub with model cards (private, license MIT):
+  `fil-square-act-v1-c08`, `fil-square-dp-v1`, `fil-square-dp-abs-v1`.
+- **Open decisions:** which action representation later DP work uses (D15); which phase-3
+  candidates to run (docs/ROADMAP.md), including robomimic Square mh.
+- **Framing (D13):** a portfolio showing BC-RNN → ACT → Diffusion Policy → VLA on one
+  evaluator; light comparison, no method ranking.
+- **Compute (D1, D11):** RunPod RTX 4090 Secure Cloud for training only; all evaluation on
+  CLAIX CPU in the accepted container. Hub private quota 100 GB. Launch and monitoring:
+  [cloud/README.md](../cloud/README.md).
+- **Teaching mode:** the agent writes code; the user decides designs, may predict results
+  before seeing them, and approves every spend and publication. Reply format:
+  `.claude/skills/_shared/COMMUNICATION.md` ("Reply structure").
+- Track B (D5) is paused; resume it with phase 3 if wanted.
 
 ## Environment facts
 
@@ -52,9 +50,10 @@
 
 ## Tracking
 
-Issues/milestones follow the three phases with native dependencies
-(#15 <- #12; #14/#16 <- #15; #17/#21 <- #14, #16; #8 blocked by #2). GitHub Project
-layout/ordering is unsynchronized: the CLI token lacks `read:project`.
-Decisions live in docs/DECISIONS.md, also while tentative; issues hold evidence. The cloud
-switch of 2026-11-26 was recorded only in #29 and left D11 stale until 2026-11-30.
-#10 and #11 are still open although step 2 is done (evidence not yet posted).
+- Phase 2: #14, #16, #17, #21 and #29 are closed with close-out comments (2026-12-05) that
+  record where D11, D13 and D14 replaced the original criteria. Per-budget normalization stats
+  (from #16) are now items of #18 and #22; #22 trains on RunPod, not Vertex.
+- GitHub Project layout and ordering remain unverified because the CLI token lacks
+  `read:project`.
+- The roadmap's Lift note predates closed issue #23. #10 and #11 remain open although
+  phase-1 step 2 is done, and the closed #8 still lists open #2 as a native blocker.

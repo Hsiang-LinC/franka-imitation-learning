@@ -1,0 +1,179 @@
+{
+ "what": "Colab T4 functional and memory pilot of LeRobot 0.7.0 ACT and Diffusion Policy on Square (step 8, #29)",
+ "date": "2026-12-02",
+ "notebook": "cloud/colab_pilot.ipynb",
+ "repo_commit_on_colab": "e91df1e",
+ "environment_gap": "pip install of requirements/lerobot.txt on Colab (Python 3.13.16; lock resolved for 3.12), not the accepted container image; T4 has 2 vCPUs",
+ "fixes_during_run": [
+  "Restart after install: Colab preloads numpy 2.4.6, the lock pins 2.2.6",
+  "pip uninstall torchaudio: Colab's torchaudio 2.11.0+cu130 breaks transformers' AutoProcessor import against torch +cu128; not in the lock or the image",
+  "Dropped --accelerator.mixed_precision=no: draccus parses YAML, 'no' becomes False and fails validation; the default is already 'no'"
+ ],
+ "warnings_ignored": "torchcodec cannot load libnppicc.so.12 (Colab is CUDA 13); non-fatal, the dataset stores PNG images, not video",
+ "summary": {
+  "gpu": "Tesla T4",
+  "vcpus": 2,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu128",
+  "lerobot": "0.7.0",
+  "pilot": {
+   "dataset": "Hsiang-Lin/square-ph-image84",
+   "revision": "train",
+   "repo": "https://github.com/Hsiang-LinC/franka-imitation-learning",
+   "ref": "main",
+   "steps": 1000,
+   "save_freq": 500,
+   "resume_to": 1500,
+   "log_freq": 50,
+   "num_workers": 2,
+   "seed": 1000,
+   "act": {
+    "batch_size": 8,
+    "extra": [
+     "--policy.chunk_size=40",
+     "--policy.n_action_steps=8"
+    ]
+   },
+   "dp": {
+    "batch_size": 64,
+    "extra": [
+     "--policy.horizon=16",
+     "--policy.n_action_steps=8",
+     "--policy.n_obs_steps=2"
+    ]
+   },
+   "dp_ema_probe_steps": 100
+  },
+  "runs": {
+   "act": {
+    "log_windows": 20,
+    "first_step": "50",
+    "last_step": "1K",
+    "median": {
+     "data_s": 0.001,
+     "prep_s": 0.001,
+     "updt_s": 0.089,
+     "step_s": 0.091,
+     "mem_gb": 0.94,
+     "smp/s": 88.0,
+     "loss": 2.527,
+     "lr": 1e-05
+    },
+    "lr_first_last": [
+     "1.0e-05",
+     "1.0e-05"
+    ],
+    "checkpoint_gb": 0.619
+   },
+   "act_resume": {
+    "log_windows": 10,
+    "first_step": "1K",
+    "last_step": "2K",
+    "median": {
+     "data_s": 0.001,
+     "prep_s": 0.001,
+     "updt_s": 0.089,
+     "step_s": 0.091,
+     "mem_gb": 0.94,
+     "smp/s": 88.0,
+     "loss": 1.812,
+     "lr": 1e-05
+    },
+    "lr_first_last": [
+     "1.0e-05",
+     "1.0e-05"
+    ],
+    "checkpoint_gb": 0.619
+   },
+   "dp": {
+    "log_windows": 20,
+    "first_step": "50",
+    "last_step": "1K",
+    "median": {
+     "data_s": 0.005,
+     "prep_s": 0.002,
+     "updt_s": 0.409,
+     "step_s": 0.416,
+     "mem_gb": 5.26,
+     "smp/s": 154.0,
+     "loss": 0.09,
+     "lr": 5.5e-05
+    },
+    "lr_first_last": [
+     "5.1e-06",
+     "7.9e-07"
+    ],
+    "checkpoint_gb": 3.336
+   },
+   "dp_ema": {
+    "log_windows": 2,
+    "first_step": "50",
+    "last_step": "100",
+    "median": {
+     "data_s": 0.004,
+     "prep_s": 0.001,
+     "updt_s": 0.422,
+     "step_s": 0.429,
+     "mem_gb": 6.3,
+     "smp/s": 149.0,
+     "loss": 0.835,
+     "lr": 1.5e-05
+    },
+    "lr_first_last": [
+     "5.1e-06",
+     "1.5e-05"
+    ],
+    "checkpoint_gb": 5.56
+   }
+  }
+ },
+ "units": {
+  "mem_gb": "GiB, torch.cuda.max_memory_allocated (excludes CUDA context)",
+  "checkpoint_gb": "GB (1e9 bytes), last checkpoint directory",
+  "median": "over log windows of 50 steps, first window dropped"
+ },
+ "predictions_vs_measured": {
+  "peak_memory_gib": {
+   "ACT": {
+    "predicted": "1.0 (0.9-1.5)",
+    "measured": 0.94
+   },
+   "DP": {
+    "predicted": "5.2 (5-6.5)",
+    "measured": 5.26
+   },
+   "basis": "16 B/param (fp32 weights, grads, AdamW moments) + activations"
+  },
+  "bottleneck": {
+   "ACT": {
+    "predicted": "updt_s",
+    "measured": "updt_s 0.089 vs data_s 0.001"
+   },
+   "DP": {
+    "predicted": "updt_s, borderline",
+    "measured": "updt_s 0.409 vs data_s 0.005, not borderline"
+   }
+  },
+  "checkpoint_gb": {
+   "ACT": {
+    "predicted": 0.62,
+    "measured": 0.619
+   },
+   "DP": {
+    "predicted": 3.3,
+    "measured": 3.336
+   },
+   "basis": "12 B/param (weights + AdamW moments)"
+  }
+ },
+ "checks": {
+  "resume": "pass: act_resume logged 10 windows x 50 = 500 steps (1000 -> 1500), sample counter continued from 8K, loss continued (2.05 -> 1.99), not reset; exact step not visible (log prints '1K'), ACT lr is constant so scheduler continuity is not tested",
+  "ema_memory": "+1.04 GiB = one fp32 copy of 278M parameters, as expected"
+ },
+ "open": [
+  "DP+EMA checkpoint is 5.56 GB vs 3.336 GB without EMA: +2.22 GB = two weight copies, not one; cause unverified (list the checkpoint files on RunPod)",
+  "Cosine lr schedule is anchored to --steps: extending a run by resume changes the schedule (#14)",
+  "data_s ~ 0 only means 2 workers keep up with a T4 (per sample < ~13 ms); vCPU need must be measured on the RunPod GPU",
+  "T4 absolute step times do not transfer; cost per 1k steps is measured on RunPod"
+ ]
+}

@@ -1,0 +1,240 @@
+"""Square rollout helpers shared by the phase-2 policies."""
+
+import copy
+import hashlib
+from pathlib import Path
+
+import numpy as np
+
+from franka_il.lerobot_convert import ACTION_NAMES, ACTION_NAMES_ABS, CAMERAS, IMAGE_SHAPE, STATE_KEYS
+
+ACTION_MODES = {len(ACTION_NAMES): "delta", len(ACTION_NAMES_ABS): "absolute"}
+
+
+def action_mode(config):
+    """``"delta"`` (7-D) or ``"absolute"`` (10-D, D15) from a policy config's output action shape.
+
+    ``config`` is a LeRobot ``PreTrainedConfig`` or the dict of its ``config.json``.
+    """
+    features = config["output_features"] if isinstance(config, dict) else config.output_features
+    action = features["action"]
+    shape = tuple(action["shape"] if isinstance(action, dict) else action.shape)
+    if len(shape) != 1 or shape[0] not in ACTION_MODES:
+        raise ValueError(f"Unsupported Square action shape {shape}; expected (7,) delta or (10,) absolute")
+    return ACTION_MODES[shape[0]]
+
+
+def controller_input_type(env):
+    """The right arm OSC's ``input_type`` ("delta" or "absolute") of a built Square env."""
+    return env.env.robots[0].part_controllers["right"].input_type
+
+
+def build_square_env(dataset_path, seed, *, rgb=False, absolute=False):
+    """Build the pinned Square environment and seed phase-1 object placement.
+
+    ``absolute=True`` builds the arm OSC with ``input_type="absolute"`` (world-frame goals, D15)
+    instead of the dataset's delta controller; everything else is the dataset metadata.
+    """
+    from robomimic.utils import env_utils, file_utils, obs_utils
+
+    metadata = file_utils.get_env_metadata_from_dataset(str(dataset_path))
+    if metadata["env_name"] != "NutAssemblySquare":
+        raise ValueError(f"Expected Square environment metadata, got {metadata['env_name']}")
+    if absolute:
+        metadata = copy.deepcopy(metadata)
+        metadata["env_kwargs"]["controller_configs"]["body_parts"]["right"]["input_type"] = "absolute"
+
+    if rgb:
+        # Use the same robomimic observation path that rendered the training dataset.
+        height, width, _ = IMAGE_SHAPE
+        env = env_utils.create_env_for_data_processing(
+            env_meta=metadata,
+            camera_names=[key.removesuffix("_image") for key in CAMERAS],
+            camera_height=height,
+            camera_width=width,
+            reward_shaping=False,
+        )
+    else:
+        obs_utils.initialize_obs_modality_mapping_from_dict(
+            {"low_dim": ["robot0_eef_pos", "object"]}
+        )
+        env = env_utils.create_env_from_metadata(
+            env_meta=metadata, render=False, render_offscreen=False, use_image_obs=False
+        )
+    expected = "absolute" if absolute else "delta"
+    if controller_input_type(env) != expected:
+        raise RuntimeError(f"Square OSC input_type is {controller_input_type(env)!r}, expected {expected!r}")
+    # robosuite 1.5.1 uses NumPy's global RNG for Square placement. Phase 1
+    # seeds it after environment construction, which itself samples placements.
+    np.random.seed(seed)
+    return env
+
+
+def policy_observation(observation):
+    """Pack one Square observation as a batched LeRobot tensor dictionary."""
+    import torch
+
+    state = np.concatenate([observation[key] for key in STATE_KEYS], dtype=np.float32)
+    batch = {"observation.state": torch.from_numpy(state).unsqueeze(0)}
+    for source, target in CAMERAS.items():
+        # robomimic already returns upright HWC uint8 pixels.
+        image = torch.from_numpy(observation[source]).permute(2, 0, 1)
+        batch[target] = image.to(dtype=torch.float32).div_(255).unsqueeze(0)
+    return batch
+
+
+def reset_episode(env):
+    """Return the first observation and saved initial state as in phase 1."""
+    env.reset()
+    initial_state = env.get_state()
+    # The model restore also consumes a placement draw, so it matters even
+    # when only checking the sequence of initial states.
+    observation = env.reset_to(initial_state)
+    return observation, initial_state
+
+
+def initial_state_hash(state):
+    """Fingerprint phase-1 MuJoCo qpos and qvel, excluding simulation time."""
+    values = np.asarray(state["states"])
+    return hashlib.sha1(np.round(values[1:], 6).tobytes()).hexdigest()[:12]
+
+
+def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
+    """Load local LeRobot weights and their saved processors for CPU evaluation.
+
+    ``ddim=True`` samples a Diffusion Policy with DDIM in ``ddim_steps`` steps instead of its
+    trained DDPM schedule; weights and ``num_train_timesteps`` stay those of the checkpoint.
+    """
+    from lerobot.configs.policies import PreTrainedConfig
+    from lerobot.policies.factory import get_policy_class, make_pre_post_processors
+
+    checkpoint = Path(checkpoint)
+    if not checkpoint.is_dir():
+        raise FileNotFoundError(checkpoint)
+    config = PreTrainedConfig.from_pretrained(checkpoint, cli_overrides=["--device=cpu"])
+    if config.type not in ("act", "diffusion"):
+        raise ValueError(f"Unsupported Square policy: {config.type}")
+    if ddim:
+        if config.type != "diffusion":
+            raise ValueError("The DDIM override requires a Diffusion Policy checkpoint")
+        if not 1 <= ddim_steps <= config.num_train_timesteps:
+            raise ValueError(f"ddim_steps must be in 1..{config.num_train_timesteps}, got {ddim_steps}")
+        # Set the scheduler before construction. The saved weights are shared.
+        config.noise_scheduler_type = "DDIM"
+        config.num_inference_steps = ddim_steps
+
+    policy = get_policy_class(config.type).from_pretrained(
+        checkpoint, config=config, strict=True, local_files_only=True
+    )
+    cpu = {"device_processor": {"device": "cpu"}}
+    preprocessor, postprocessor = make_pre_post_processors(
+        policy_cfg=config,
+        pretrained_path=processors_path if processors_path is not None else checkpoint,
+        preprocessor_overrides=cpu,
+        postprocessor_overrides=cpu,
+    )
+    return policy, preprocessor, postprocessor
+
+
+def simulator_action(action, *, absolute=False):
+    """One policy action, (1, 7) delta or (1, 10) absolute, -> the finite 7-D simulator action.
+
+    Absolute actions (position, rot6d, gripper) become position, axis-angle, gripper for an
+    absolute OSC (franka_il.abs_actions.rot6d_to_abs7). No per-step clipping (D15).
+    """
+    names = ACTION_NAMES_ABS if absolute else ACTION_NAMES
+    if action.shape != (1, len(names)) or not np.isfinite(action).all():
+        raise ValueError(f"Expected one finite {len(names)}-D Square action, got shape {action.shape}")
+    if absolute:
+        from franka_il.abs_actions import rot6d_to_abs7
+
+        action = rot6d_to_abs7(action)
+        if action.shape != (1, len(ACTION_NAMES)) or not np.isfinite(action).all():
+            raise ValueError(f"rot6d conversion gave a non-finite or misshaped action {action}")
+    return action[0]
+
+
+def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolute=False):
+    """Execute up to one Square episode and return its outcome and replay states.
+
+    ``absolute`` must match the policy's action mode (``action_mode``) and the env's OSC
+    (``build_square_env(..., absolute=...)``). ``actions`` holds the executed 7-D simulator
+    actions in both modes, so replay and failure classification stay in one action space.
+    """
+    import torch
+
+    if horizon < 1:
+        raise ValueError("horizon must be positive")
+    expected = "absolute" if absolute else "delta"
+    if controller_input_type(env) != expected:
+        raise ValueError(f"env OSC input_type is {controller_input_type(env)!r}, policy actions are {expected}")
+
+    policy.reset()
+    preprocessor.reset()
+    postprocessor.reset()
+    observation, initial_state = reset_episode(env)
+    states = [initial_state["states"]]
+    actions = []
+    with torch.inference_mode():
+        for _ in range(horizon):
+            batch = preprocessor(policy_observation(observation))
+            action = postprocessor(policy.select_action(batch)).detach().cpu().numpy()
+            executed = simulator_action(action, absolute=absolute)
+            observation, _, done, info = env.step(executed)
+            actions.append(executed.copy())
+            states.append(env.env.sim.get_state().flatten())
+            success = bool(info["is_success"]["task"])
+            if success or done:
+                break
+
+    return {
+        "success": success,
+        "steps": len(actions),
+        "initial_state": initial_state,
+        "actions": np.stack(actions),
+        "states": np.stack(states),
+    }
+
+
+def render_episode(env, initial_state, states, *, camera_name="agentview"):
+    """Yield RGB frames from a saved trajectory without evaluating a policy."""
+    for step, state in enumerate(states):
+        state_dict = dict(initial_state, states=state) if step == 0 else {"states": state}
+        env.reset_to(state_dict)
+        height, width, _ = IMAGE_SHAPE
+        yield env.render(mode="rgb_array", height=height, width=width, camera_name=camera_name)
+
+
+def save_episode(path, episode):
+    """Write one episode's replay data (states incl. the final one, actions, model XML)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    initial_state = episode["initial_state"]
+    np.savez_compressed(path, states=episode["states"], actions=episode["actions"],
+                        success=bool(episode["success"]), model=initial_state.get("model", ""),
+                        ep_meta=initial_state.get("ep_meta", ""))
+
+
+def load_episode(path):
+    """Read a file written by ``save_episode`` (or ``jobs/eval_checkpoints.py --states_dir``)."""
+    with np.load(path, allow_pickle=False) as archive:
+        return {
+            "states": archive["states"],
+            "actions": archive["actions"],
+            "success": bool(archive["success"]),
+            "initial_state": {"model": archive["model"].item(), "ep_meta": archive["ep_meta"].item()},
+        }
+
+
+def episode_record(env, episode, thresholds=None):
+    """Per-episode evaluation row: outcome, reset fingerprint, failure facts, stage and causes.
+
+    Classification replays the saved states into ``env`` (franka_il.failure_modes), so call
+    it after the rollouts, or reset the env before the next episode.
+    """
+    from franka_il.failure_modes import classify_states
+
+    facts = classify_states(env, episode["states"], thresholds, actions=episode["actions"])
+    if facts["success"] != bool(episode["success"]):
+        raise ValueError("replayed final state disagrees with the rollout's success flag")
+    return {"init_state_sha1": initial_state_hash({"states": episode["states"][0]}), **facts}

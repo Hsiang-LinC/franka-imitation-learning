@@ -3,7 +3,7 @@
 Current decisions only. Superseded options (an earlier Isaac Lab/Isaac Sim route,
 exercise-first ordering, optional BC-RNN) are kept in Git history.
 
-## D1 · Simulator, task and compute split (revised 2026-11-30)
+## D1 · Simulator, task and compute split (revised 2026-12-02)
 
 Current stack: robosuite v1.5.x + MuJoCo 3.x + robomimic v0.5+, with robomimic's
 v1.5 Franka datasets. Task ladder: Lift (warm-up) → Can → **Square** (main task);
@@ -17,9 +17,15 @@ MuJoCo needs no RTX GPU (unlike Isaac Sim): physics runs on CPU and rendering us
 OpenGL via OSMesa (CPU) or EGL. Rule: work that a GPU speeds up substantially runs on
 **rented GPUs** (D11); CPU-bound work stays on **CLAIX CPU**. CLAIX CPU runs replay, image
 rendering, dataset conversion, low-dim training and analysis. Rented GPUs run image-based and
-VLA training and the evaluation of LeRobot policies (Diffusion Policy and VLA inference is
-GPU-bound; the simulator runs on the same host's CPU). CLAIX GPUs are used only for short
-checks. Reasons: BC-RNN low-dim Lift trains at ≈5.5 s/epoch on CPU and does not speed up
+VLA training. Evaluation of all policies runs on CLAIX CPU in the accepted container, so no
+new host needs a D9 replay check. Measured (job 6162902, Xeon 8468, `results/inference_timing.json`):
+one Diffusion Policy chunk (DDPM, 100 steps) takes 3.9 s with 4 threads (memory-bandwidth
+bound; 16 stacked environments take 19 s, 3.3× the throughput); ACT takes 15 ms; a Square
+`env.step` takes 11 ms without and 110 ms with 84×84 two-camera OSMesa rendering. A GPU would
+speed up only inference, while rendering stays on the CPU, and phase-2 evaluation is estimated
+at under 5% of the CLAIX core-hours. Evaluation runs 4 threads per process and parallel
+processes, not more threads: 8 threads were unstable on a shared node and gain little on
+bandwidth-bound inference. CLAIX GPUs are used only for short checks. Reasons: BC-RNN low-dim Lift trains at ≈5.5 s/epoch on CPU and does not speed up
 beyond ~2 cores (docs/BASELINE.md), so a full 2000-epoch run costs ≈13 core-h; the student
 CLAIX GPU quota is 3 GPU-h/month (`r_wlm_usage -q`, 2026-11-30). RWTH computing-time
 projects are not pursued for now.
@@ -116,7 +122,7 @@ CPU (demo_188 succeeds on a Mac and fails on CLAIX, #28). Evaluation renders wit
 `MUJOCO_GL=osmesa` on every host, so evaluation frames come from the same renderer type as the
 training images (pixel agreement tested on CLAIX: identical, #16).
 
-Phase 2 uses each method's paper settings, with action horizons expressed for Square's 20 Hz
+Phase 2 starts from each method's paper settings (ACT also gets the small sweep of D13), with action horizons expressed for Square's 20 Hz
 control rate (median demo 150 steps = 7.5 s). LeRobot 0.7.0 defaults differ: Diffusion
 Policy 2/64/32 (observation/prediction/executed steps, tuned on PushT) and ACT chunk 100,
 executed 100 (5 s, two thirds of a demo). A different executed horizon changes closed-loop
@@ -155,8 +161,9 @@ work is paid.
 
 - **Pilot: Colab free tier (T4, 16 GB).** Short ACT and Diffusion Policy runs measure step
   time, peak GPU memory and resume from a checkpoint. Not for the sweeps: sessions end
-  unpredictably and a T4 is roughly 5–8× slower than an RTX 4090 (estimate).
-- **Training and LeRobot evaluation: RunPod Secure Cloud.** It holds a SOC 2 Type II
+  unpredictably. Measured on an RTX 4090 smoke pod: DP steps 4.2× and ACT steps 1.2× faster than
+  the T4 (ACT at batch 8 is overhead-bound), #29.
+- **Training: RunPod Secure Cloud** (evaluation runs on CLAIX, D1). It holds a SOC 2 Type II
   attestation and runs on dedicated machines in certified data centres. Community Cloud and
   Vast.ai (individual hosts, contractual protection only) are rejected. One GPU type for all
   runs, so hardware is not a confound: A40 48 GB (also fits the optional pi0 arm) or
@@ -170,12 +177,18 @@ work is paid.
   maximum-runtime watchdog). Checkpoints use LeRobot's built-in `--save_checkpoint_to_hub`:
   every save uploads the full checkpoint, optimizer state included, to the run's Hub model
   repo, tagged by step, and resume downloads it back, so no network volume is needed.
-  `--policy.private=true` is mandatory: the upload defaults to a public repo. Hub private
-  storage quota versus checkpoint size (Diffusion Policy ≈ 3 GB) sets the save frequency;
-  pending check. On-demand pods, not spot.
+  `--policy.private=true` is mandatory: the upload defaults to a public repo. The Hub private
+  storage quota is 100 GB across all private repos (account settings, checked by the user
+  2026-12-02). A Diffusion Policy checkpoint with EMA is 5.6 GB (3.3 GB without), so the quota
+  holds about 18 of them: each run saves few checkpoints (save frequency fixed in #14).
+  Evaluation needs only `pretrained_model*/`; `training_state/` is needed only to resume.
+  Deleting files may not free quota while they remain in the repo history (unverified). On-demand pods, not spot.
 - **Monitoring:** pod status, cost and logs through `runpodctl` and the console; training
-  metrics plus GPU/CPU load (logged every 10 s) through LeRobot's built-in Trackio, synced to
-  a private Hugging Face Space.
+  metrics plus GPU/CPU load (logged every 10 s) through LeRobot's built-in Trackio, logged
+  pod-locally and synced as SQLite snapshots every 60 s to a private HF Bucket, then viewed
+  on CLAIX with local `trackio show` (2026-12-03). No hosted Space: CPU Basic returned HTTP
+  402 for the current plan, and ZeroGPU rejected startup because the Trackio app has no
+  `@spaces.GPU` function. The final snapshot is also in the private Hub report.
 - Secrets: a fine-grained HF token limited to the project repos, passed as a RunPod secret.
 
 Rejected: GCP Vertex (no credit, see above); Azure for Students (no GPU quota obtained); AWS free plan
@@ -192,3 +205,138 @@ Analysis notebooks are the single source. Quarto renders them to a GitHub Pages 
 page with figures and clips. The README carries a headline clip, the results table and
 links. Videos are hosted as release or Hub assets, not in notebook outputs. This follows
 the paper-plus-project-page convention of the Diffusion Policy and ACT papers.
+
+Portfolio hosting preference (2026-12-03, tentative): use a Hugging Face Space for the
+résumé-facing project. Revisit presentation and hosting after the experiments finish.
+
+## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
+
+The project shows a working progression BC-RNN → ACT → Diffusion Policy → VLA on one task and
+one evaluator, with honest numbers and failure analysis. It does not set out to prove one method
+better. Kept, because they decide credibility at low cost: one frozen evaluator for every policy
+(same resets, episode count and success predicate); the same inputs, data split and executed
+horizon (8 steps, D9); successes/trials with Wilson intervals; LeRobot DP checked against the
+Diffusion Policy paper's Square result as a pipeline check; success and failure clips. Dropped:
+matched training-budget units, power analyses and multi-seed significance tests for the
+headline table. Diffusion Policy keeps its paper settings, which were tuned on robomimic, including EMA weights. ACT's
+paper settings come from ALOHA at 50 Hz, so ACT also gets a small pre-registered sweep over
+chunk length, `kl_weight` and learning rate (about 6 settings), chosen on selection resets and
+evaluated once on report resets; the sweep and its outcome are part of the write-up.
+
+Diffusion Policy is also evaluated with a DDIM sampler (10 steps) on the same checkpoint and
+the same report resets as its DDPM headline (100 steps). Both samplers use the same trained
+model, so this is a paired comparison of sampling quality against inference time (3.9 s vs
+0.3 s per chunk on CLAIX). In #14, CLAIX job 6178867 loaded a local DP test checkpoint with
+the DDIM override and ran the 10-step scheduler. Evaluation of trained weights is pending.
+
+## D14 · Phase-2 evaluation protocol and training budget (draft 2026-12-03, #14)
+
+The user agreed to all six design items. The rollout adapter smoke passed (CLAIX job 6178867;
+see `docs/PROJECT_CONTEXT.md`). Evaluator completion and failure-mode calibration can run
+in parallel with training. Freeze failure thresholds and the full evaluator before scoring
+trained checkpoints.
+
+- **Question:** what success rate and failure modes LeRobot ACT and Diffusion Policy reach on
+  Square, trained on the 180 ph train demos (RGB + proprioception), under one frozen
+  evaluator. Each method is implemented and validated; no ranking (D13).
+- **Resets:** phase-1 seed 0 (50 episodes) selects checkpoints and ACT settings; phase-1
+  seed 1 (50 episodes) is the report set, used once per final setting (DDIM included). Same
+  starts as BC-RNN (74% on seed 1, docs/BASELINE.md), so failures can be paired per start.
+  The adapter must reproduce the phase-1 initial-state hashes (robosuite 1.5.1 NutAssembly:
+  seed `np.random` after building the env). No OOD list in phase 2.
+- **Episode:** horizon 400 steps (20 s), stop on success; robosuite `_check_success()`.
+  Failures are classified automatically from simulator state in two levels
+  (`src/franka_il/failure_modes.py`): the furthest stage reached (`grasp`, `transport`,
+  `place`, `insert`; a nut held or carried counts as reaching transport) and cause tags
+  (`no_release`, `high_release`, `misaligned_release`, `slip`, `off_handle_grasp`).
+  Thresholds are measured on the demos (`configs/square/failure_thresholds.json`) and frozen
+  before evaluation; sampled clips are checked by eye.
+- **Diffusion Policy settings** follow the official Square image config
+  (`diffusion-policy.cs.columbia.edu/data/experiments/image/square_ph/diffusion_policy_cnn`),
+  not LeRobot 0.7.0 defaults: ResNet18 from scratch (`pretrained_backbone_weights=None`),
+  GroupNorm (`use_group_norm=True`; the official config notes EMA fails with BatchNorm),
+  random 76×76 crop of the 84×84 images, EMA, DDPM 100 steps, AdamW without gradient clipping.
+  LR schedule (agreed 2026-12-03): keep the official per-step LR, not its shape. The official
+  cosine spans about 3.6M updates and stays ≥ 0.99 of peak up to 200k (0.97 at 400k), so we use
+  constant 1e-4 after 500 warmup steps; a cosine sized to our 200k would anneal to 0, a regime
+  the official logs never cover, and break the 400k extension. A cosine-to-200k run is an
+  optional later ablation. LeRobot differs in two model details we do not patch (Track A): one
+  random-crop offset per camera per batch, and a ReLU after the SpatialSoftmax projection.
+  Results are reported as LeRobot DP with official hyperparameters. Known difference: the official
+  run uses absolute actions (`image_abs.hdf5`); our dataset uses delta OSC actions, so the
+  paper number (about 0.9) is a reference, not a strict reproduction target.
+- **Training budget:** DP 200k steps, checkpoint every 40k. The official logs (3 seeds,
+  about 1.43M steps each) reach 0.86 at 22–45k steps and plateau at 0.91–0.92 from about
+  135k steps, so 200k (their epoch ≈ 445) is past the plateau onset. Pre-registered
+  extension: if the last checkpoint is the best on seed 0 and beats the previous one by ≥ 3
+  successes, resume from the Hub to 400k. ACT 100k steps, checkpoint every 20k (the ACT
+  paper's 2000 epochs sample one timestep per episode: 2000 × 180 / 8 = 45k steps; its README
+  suggests ≥ 5000 epochs for harder data). Checkpoint selection: most successes on seed 0,
+  ties to the later checkpoint.
+- **ACT sweep (item 5, agreed):** how does the prediction horizon affect
+  closed-loop success and failure modes at a fixed replanning rate? Test `chunk_size`
+  8, 20, and 40 (0.4, 1.0, and 2.0 s at 20 Hz). The 40-step point preserves the ACT
+  paper's prediction duration. Hold `kl_weight=10`, both learning rates at 1e-5,
+  batch size 8, executed horizon 8 steps, and temporal ensembling off. Plot seed-0
+  success counts by prediction horizon and checkpoint, with failure-mode counts for
+  each setting's selected checkpoint. Label the sweep as selection evidence and report
+  the chosen setting separately on seed 1. Defer KL and learning-rate sweeps.
+  Run all three ACT settings concurrently on one RTX 4090 in a single RunPod session.
+  Use the sequential smoke extrapolation below for budgeting until full-run throughput
+  and checkpoint overhead are measured.
+- **Training seeds and cost (item 6, agreed):** use training seed 0 for each of the
+  three ACT settings and the LeRobot DP run. One training seed per setting leaves
+  training-seed variability unmeasured. Estimated RTX 4090 training time and charges
+  at the smoke rate of $0.89/h: ACT 6.42 GPU-h ($5.71), DP with EMA 5.83 GPU-h
+  ($5.19), and the conditional DP extension another 5.83 GPU-h ($5.19). Total:
+  12.25 GPU-h ($10.90), or 18.08 GPU-h ($16.10) with the extension, before pod startup
+  and checkpoint overhead. CLAIX CPU evaluation is separate. Provisioning approval
+  is pending.
+- **ACT concurrency (short test, 2026-12-03):** On one RTX 4090, the 40-step control
+  completed 500 updates in 85 s. Concurrent 8-, 20-, and 40-step runs completed 1,500
+  updates total in 83 s (3.07× end-to-end throughput). Each wrote a 591 MiB checkpoint,
+  and 37 GiB was available after all four local saves. The control ran first, so the
+  concurrent group could reuse the dataset cache. The test excluded Hub uploads, and
+  attributable CPU/RAM and GPU time-series data were not recovered. Full-run throughput
+  and upload overhead remain pending. The pod self-deleted and account spend rate
+  returned to zero.
+
+- **ACT not extended (2026-12-04, recorded after seeing seed-0 results):** c08 still rises at
+  100k (35, 39, 42, 45, 47), but no extension rule was pre-registered for ACT and the budget goes
+  to the DP absolute arm (D15) and phase-3 VLA fine-tuning. Reports state that c08 may be
+  under-trained. The chunk-size comparison is reported as an observation with cheap follow-up
+  analyses (e.g. closed-loop drift from the demo state distribution), not a retraining sweep.
+
+## D15 · DP follow-up interventions (2026-12-04, result 2026-12-05, #14)
+
+Exploratory analysis of the seed-0 runs found DP (39/50) behind ACT c08 (47/50) mainly in grasp:
+12 of 27 pooled DP grasp-stage failures close on the wrong side of the nut (as if it were rotated
+90° or 180°), in specific scenes where ACT succeeds; DP's successful grasps are as precise as
+ACT's. One single-variable DP arm is retrained, identical to the D14 DP run except for the
+action representation; a second arm is deferred:
+- **Absolute actions:** OSC `input_type="absolute"`, 10-D action (position, rot6d, gripper) as
+  in the official recipe; axis-angle is not used because 179/200 demos have 2π flips. The
+  upstream converter's `control_delta=False` has no effect in robosuite 1.5.1; the evaluator
+  sets `input_type`. Gate: a full 200-demo absolute replay paired with delta (no evidence
+  that absolute replays worse) before the dataset is built.
+  The absolute dataset lives in its own private Hub dataset repo (`square-ph-image84-abs`),
+  same images, train-only stats. No per-step clip at evaluation (official behaviour); the missing 5 cm / 0.5 rad delta clip is
+  reported as a known difference.
+- **Pretrained vision encoder: deferred.** LeRobot 0.7.0 refuses pretrained weights with
+  GroupNorm (`modeling_diffusion.py:526-529`), so the only unpatched option also swaps GroupNorm
+  for BatchNorm, whose running statistics LeRobot's EMA does not average. The DP paper's Table 5
+  (Square ph) gives 0.94 from scratch vs 0.92 ImageNet-finetuned, so the scratch encoder is not
+  expected to be the bottleneck. Revisit only if the absolute arm leaves the grasp failures.
+- **Observation (not pursued):** episodes that hover over the nut and never close the gripper
+  occur only with RGB policies (ACT 12/750, DP 3/250 on seed 0) and never with state-only
+  BC-RNN (0/100); in the DP clips the arm occludes the nut handle in agentview while hovering.
+  Not significant at this rate and no targeted fix exists; checked again after the absolute arm.
+- **Comparison:** each arm selects its checkpoint on seed 0 by the D14 rule; the selected
+  checkpoints are compared with DP 160k once on the seed-1 report resets (paired exact
+  McNemar, Wilson intervals). Seed-0 curves and failure stages are exploratory.
+- **Result (2026-12-05):** absolute actions selected at 160k (44/50 on seed 0). Seed 1: 47/50
+  vs delta 40/50, 10 vs 3 discordant pairs, exact McNemar p = 0.092: same direction as seed 0,
+  not confirmed at α = 0.05 (power ≈ 0.29 at n = 50). Grasp and place failures drop. Open: which
+  action representation later DP work uses. Details:
+  docs/BASELINE.md, notebooks/05, #14.
+
