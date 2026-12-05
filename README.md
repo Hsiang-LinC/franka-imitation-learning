@@ -30,6 +30,11 @@ set of 50 selection resets (seed 0).
 | Diffusion Policy, LeRobot, delta actions, 160k (RGB + proprioception) | 40/50 (80%) | 67–89% |
 | Diffusion Policy, LeRobot, absolute actions, 160k (RGB + proprioception) | 47/50 (94%) | 84–98% |
 
+![ACT, DP delta and DP absolute on the same report reset (seed 1, episode 8); all three succeed](docs/media/square_s1_ep08_act_dp_delta_abs.gif)
+
+*Same report reset for all three RGB policies (seed 1, episode 8), chosen as the reset where all
+three succeed with step counts closest to their medians. Label bar: step t and gripper command.*
+
 ![Square report resets: success with 95% Wilson intervals](docs/figures/square_phase2_report.png)
 
 Findings, with how far each one holds:
@@ -41,12 +46,23 @@ Findings, with how far each one holds:
    delta actions, in the same direction on both reset sets and in line with the Diffusion Policy
    paper's position-control result. The pre-registered paired test gave p = 0.092 (power ≈ 0.29
    at n = 50), so it is not significant.
+   With delta actions DP's most common failure is never getting hold of the nut; absolute actions
+   halve these grasp failures (seeds 0 + 1: 8 of 9 rescued, 4 new elsewhere) and show no insertion
+   failures at the selected checkpoint (seeds 0 + 1).
+
+   ![Same reset: DP delta presses down on the nut with an open gripper and never lifts it; ACT and DP absolute succeed](docs/media/square_s1_ep34_act_dp_delta_abs.gif)
+
+   *Seed 1, episode 34, one of the 4 report resets (8 over both seeds) where DP delta fails at the grasp and
+   DP absolute succeeds.*
 3. **DDIM with 10 steps runs about 4× faster than DDPM with 100 steps** (exploratory, selection resets):
-   39 vs 40/50 successes, no visible change.
+   39 vs 40/50 successes, no visible change. Task time is the same for every policy (about 7.3 s simulated);
+   only the compute per step differs.
+
+   ![Task time vs compute cost per control step](docs/figures/square_phase2_compute.png)
 
 Details: [phase-2 analysis notebook](notebooks/05_phase2_results.ipynb) (failure stages, paired
-tests, power) and [baseline evidence](docs/BASELINE.md). The rollout clips in `docs/media/` show the
-phase-1 BC-RNN policy; ACT and DP clips are pending. A project page (DECISIONS D12) follows after phase 3.
+tests, power) and [baseline evidence](docs/BASELINE.md). Clips are re-rendered from the saved evaluation states (`jobs/render_compare_gif.py`); the
+`docs/media/square_*.gif` clips without `s1` show the phase-1 BC-RNN policy. A project page (DECISIONS D12) follows after phase 3.
 
 | Doc | Purpose |
 |---|---|
