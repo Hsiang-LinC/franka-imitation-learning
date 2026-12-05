@@ -55,6 +55,9 @@ Rough schedule: steps 2–5 about one week; 6–8 about two; 9 about two; 10 two
 9. Train ACT and DP on Square RGB + proprioception on RunPod, one training seed per setting
    (D14). Prepare the CLAIX evaluator (#14) while training. Freeze the evaluation protocol
    and failure labels before scoring trained checkpoints.
+   Done: seed-1 report ACT c08 47/50, DP delta 40/50, DP absolute 47/50 (D15)
+   (docs/BASELINE.md, `notebooks/05_phase2_results.ipynb`); DP paper check and #14 close-out
+   pending.
 10. Pretrained VLA vs from scratch on Square across demonstration budgets (D8 arms),
     with inference latency; execution-horizon sweep.
 11. Project page and README (D12).

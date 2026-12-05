@@ -307,7 +307,7 @@ trained checkpoints.
   under-trained. The chunk-size comparison is reported as an observation with cheap follow-up
   analyses (e.g. closed-loop drift from the demo state distribution), not a retraining sweep.
 
-## D15 · DP follow-up interventions (draft 2026-12-04, #14)
+## D15 · DP follow-up interventions (2026-12-04, result 2026-12-05, #14)
 
 Exploratory analysis of the seed-0 runs found DP (39/50) behind ACT c08 (47/50) mainly in grasp:
 12 of 27 pooled DP grasp-stage failures close on the wrong side of the nut (as if it were rotated
@@ -334,4 +334,9 @@ action representation; a second arm is deferred:
 - **Comparison:** each arm selects its checkpoint on seed 0 by the D14 rule; the selected
   checkpoints are compared with DP 160k once on the seed-1 report resets (paired exact
   McNemar, Wilson intervals). Seed-0 curves and failure stages are exploratory.
+- **Result (2026-12-05):** absolute actions selected at 160k (44/50 on seed 0). Seed 1: 47/50
+  vs delta 40/50, 10 vs 3 discordant pairs, exact McNemar p = 0.092: same direction as seed 0,
+  not confirmed at α = 0.05 (power ≈ 0.29 at n = 50). Grasp and place failures drop. Open: which
+  action representation later DP work uses. Details:
+  docs/BASELINE.md, notebooks/05, #14.
 
