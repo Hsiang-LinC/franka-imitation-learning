@@ -23,7 +23,7 @@ simulator state) in every arm, BC-RNN included.
 Rebuild (CLAIX, repo root, any Python 3 venv; reads $HPCWORK):
     python jobs/collect_phase2.py
 Seed-1 ACT is included automatically once its eval.json files and
-analysis/seed1/seed1_act_labels.csv exist.
+analysis/seed1/seed1_act_labels_v3.csv exist.
 """
 import argparse
 import csv
@@ -36,9 +36,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 HPC = Path(os.environ.get("HPCWORK", "."))
 EVAL_ROOT = HPC / "franka-il/runs/square_eval_phase2"
-DEFAULT_LABELS = ["analysis/seed0_labels_v2.csv", "analysis/dpabs/dpabs_labels.csv",
-                  "analysis/ddim/ddim_labels.csv", "analysis/seed1/seed1_labels.csv",
-                  "analysis/seed1/seed1_act_labels.csv"]
+DEFAULT_LABELS = ["analysis/seed0_labels_v3.csv", "analysis/dpabs/dpabs_labels_v3.csv",
+                  "analysis/ddim/ddim_labels_v3.csv", "analysis/seed1/seed1_labels_v3.csv",
+                  "analysis/seed1/seed1_act_labels_v3.csv"]
 CONFIGS = [REPO / "configs/square/phase2_eval_checkpoints.json",
            REPO / "configs/square/phase2_eval_checkpoints_abs.json"]
 TAGS = ["no_release", "high_release", "misaligned_release", "slip", "off_handle_grasp"]
