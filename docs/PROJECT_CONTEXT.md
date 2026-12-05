@@ -50,8 +50,9 @@
 
 ## Tracking
 
-- Phase 2: #14, #16, #17 and #21 are closed with close-out comments (2026-12-05) that record
-  where D11, D13 and D14 replaced the original criteria. #29 (GPU setup) is still open.
+- Phase 2: #14, #16, #17, #21 and #29 are closed with close-out comments (2026-12-05) that
+  record where D11, D13 and D14 replaced the original criteria. Per-budget normalization stats
+  (from #16) are now items of #18 and #22; #22 trains on RunPod, not Vertex.
 - GitHub Project layout and ordering remain unverified because the CLI token lacks
   `read:project`.
 - The roadmap's Lift note predates closed issue #23. #10 and #11 remain open although

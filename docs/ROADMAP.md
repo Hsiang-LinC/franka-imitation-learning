@@ -57,7 +57,7 @@ Rough schedule: steps 2–5 about one week; 6–8 about two; 9 about two; 10 two
    and failure labels before scoring trained checkpoints.
    Done: seed-1 report ACT c08 47/50, DP delta 40/50, DP absolute 47/50 (D15)
    (docs/BASELINE.md, `notebooks/05_phase2_results.ipynb`); DP paper check passed (DP absolute 84–98% contains the
-   paper's 0.92). Issues #14, #16, #17, #21 closed 2026-12-05; checkpoints on the Hub with
+   paper's 0.92). Issues #14, #16, #17, #21, #29 closed 2026-12-05; checkpoints on the Hub with
    model cards.
 10. Pretrained VLA vs from scratch on Square across demonstration budgets (D8 arms),
     with inference latency; execution-horizon sweep.
