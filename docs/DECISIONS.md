@@ -383,4 +383,6 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   The masked camera is computation only: its tokens are excluded from attention in both
   directions and take no position ids (`make_att_2d_masks`, `cumsum(pad_masks)`), and losses
   match the baseline to the third decimal. In training the vision tower runs in fp32
-  (`_vision_autocast` is off when `self.training`). Recipe and step-budget decision pending.
+  (`_vision_autocast` is off when `self.training`). Expert-only LoRA on top of AB (vision tower
+  and PaliGemma frozen, 10.2M learnable, commit 3765175): 4.82 s per step (AB control 8.33 s),
+  14.3 GB allocated; 10k steps about $8. Recipe and step-budget decision pending.
