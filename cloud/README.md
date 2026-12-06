@@ -241,6 +241,9 @@ three settings: base, A (`--accelerator.mixed_precision=bf16`) and AB (A plus
 `--policy.empty_cameras=0`). It writes `timing_summary.json` (median update time over steps 6-20,
 data wait, peak memory, exit code) after each setting and continues after a failed one. The
 watchdog allows 30 min. Follow the step lines with `cloud/watch_pod.sh logs <pod-id> steps`.
+`FIL_TIMING_SETTINGS` picks the settings (default `base A AB`); `ABE` is AB with LoRA on the
+action expert only (vision tower and PaliGemma frozen). Override it at launch, e.g.
+`--env "$(sed "s/@REF@/$REF/g" cloud/pi0timing.env.json | jq -c '.FIL_TIMING_SETTINGS="AB ABE"')"`.
 
 ```bash
 runpodctl pod create --name fil-pi0-timing --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \

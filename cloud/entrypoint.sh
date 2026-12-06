@@ -19,6 +19,8 @@
 #          configurations of 20 steps each, no checkpoints: base, A (+ bf16 autocast via
 #          --accelerator.mixed_precision=bf16), AB (A + --policy.empty_cameras=0). Writes
 #          timing_summary.json after each configuration; training lines also go to stdout.
+#          FIL_TIMING_SETTINGS selects settings (default "base A AB"); ABE = AB with LoRA on the
+#          action expert only (vision tower and PaliGemma frozen).
 #
 # Environment (set in cloud/*.env.json):
 #   FIL_MODE, FIL_REF (repo commit), FIL_HUB_REPO (private report repo),
@@ -653,10 +655,15 @@ pi0timing)
             --policy.push_to_hub=false --save_checkpoint=false
             "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}" "--dataset.episodes=${DATA_ARGS[2]}"
             --batch_size=32 --steps=20 --log_freq=1 --env_eval_freq=0 "--num_workers=${FIL_WORKERS_PI0:-4}")
+    # ABE: AB with LoRA on the action expert only (vision tower and PaliGemma frozen), so no
+    # backward pass runs through the prefix. Later --peft flags override the args file.
+    EXPERT_LORA='--peft.target_modules=.*\.gemma_expert\.model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)'
+    EXPERT_FULL='--peft.full_training_modules=[state_proj,action_in_proj,action_out_proj,action_time_mlp_in,action_time_mlp_out]'
     declare -A EXTRA=([base]="" [A]="--accelerator.mixed_precision=bf16"
-                      [AB]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=0")
+                      [AB]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=0"
+                      [ABE]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=0 $EXPERT_LORA $EXPERT_FULL")
     NAMES=()
-    for name in base A AB; do
+    for name in ${FIL_TIMING_SETTINGS:-base A AB}; do
         read -ra extra <<< "${EXTRA[$name]}"
         start=$(date +%s)
         train_live "$name" "${COMMON[@]}" "${extra[@]}" "--output_dir=$OUT/runs/$name" "--job_name=$name" \
