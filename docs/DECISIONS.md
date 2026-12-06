@@ -377,3 +377,10 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
   full run (decision pending). Hub push and resume of a pi0 checkpoint are still unverified.
   Balance after the smoke: $10.26.
+- **Step-time comparison (2026-12-06, pod `pi0timing`, commit a3f2ea7, #22):** one A40, batch 32,
+  median of steps 6-20: pi0_lora.args 14.17 s; + `--accelerator.mixed_precision=bf16` 12.27 s
+  (-13 %); + `--policy.empty_cameras=0` 8.27 s (-42 %), 30k steps then about $41 at $0.59/h.
+  The masked camera is computation only: its tokens are excluded from attention in both
+  directions and take no position ids (`make_att_2d_masks`, `cumsum(pad_masks)`), and losses
+  match the baseline to the third decimal. In training the vision tower runs in fp32
+  (`_vision_autocast` is off when `self.training`). Recipe and step-budget decision pending.
