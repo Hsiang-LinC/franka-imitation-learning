@@ -8,9 +8,9 @@ pod after `FIL_MAX_SECONDS` even if a step hangs. Pods are controlled from CLAIX
 
 | File | Use |
 |---|---|
-| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep), `dp` (production Diffusion Policy run) and `pi0smoke` (pi0 + LoRA smoke on an A40, D16) |
-| `watch_pod.sh` | Read-only monitor: pod status until it is gone, and a filtered log stream |
-| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json`, `pi0smoke.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
+| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep), `dp` (production Diffusion Policy run), `pi0smoke` (pi0 + LoRA smoke on an A40, D16) and `pi0timing` (pi0 step time for three precision/camera settings, D16) |
+| `watch_pod.sh` | Read-only monitor: pod status until it is gone, and a filtered log stream (`steps` keeps training step lines) |
+| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json`, `pi0smoke.env.json`, `pi0timing.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
 | `colab_pilot.ipynb` | Colab T4 pilot (done; `results/colab_pilot.json`) |
 
 ## Cloud setup
@@ -231,5 +231,20 @@ vision tower, optimizer state 3.3 GB; CPU smoke job 6272523), so it counts again
 runpodctl pod create --name fil-pi0-smoke --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
   --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
   --env "$(sed "s/@REF@/$REF/g" cloud/pi0smoke.env.json)" \
+  --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
+```
+
+### pi0 step-time comparison (D16, #22)
+
+`pi0timing` runs the same arguments for 20 steps each (batch 32, no checkpoint, no Hub push) in
+three settings: base, A (`--accelerator.mixed_precision=bf16`) and AB (A plus
+`--policy.empty_cameras=0`). It writes `timing_summary.json` (median update time over steps 6-20,
+data wait, peak memory, exit code) after each setting and continues after a failed one. The
+watchdog allows 30 min. Follow the step lines with `cloud/watch_pod.sh logs <pod-id> steps`.
+
+```bash
+runpodctl pod create --name fil-pi0-timing --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
+  --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
+  --env "$(sed "s/@REF@/$REF/g" cloud/pi0timing.env.json)" \
   --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
 ```

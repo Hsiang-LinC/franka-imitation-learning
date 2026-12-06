@@ -15,6 +15,10 @@
 #          tokenizer access, 250 steps with one Hub checkpoint at 250 (about 5 GB: adapter with the
 #          fully trained vision tower plus optimizer state), resume from the Hub to 300; step time
 #          and GPU memory for the full-run budget.
+#   pi0timing  GPU pod (A40): step time of pi0_base + LoRA (same args, batch 32) for three
+#          configurations of 20 steps each, no checkpoints: base, A (+ bf16 autocast via
+#          --accelerator.mixed_precision=bf16), AB (A + --policy.empty_cameras=0). Writes
+#          timing_summary.json after each configuration; training lines also go to stdout.
 #
 # Environment (set in cloud/*.env.json):
 #   FIL_MODE, FIL_REF (repo commit), FIL_HUB_REPO (private report repo),
@@ -292,6 +296,85 @@ train() {  # train <name> <args...> ; log in $OUT/<name>.log, exit code recorded
     return "$rc"
 }
 
+train_live() {  # like train, but also prints progress, errors and metric lines to stdout
+    # The full log goes to $OUT/<name>.log; stdout gets one line per tqdm/log segment (\r splits),
+    # filtered to step metrics, setup milestones and errors, so `watch_pod.sh logs <id> steps`
+    # shows them live.
+    local name=$1; shift
+    log "train $name: lerobot-train $*"
+    lerobot-train "$@" 2>&1 | tee "$OUT/$name.log" | python3 -u -c '
+import io, re, sys
+keep = re.compile(r"step:\d+ |^ERROR|^\w*(Error|Exception)\b|out of memory|Killed|"
+                  r"Creating (dataset|policy)|num_learnable_params|mixed_precision")
+noise = re.compile(r"libtorchcodec|libnpp|torchcodec")
+for line in io.TextIOWrapper(sys.stdin.buffer, errors="replace", newline=None):
+    line = line.strip()
+    line = line[line.find("INFO "):] if line.find("INFO ") > 0 else line  # drop a tqdm prefix
+    if keep.search(line) and not noise.search(line):
+        print(f"[{sys.argv[1]}] {line[:400]}", flush=True)
+' "$name"
+    local rc=${PIPESTATUS[0]}
+    echo "$name $rc" >> "$OUT/exit_codes.txt"
+    log "train $name exit $rc"
+    return "$rc"
+}
+
+summarize_timing() {  # summarize_timing <name>... ; per-run step metrics into $OUT/timing_summary.json
+    python3 - "$OUT" "$@" > "$OUT/timing_summary.json" <<'PY'
+import json, re, statistics, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+out, names = Path(sys.argv[1]), sys.argv[2:]
+codes = dict(l.split() for l in (out / "exit_codes.txt").read_text().splitlines() if l.strip()) \
+    if (out / "exit_codes.txt").exists() else {}
+windows = {}
+for l in (out / "timing_windows.txt").read_text().splitlines() if (out / "timing_windows.txt").exists() else []:
+    name, start, end = l.split()
+    windows[name] = (int(start), int(end))
+gpu = []  # (epoch, util %, MiB)
+for l in (out / "gpu.csv").read_text().splitlines()[1:] if (out / "gpu.csv").exists() else []:
+    try:
+        t, util, mem, _ = (x.strip() for x in l.split(","))
+        stamp = datetime.strptime(t, "%Y/%m/%d %H:%M:%S.%f").replace(tzinfo=timezone.utc).timestamp()
+        gpu.append((stamp, float(util.split()[0]), float(mem.split()[0])))
+    except ValueError:
+        continue
+pattern = re.compile(r"step:(\d+) .*?loss:(\S+) .*?data_s:([\d.]+) .*?updt_s:([\d.]+) .*?step_s:([\d.]+)"
+                     r"(?: .*?mem_gb:([\d.]+))?")
+med = lambda xs: round(statistics.median(xs), 3) if xs else None
+summary = {}
+for name in names:
+    log = out / f"{name}.log"
+    text = log.read_text(errors="replace").replace("\r", "\n") if log.exists() else ""
+    steps = {}
+    for m in pattern.finditer(text):
+        steps[int(m[1])] = dict(loss=m[2], data_s=float(m[3]), update_s=float(m[4]), step_s=float(m[5]),
+                                mem_gb=float(m[6]) if m[6] else None)
+    late = [s for k, s in sorted(steps.items()) if 6 <= k <= 20]
+    window = windows.get(name)
+    gpu_in = [g for g in gpu if window and window[0] <= g[0] <= window[1]]
+    summary[name] = dict(
+        exit_code=int(codes[name]) if name in codes else None,
+        steps_logged=len(steps), last_step=max(steps, default=None),
+        median_update_s_6_20=med([s["update_s"] for s in late]),
+        median_step_s_6_20=med([s["step_s"] for s in late]),
+        median_data_s_6_20=med([s["data_s"] for s in late]),
+        max_data_s_6_20=max((s["data_s"] for s in late), default=None),
+        first_step_s=steps.get(1, {}).get("step_s"),
+        peak_mem_gb_allocated=max((s["mem_gb"] for s in steps.values() if s["mem_gb"]), default=None),
+        peak_gpu_mem_mib_nvidia_smi=max((g[2] for g in gpu_in), default=None),
+        median_gpu_util_pct=med([g[1] for g in gpu_in if g[1] > 0]),
+        losses=[steps[k]["loss"] for k in sorted(steps)],
+        non_finite_loss=any(s["loss"].lower() in ("nan", "inf", "-inf") for s in steps.values()),
+        mixed_precision=(re.findall(r"'mixed_precision': '(\w+)'", text) or [None])[0],
+        empty_cameras=(re.findall(r"'empty_cameras': (\d+)", text) or [None])[0],
+        wall_s=window[1] - window[0] if window else None,
+    )
+print(json.dumps(summary, indent=2))
+PY
+}
+
 list_checkpoint() {  # list_checkpoint <name> <run dir>
     find "$2/checkpoints" -type f -printf '%s %P\n' 2>/dev/null | sort -k2 > "$OUT/$1_checkpoint_files.txt"
     du -sb "$2"/checkpoints/* 2>/dev/null >> "$OUT/$1_checkpoint_files.txt"
@@ -552,6 +635,37 @@ pi0smoke)
         --save_checkpoint_to_hub=false --output_dir=$R/pi0_resume_hub
     list_checkpoint pi0_resume_hub $R/pi0_resume_hub
     df -h / > "$OUT/disk_after.txt"
+    ;;
+pi0timing)
+    report_env
+    check_gpu "${FIL_GPU_NAME:-A40}" || exit 1
+    monitor
+    timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
+        || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    MANIFEST_ARGS=$(prepare_training) || exit 1
+    mapfile -t DATA_ARGS <<< "$MANIFEST_ARGS"
+    timeout 60 python3 -c "import urllib.request; urllib.request.urlretrieve('$RAW/configs/square/pi0_lora.args', '/root/fil/pi0_lora.args')" || exit 1
+    mapfile -t PI0_ARGS < <(grep -v -e '^#' -e '^[[:space:]]*$' /root/fil/pi0_lora.args)
+    cp /root/fil/pi0_lora.args "$OUT/"
+    # No checkpoint is written or pushed; later flags override the args file (empty_cameras).
+    COMMON=("${PI0_ARGS[@]}" --policy.device=cuda --policy.pretrained_path=lerobot/pi0_base
+            --policy.pretrained_revision=6e245399ad403ccf02b8112b73cfdc2633068f38
+            --policy.push_to_hub=false --save_checkpoint=false
+            "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}" "--dataset.episodes=${DATA_ARGS[2]}"
+            --batch_size=32 --steps=20 --log_freq=1 --env_eval_freq=0 "--num_workers=${FIL_WORKERS_PI0:-4}")
+    declare -A EXTRA=([base]="" [A]="--accelerator.mixed_precision=bf16"
+                      [AB]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=0")
+    NAMES=()
+    for name in base A AB; do
+        read -ra extra <<< "${EXTRA[$name]}"
+        start=$(date +%s)
+        train_live "$name" "${COMMON[@]}" "${extra[@]}" "--output_dir=$OUT/runs/$name" "--job_name=$name" \
+            || log "$name failed; continuing with the next configuration"
+        echo "$name $start $(date +%s)" >> "$OUT/timing_windows.txt"
+        NAMES+=("$name")
+        summarize_timing "${NAMES[@]}" || log "timing summary failed"
+    done
+    cat "$OUT/timing_summary.json"
     ;;
 *)
     log "unknown FIL_MODE '$FIL_MODE'"
