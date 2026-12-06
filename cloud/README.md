@@ -8,9 +8,9 @@ pod after `FIL_MAX_SECONDS` even if a step hangs. Pods are controlled from CLAIX
 
 | File | Use |
 |---|---|
-| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep) and `dp` (production Diffusion Policy run) |
+| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep), `dp` (production Diffusion Policy run) and `pi0smoke` (pi0 + LoRA smoke on an A40, D16) |
 | `watch_pod.sh` | Read-only monitor: pod status until it is gone, and a filtered log stream |
-| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
+| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json`, `pi0smoke.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
 | `colab_pilot.ipynb` | Colab T4 pilot (done; `results/colab_pilot.json`) |
 
 ## Cloud setup
@@ -218,3 +218,18 @@ entrypoint log, `env.json` (RunPod variable names only, never values), training 
 load every 10 s, exit codes, checkpoint file listings and, for `act` and `dp`, the final Trackio snapshot.
 ACT CPU metrics cover each trainer's process tree (including data workers). RSS sums can count
 shared pages more than once. Analysis happens on CLAIX.
+
+## pi0 + LoRA smoke (D16, #22)
+
+Arguments come from `configs/square/pi0_lora.args` (shared with the CLAIX CPU smoke
+`jobs/pi0_train_smoke.sh`). The pod first loads the gated PaliGemma tokenizer with `HF_TOKEN` and
+stops if the token cannot read it, then trains 250 steps (batch 32) with one Hub checkpoint and
+resumes from it to 300. A checkpoint is about 5 GB (adapter 1.7 GB including the fully trained
+vision tower, optimizer state 3.3 GB; CPU smoke job 6272523), so it counts against the Hub quota.
+
+```bash
+runpodctl pod create --name fil-pi0-smoke --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
+  --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
+  --env "$(sed "s/@REF@/$REF/g" cloud/pi0smoke.env.json)" \
+  --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
+```

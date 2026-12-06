@@ -23,6 +23,10 @@ with and without 84×84 rendering, to `results/inference_timing.json`; evaluatio
 `pi0_cpu_feasibility.sh` + `.py` (container: load `lerobot/pi0_base` / `pi05_base` with the Square
 features, time one 50-step chunk per dtype and thread count on CPU, project evaluation core-h, to
 `results/pi0_cpu_feasibility.json`; snapshots downloaded on a copy node first; D16; job 6271866).
+`pi0_train_smoke.sh` (container, CPU: a few pi0 + LoRA steps with `configs/square/pi0_lora.args`,
+one adapter checkpoint and a resume; runpod-launch item 4; job 6272523: 445M trainable parameters,
+5 GB per checkpoint). `pi0_eval_smoke.sh CHECKPOINT` (a few evaluation episodes of a pi0 adapter
+checkpoint through `eval_square_policy.py --base`; integration only, not a result).
 `compare_replay.py REF CAND` pairs two `replay_check.py` reports per demo (exact McNemar, flip-rate
 bound, always-fail check); container acceptance (D9, #28): job 6002369 vs 5929426.
 `pull_trackio.sh POD [--check]` (login node: latest Trackio snapshot of a RunPod ACT sweep, or DP run with `FIL_TRACKIO_PROJECT=franka-square-dp`, from the private

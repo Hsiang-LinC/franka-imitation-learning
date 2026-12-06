@@ -1,0 +1,35 @@
+# pi0_base + LoRA on Square (D16 design card, #22). One lerobot-train argument per line; '#' lines
+# and blank lines are ignored. Shared by jobs/pi0_train_smoke.sh (CLAIX CPU) and the RunPod
+# entrypoint, which add the dataset, device, steps, checkpoint and pretrained-path arguments.
+# Source of each value: openpi pi0_libero_low_mem_finetune @215abfb (config.py:679-698,
+# optimizer.py:19-31/69-74, gemma.py:96/107) unless noted.
+--policy.type=pi0
+# Predict 50 (openpi pi0_libero), execute 8 (D14, same as ACT/DP).
+--policy.chunk_size=50
+--policy.n_action_steps=8
+# Third camera slot masked, as openpi LIBERO and the LeRobot pi05 LIBERO recipe do.
+--policy.empty_cameras=1
+# bf16 parameter storage (openpi PyTorch precision); gradient checkpointing (LeRobot pi0 doc).
+--policy.dtype=bfloat16
+--policy.gradient_checkpointing=true
+--policy.freeze_vision_encoder=false
+--policy.train_expert_only=false
+# Cosine 1k warmup, peak 2.5e-5, 2.5e-6 at 30k; AdamW (0.9, 0.95), wd 1e-10, clip 1.0.
+--policy.optimizer_lr=2.5e-5
+--policy.optimizer_betas=[0.9,0.95]
+--policy.optimizer_eps=1e-8
+--policy.optimizer_weight_decay=1e-10
+--policy.optimizer_grad_clip_norm=1.0
+--policy.scheduler_warmup_steps=1000
+--policy.scheduler_decay_steps=30000
+--policy.scheduler_decay_lr=2.5e-6
+# LoRA on attention q/k/v/o and MLP of both Gemma stacks (VLM and action expert), rank 16, alpha 16
+# (openpi gemma_2b_lora; openpi uses rank 32 for the expert, LeRobot exposes one rank: deviation).
+# Vision tower, projector and the state/action/time projections are trained in full (openpi's
+# freeze filter only freezes '.*llm.*' outside LoRA). No EMA (openpi: off for LoRA).
+--peft.method_type=LORA
+--peft.r=16
+--peft.lora_alpha=16
+--peft.target_modules=.*\.(paligemma\.model\.language_model|gemma_expert\.model)\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)
+--peft.full_training_modules=[vision_tower,multi_modal_projector,state_proj,action_in_proj,action_out_proj,action_time_mlp_in,action_time_mlp_out]
+--seed=0

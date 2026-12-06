@@ -39,6 +39,7 @@ import numpy as np
 import torch
 
 from franka_il.failure_modes import CAUSES, STAGES, THRESHOLDS_PATH, load_thresholds
+from franka_il.lerobot_convert import TASK
 from franka_il.rollout import (
     action_mode, build_square_env, controller_input_type, episode_record, initial_state_hash,
     load_episode, load_policy, reset_episode, run_episode, save_episode,
@@ -64,6 +65,14 @@ def sha256(path):
     return h.hexdigest()
 
 
+def weights_sha256(checkpoint, base):
+    """Checksums of the evaluated weights: the model, or a LoRA adapter plus its base snapshot."""
+    if (checkpoint / "adapter_model.safetensors").is_file():
+        return {"adapter_sha256": sha256(checkpoint / "adapter_model.safetensors"),
+                "base_folder": base.name, "base_sha256": sha256(base / "model.safetensors")}
+    return {"model_sha256": sha256(checkpoint / "model.safetensors")}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--checkpoint", type=Path, required=True)
@@ -78,6 +87,8 @@ def main():
     parser.add_argument("--n_action_steps", type=int, default=8,
                         help="required executed steps per prediction (checked against the config)")
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--base", type=Path, default=None,
+                        help="pi0 LoRA adapter checkpoints: local snapshot of the base model (lerobot/pi0_base)")
     parser.add_argument("--provenance", default="{}", help="JSON object stored as-is (repo, tag, commit)")
     args = parser.parse_args()
 
@@ -93,7 +104,8 @@ def main():
     mode = action_mode(config)
     absolute = mode == "absolute"
     policy, pre, post = load_policy(args.checkpoint, ddim=args.ddim is not None,
-                                    ddim_steps=10 if args.ddim is None else args.ddim)
+                                    ddim_steps=10 if args.ddim is None else args.ddim, base_path=args.base)
+    task = TASK if config["type"] == "pi0" else None  # language prompt, as in the dataset (D16)
     if action_mode(policy.config) != mode:
         raise SystemExit("config.json and the loaded policy disagree on the action shape")
     env = build_square_env(args.dataset, args.seed, rgb=True, absolute=absolute)
@@ -107,7 +119,7 @@ def main():
     for i in episodes:
         torch.manual_seed(args.seed * 1000 + i)
         t0 = time.time()
-        episode = run_episode(env, policy, pre, post, horizon=args.horizon, absolute=absolute)
+        episode = run_episode(env, policy, pre, post, horizon=args.horizon, absolute=absolute, task=task)
         seconds = round(time.time() - t0, 1)
         sha = initial_state_hash(episode["initial_state"])
         if sha != expected[i]:
@@ -134,7 +146,7 @@ def main():
                      "python": platform.python_version()},
         "checkpoint": {**json.loads(args.provenance), "folder": args.checkpoint.name,
                        "type": config["type"], "action_mode": mode,
-                       "model_sha256": sha256(args.checkpoint / "model.safetensors")},
+                       **weights_sha256(args.checkpoint, args.base)},
         "settings": {"action_mode": mode, "osc_input_type": controller_input_type(env),
                      "seed": args.seed, "first": args.first, "count": args.count,
                      "horizon": args.horizon, "n_action_steps": config.get("n_action_steps"),

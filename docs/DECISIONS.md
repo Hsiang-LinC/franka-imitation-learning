@@ -362,6 +362,15 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   tokenizer; task prompt 15 of 48 tokens, exact round trip), so no image rebuild is needed.
   `google/paligemma-3b-pt-224` is gated: the Gemma license was accepted on the account
   (2026-12-06); the RunPod token must also be able to read it (unchecked).
-- **Open:** training and evaluation dtype (bfloat16 is a protocol setting to record), LoRA
-  hyperparameters versus the upstream recipe, training steps; GPU cost is still the
-  unmeasured $10–25 estimate until a RunPod smoke.
+- **pi0 LoRA design (agreed 2026-12-06, card in #22):** delta 7-D actions (same dataset as ACT),
+  two cameras plus one masked empty slot, chunk 50 predicted / 8 executed (D14). Recipe from openpi
+  `pi0_libero_low_mem_finetune` (@215abfb): 30k steps, batch 32, cosine 1k warmup 2.5e-5 to 2.5e-6,
+  AdamW (0.9, 0.95) wd 1e-10 clip 1.0, no EMA; LoRA r = alpha = 16 on attention and MLP of both Gemma
+  stacks, vision tower and projections trained in full (openpi uses rank 32 for the expert;
+  LeRobot exposes one rank). LeRobot's PEFT doc suggests a 10x LR for LoRA, but its example is
+  SmolVLA; the pi0-specific openpi value is used. bf16 parameters, gradient checkpointing,
+  training seed 0. Checkpoints 10k/20k/30k selected on seed 0, report seed 1 once; evaluation on
+  CLAIX CPU in bf16. Arguments: `configs/square/pi0_lora.args`. Smoke on one A40 48 GB (openpi:
+  LoRA needs > 22.5 GB). The user's prediction is still to be recorded before evaluation.
+- **Budget:** RunPod balance $10.89 on 2026-12-06; the full run needs a top-up (approval pending
+  the smoke's step time).

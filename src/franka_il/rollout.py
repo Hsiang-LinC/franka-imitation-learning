@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from franka_il.lerobot_convert import ACTION_NAMES, ACTION_NAMES_ABS, CAMERAS, IMAGE_SHAPE, STATE_KEYS
+from franka_il.lerobot_convert import ACTION_NAMES, ACTION_NAMES_ABS, CAMERAS, IMAGE_SHAPE, STATE_KEYS, TASK
 
 ACTION_MODES = {len(ACTION_NAMES): "delta", len(ACTION_NAMES_ABS): "absolute"}
 
@@ -70,12 +70,18 @@ def build_square_env(dataset_path, seed, *, rgb=False, absolute=False):
     return env
 
 
-def policy_observation(observation):
-    """Pack one Square observation as a batched LeRobot tensor dictionary."""
+def policy_observation(observation, task=None):
+    """Pack one Square observation as a batched LeRobot tensor dictionary.
+
+    ``task`` adds the language prompt that VLA preprocessors tokenize (pi0, D16); ACT and DP
+    ignore it, so it is passed only to policies that read it.
+    """
     import torch
 
     state = np.concatenate([observation[key] for key in STATE_KEYS], dtype=np.float32)
     batch = {"observation.state": torch.from_numpy(state).unsqueeze(0)}
+    if task is not None:
+        batch["task"] = [task]
     for source, target in CAMERAS.items():
         # robomimic already returns upright HWC uint8 pixels.
         image = torch.from_numpy(observation[source]).permute(2, 0, 1)
@@ -99,11 +105,17 @@ def initial_state_hash(state):
     return hashlib.sha1(np.round(values[1:], 6).tobytes()).hexdigest()[:12]
 
 
-def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
+def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, base_path=None):
     """Load local LeRobot weights and their saved processors for CPU evaluation.
 
     ``ddim=True`` samples a Diffusion Policy with DDIM in ``ddim_steps`` steps instead of its
     trained DDPM schedule; weights and ``num_train_timesteps`` stay those of the checkpoint.
+
+    A pi0 checkpoint trained with LoRA holds only the adapter (``adapter_config.json``). Its base
+    weights load from ``base_path``, a local snapshot of the adapter's base model (offline CLAIX
+    copy of ``lerobot/pi0_base``), with the checkpoint's own config (features, chunk, dtype); the
+    adapter is then applied as LeRobot's ``make_policy`` does. PEFT injects the LoRA layers in
+    place, so the returned policy is the base policy object with the adapter active.
     """
     from lerobot.configs.policies import PreTrainedConfig
     from lerobot.policies.factory import get_policy_class, make_pre_post_processors
@@ -112,7 +124,7 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
     if not checkpoint.is_dir():
         raise FileNotFoundError(checkpoint)
     config = PreTrainedConfig.from_pretrained(checkpoint, cli_overrides=["--device=cpu"])
-    if config.type not in ("act", "diffusion"):
+    if config.type not in ("act", "diffusion", "pi0"):
         raise ValueError(f"Unsupported Square policy: {config.type}")
     if ddim:
         if config.type != "diffusion":
@@ -123,9 +135,25 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
         config.noise_scheduler_type = "DDIM"
         config.num_inference_steps = ddim_steps
 
-    policy = get_policy_class(config.type).from_pretrained(
-        checkpoint, config=config, strict=True, local_files_only=True
-    )
+    adapter = (checkpoint / "adapter_config.json").is_file()
+    if adapter:
+        from peft import PeftConfig, PeftModel
+
+        peft_config = PeftConfig.from_pretrained(checkpoint)
+        if base_path is None:
+            raise ValueError(f"{checkpoint} is a LoRA adapter of {peft_config.base_model_name_or_path}; "
+                             "pass base_path, a local snapshot of that base model")
+        policy = get_policy_class(config.type).from_pretrained(
+            base_path, config=config, strict=True, local_files_only=True
+        )
+        PeftModel.from_pretrained(policy, checkpoint, config=peft_config, is_trainable=False)
+    else:
+        if base_path is not None:
+            raise ValueError("base_path is only for LoRA adapter checkpoints")
+        policy = get_policy_class(config.type).from_pretrained(
+            checkpoint, config=config, strict=True, local_files_only=True
+        )
+    policy.eval()
     cpu = {"device_processor": {"device": "cpu"}}
     preprocessor, postprocessor = make_pre_post_processors(
         policy_cfg=config,
@@ -154,12 +182,13 @@ def simulator_action(action, *, absolute=False):
     return action[0]
 
 
-def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolute=False):
+def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolute=False, task=None):
     """Execute up to one Square episode and return its outcome and replay states.
 
     ``absolute`` must match the policy's action mode (``action_mode``) and the env's OSC
     (``build_square_env(..., absolute=...)``). ``actions`` holds the executed 7-D simulator
     actions in both modes, so replay and failure classification stay in one action space.
+    ``task`` is the language prompt for VLA policies (``TASK`` for pi0); None for ACT and DP.
     """
     import torch
 
@@ -177,7 +206,7 @@ def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolu
     actions = []
     with torch.inference_mode():
         for _ in range(horizon):
-            batch = preprocessor(policy_observation(observation))
+            batch = preprocessor(policy_observation(observation, task))
             action = postprocessor(policy.select_action(batch)).detach().cpu().numpy()
             executed = simulator_action(action, absolute=absolute)
             observation, _, done, info = env.step(executed)

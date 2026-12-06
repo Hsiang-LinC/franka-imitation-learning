@@ -11,6 +11,10 @@
 #   act    GPU pod: three concurrent ACT runs with private Hub checkpoints.
 #   dp     GPU pod: one Diffusion Policy run (official Square image settings, EMA) with private
 #          Hub checkpoints.
+#   pi0smoke  GPU pod (A40): pi0_base + LoRA with configs/square/pi0_lora.args (D16): gated
+#          tokenizer access, 250 steps with one Hub checkpoint at 250 (about 5 GB: adapter with the
+#          fully trained vision tower plus optimizer state), resume from the Hub to 300; step time
+#          and GPU memory for the full-run budget.
 #
 # Environment (set in cloud/*.env.json):
 #   FIL_MODE, FIL_REF (repo commit), FIL_HUB_REPO (private report repo),
@@ -188,12 +192,13 @@ setup_trackio() {  # bucket preflight, then local-only Trackio in $TRACKIO_LIVE 
     mkdir -p "$TRACKIO_DIR"
 }
 
-check_gpu() {
-    python3 - <<'PY'
+check_gpu() {  # check_gpu [name substring], default RTX 4090
+    python3 - "${1:-RTX 4090}" <<'PY'
+import sys
 import torch
 
-if torch.cuda.device_count() != 1 or "RTX 4090" not in torch.cuda.get_device_name(0):
-    raise SystemExit("Expected one visible RTX 4090")
+if torch.cuda.device_count() != 1 or sys.argv[1] not in torch.cuda.get_device_name(0):
+    raise SystemExit(f"Expected one visible {sys.argv[1]}")
 PY
 }
 
@@ -519,6 +524,34 @@ dp)
     list_checkpoint dp "$OUT/runs/dp"
     df -h / > "$OUT/disk_after.txt"
     (( failed == 0 )) || exit 1
+    ;;
+pi0smoke)
+    report_env
+    check_gpu "${FIL_GPU_NAME:-A40}" || exit 1
+    monitor
+    # The PaliGemma tokenizer is gated: fail here, before the 14 GB base download.
+    timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
+        || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    MANIFEST_ARGS=$(prepare_training) || exit 1
+    mapfile -t DATA_ARGS <<< "$MANIFEST_ARGS"
+    timeout 60 python3 -c "import urllib.request; urllib.request.urlretrieve('$RAW/configs/square/pi0_lora.args', '/root/fil/pi0_lora.args')" || exit 1
+    mapfile -t PI0_ARGS < <(grep -v -e '^#' -e '^[[:space:]]*$' /root/fil/pi0_lora.args)
+    cp /root/fil/pi0_lora.args "$OUT/"
+    R=$OUT/runs
+    # Tag 000250 does not collide with the ACT smoke's 000100/000150 in the same repo and is its
+    # latest checkpoint, so the resume picks it up. One checkpoint only: Hub quota (D11).
+    train pi0 "${PI0_ARGS[@]}" --policy.device=cuda --policy.pretrained_path=lerobot/pi0_base \
+        --policy.pretrained_revision=6e245399ad403ccf02b8112b73cfdc2633068f38 \
+        --policy.push_to_hub=false --policy.private=true --save_checkpoint_to_hub=true \
+        "--policy.repo_id=$FIL_HUB_REPO" \
+        "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}" "--dataset.episodes=${DATA_ARGS[2]}" \
+        --batch_size=32 --steps=250 --save_freq=250 --log_freq=10 --env_eval_freq=0 \
+        "--num_workers=${FIL_WORKERS_PI0:-4}" --output_dir=$R/pi0 --job_name=pi0 || exit 1
+    list_checkpoint pi0 $R/pi0
+    train pi0_resume_hub "--config_path=$FIL_HUB_REPO" --resume=true --steps=300 \
+        --save_checkpoint_to_hub=false --output_dir=$R/pi0_resume_hub
+    list_checkpoint pi0_resume_hub $R/pi0_resume_hub
+    df -h / > "$OUT/disk_after.txt"
     ;;
 *)
     log "unknown FIL_MODE '$FIL_MODE'"
