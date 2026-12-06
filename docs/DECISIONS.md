@@ -379,8 +379,9 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   3k/4k/5k/6k (D14 rule), report seed 1 once. Failure handling: success near 0 is treated as a
   pipeline bug first (offline action error on validation demos, compared with ACT); held-out loss
   still falling at 6k counts as under-training and may justify a resume from the last training
-  state (new spend approval). Arguments: `configs/square/pi0_lora.args`. The user's prediction is
-  recorded before evaluation.
+  state (new spend approval). Arguments: `configs/square/pi0_lora.args`. User's prediction
+  (recorded 2026-12-06, before training): seed-1 success >= 90 % (>= 45/50), by analogy with pi0's
+  94.2 % on LIBERO in LIBERO-Plus (a full fine-tune, multi-task).
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
