@@ -310,7 +310,7 @@ train_live() {  # like train, but also prints progress, errors and metric lines 
     log "train $name: lerobot-train $*"
     lerobot-train "$@" 2>&1 | tee "$OUT/$name.log" | python3 -u -c '
 import io, re, sys
-keep = re.compile(r"step:\d+ |^ERROR|^\w*(Error|Exception)\b|out of memory|Killed|"
+keep = re.compile(r"step:[0-9.]+[KMBT]? |^ERROR|^\w*(Error|Exception)\b|out of memory|Killed|"
                   r"Creating (dataset|policy)|num_learnable_params|mixed_precision")
 noise = re.compile(r"libtorchcodec|libnpp|torchcodec")
 for line in io.TextIOWrapper(sys.stdin.buffer, errors="replace", newline=None):
