@@ -372,5 +372,8 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   training seed 0. Checkpoints 10k/20k/30k selected on seed 0, report seed 1 once; evaluation on
   CLAIX CPU in bf16. Arguments: `configs/square/pi0_lora.args`. Smoke on one A40 48 GB (openpi:
   LoRA needs > 22.5 GB). The user's prediction is still to be recorded before evaluation.
-- **Budget:** RunPod balance $10.89 on 2026-12-06; the full run needs a top-up (approval pending
-  the smoke's step time).
+- **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
+  14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
+  about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
+  full run (decision pending). Hub push and resume of a pi0 checkpoint are still unverified.
+  Balance after the smoke: $10.26.
