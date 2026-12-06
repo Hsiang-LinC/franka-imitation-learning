@@ -362,16 +362,25 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   tokenizer; task prompt 15 of 48 tokens, exact round trip), so no image rebuild is needed.
   `google/paligemma-3b-pt-224` is gated: the Gemma license was accepted on the account
   (2026-12-06); the RunPod token must also be able to read it (unchecked).
-- **pi0 LoRA design (agreed 2026-12-06, card in #22):** delta 7-D actions (same dataset as ACT),
-  two cameras plus one masked empty slot, chunk 50 predicted / 8 executed (D14). Recipe from openpi
-  `pi0_libero_low_mem_finetune` (@215abfb): 30k steps, batch 32, cosine 1k warmup 2.5e-5 to 2.5e-6,
-  AdamW (0.9, 0.95) wd 1e-10 clip 1.0, no EMA; LoRA r = alpha = 16 on attention and MLP of both Gemma
-  stacks, vision tower and projections trained in full (openpi uses rank 32 for the expert;
-  LeRobot exposes one rank). LeRobot's PEFT doc suggests a 10x LR for LoRA, but its example is
-  SmolVLA; the pi0-specific openpi value is used. bf16 parameters, gradient checkpointing,
-  training seed 0. Checkpoints 10k/20k/30k selected on seed 0, report seed 1 once; evaluation on
-  CLAIX CPU in bf16. Arguments: `configs/square/pi0_lora.args`. Smoke on one A40 48 GB (openpi:
-  LoRA needs > 22.5 GB). The user's prediction is still to be recorded before evaluation.
+- **pi0 LoRA design (revised and agreed 2026-12-06, card in #22):** absolute 10-D actions
+  (`square-ph-image84-abs`, D15; compared with DP absolute in the same action space, ACT labelled
+  as delta), 20 Hz (robomimic and D14; pi0's own Franka setup also runs at 20 Hz), two cameras and
+  no empty slot, chunk 50 predicted / 8 executed (D14). LoRA r = alpha = 32 on attention and MLP of
+  both Gemma stacks, vision tower and projections trained in full: pi0's VLM and action expert
+  co-adapt in pretraining, and freezing the VLM costs pi0 23-56 points on LIBERO (arXiv
+  2611.09964) and drops real-robot task progress 0.76 to 0.15, while LoRA r32 matches full
+  fine-tuning (arXiv 2607.10172). Expert-only LoRA was measured (4.8 s per step) and rejected on
+  this evidence. Schedule as in 2607.10172 and openpi: AdamW, cosine 1k warmup, 2.5e-5 to 2.5e-6;
+  6k steps at batch 32 (about 7 epochs of the 180-demo split; 2611.09964: pi0 saturates in 6-8
+  epochs), `scheduler_decay_steps=6000` so LeRobot does not rescale the warmup. bf16 parameters
+  and autocast, gradient checkpointing, seed 0, one A40 (8.3 s per step, about $8.5).
+  Checkpoints every 1k steps (adapter weights to the Hub, optimizer state for the last only);
+  held-out loss on the 20 validation episodes every 500 steps; closed-loop selection on seed 0 for
+  3k/4k/5k/6k (D14 rule), report seed 1 once. Failure handling: success near 0 is treated as a
+  pipeline bug first (offline action error on validation demos, compared with ACT); held-out loss
+  still falling at 6k counts as under-training and may justify a resume from the last training
+  state (new spend approval). Arguments: `configs/square/pi0_lora.args`. The user's prediction is
+  recorded before evaluation.
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the

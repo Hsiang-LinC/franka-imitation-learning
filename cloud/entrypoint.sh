@@ -21,6 +21,10 @@
 #          timing_summary.json after each configuration; training lines also go to stdout.
 #          FIL_TIMING_SETTINGS selects settings (default "base A AB"); ABE = AB with LoRA on the
 #          action expert only (vision tower and PaliGemma frozen).
+#   pi0train  GPU pod (A40): production pi0_base + LoRA run (D16): configs/square/pi0_lora.args on
+#          the absolute dataset, 6k steps, adapter checkpoints every 1k uploaded to FIL_PI0_REPO
+#          as they appear, optimizer state for the last step only, held-out loss every 500 steps,
+#          live Trackio snapshots to FIL_TRACKIO_BUCKET.
 #
 # Environment (set in cloud/*.env.json):
 #   FIL_MODE, FIL_REF (repo commit), FIL_HUB_REPO (private report repo),
@@ -637,6 +641,93 @@ pi0smoke)
         --save_checkpoint_to_hub=false --output_dir=$R/pi0_resume_hub
     list_checkpoint pi0_resume_hub $R/pi0_resume_hub
     df -h / > "$OUT/disk_after.txt"
+    ;;
+pi0train)
+    # Production pi0_base + LoRA run (D16 design card, #22): configs/square/pi0_lora.args on the
+    # absolute-action dataset, 6k steps, adapter weights every 1k steps uploaded as they appear,
+    # optimizer state only for the last step; held-out loss on the manifest's 20 validation
+    # episodes (episodes = train + valid, eval_split = 0.1 holds out the last 20, checked on CLAIX
+    # by jobs/pi0_train_smoke.sh).
+    report_env
+    check_gpu "${FIL_GPU_NAME:-A40}" || exit 1
+    timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
+        || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    MANIFEST_ARGS=$(prepare_training "${FIL_PI0_REPO:?}") || exit 1
+    mapfile -t DATA_ARGS <<< "$MANIFEST_ARGS"
+    EPISODES=$(python3 -c "import json; s = json.load(open('$OUT/dataset_manifest.json'))['splits']; print(json.dumps(s['train'] + s['valid'], separators=(',', ':')))") || exit 1
+    setup_trackio || exit 1
+    timeout 60 python3 -c "import urllib.request; urllib.request.urlretrieve('$RAW/configs/square/pi0_lora.args', '/root/fil/pi0_lora.args')" || exit 1
+    mapfile -t PI0_ARGS < <(grep -v -e '^#' -e '^[[:space:]]*$' /root/fil/pi0_lora.args)
+    cp /root/fil/pi0_lora.args "$OUT/"
+    STEPS=${FIL_PI0_STEPS:-6000}; EVERY=${FIL_PI0_SAVE_FREQ:-1000}
+    CKPTS="$OUT/runs/pi0/checkpoints"
+    RUN_ARGS=("${PI0_ARGS[@]}" --policy.device=cuda --policy.pretrained_path=lerobot/pi0_base
+              --policy.pretrained_revision=6e245399ad403ccf02b8112b73cfdc2633068f38
+              --policy.push_to_hub=false --policy.private=true --save_checkpoint_to_hub=false
+              "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}"
+              "--dataset.episodes=$EPISODES" --dataset.eval_split=0.1
+              --eval_steps=500 --max_eval_samples=640
+              --batch_size=32 "--steps=$STEPS" "--save_freq=$EVERY" --log_freq=50 --env_eval_freq=0
+              "--num_workers=${FIL_WORKERS_PI0:-4}"
+              --trackio.enable=true --trackio.project=franka-square-pi0 --trackio.disable_artifact=true
+              "--output_dir=$OUT/runs/pi0" --job_name=pi0)
+    train_live pi0 "${RUN_ARGS[@]}" &
+    JOB_PID=$!
+    monitor pi0 "$JOB_PID"
+    start_trackio_sync
+    # Upload each finished checkpoint's pretrained_model (adapter + fully trained modules, ~1.7 GB).
+    # A step is finished once LeRobot points checkpoints/last at it (update_last_checkpoint runs
+    # after save_checkpoint returns).
+    upload_ready() {
+        local last step
+        last=$(readlink -f "$CKPTS/last" 2>/dev/null) || return 0
+        [[ -n "$last" ]] || return 0
+        for dir in "$CKPTS"/[0-9]*; do
+            [[ -d "$dir" ]] || continue
+            step=$(basename "$dir")
+            [[ -e "$OUT/uploaded_$step" || 10#$step -gt 10#$(basename "$last") ]] && continue
+            if timeout 1800 hf upload "$FIL_PI0_REPO" "$dir/pretrained_model" "checkpoints/$step/pretrained_model" \
+                    --repo-type model --commit-message "pi0 checkpoint $step (pod ${RUNPOD_POD_ID:-nopod})" \
+                    >> "$OUT/checkpoint_upload.log" 2>&1; then
+                touch "$OUT/uploaded_$step"; log "uploaded checkpoint $step"
+            else
+                log "upload of checkpoint $step failed, retrying later"
+            fi
+        done
+    }
+    while kill -0 "$JOB_PID" 2>/dev/null; do sleep 60; upload_ready; done
+    failed=0
+    wait "$JOB_PID" || failed=1
+    upload_ready
+    last=$(basename "$(readlink -f "$CKPTS/last" 2>/dev/null)")
+    if [[ -n "$last" && -d "$CKPTS/$last/training_state" ]]; then
+        timeout 1800 hf upload "$FIL_PI0_REPO" "$CKPTS/$last/training_state" "checkpoints/$last/training_state" \
+            --repo-type model --commit-message "pi0 training state $last (pod ${RUNPOD_POD_ID:-nopod})" \
+            >> "$OUT/checkpoint_upload.log" 2>&1 && log "uploaded training state $last" \
+            || { log "training state upload failed"; failed=1; }
+    fi
+    # Every local step must be on the Hub with the same adapter bytes.
+    timeout 300 python3 - "$FIL_PI0_REPO" "$CKPTS" > "$OUT/pi0_checkpoints.json" <<'PY' || { log "pi0 checkpoint verification failed"; failed=1; }
+import hashlib, json, sys
+from pathlib import Path
+from huggingface_hub import HfApi
+repo, root = sys.argv[1], Path(sys.argv[2])
+api = HfApi()
+info = api.model_info(repo, files_metadata=True)
+remote = {f.rfilename: (f.lfs.sha256 if f.lfs else None) for f in info.siblings}
+records = []
+for d in sorted(p for p in root.iterdir() if p.name.isdecimal()):
+    rel = f"checkpoints/{d.name}/pretrained_model/adapter_model.safetensors"
+    with (d / "pretrained_model/adapter_model.safetensors").open("rb") as f:
+        local = hashlib.file_digest(f, "sha256").hexdigest()
+    if remote.get(rel) != local:
+        raise SystemExit(f"{rel}: Hub {remote.get(rel)} != local {local}")
+    records.append(dict(step=int(d.name), adapter_sha256=local))
+print(json.dumps(dict(repo=repo, commit=info.sha, checkpoints=records), indent=2))
+PY
+    du -sh "$CKPTS"/*/pretrained_model "$CKPTS"/*/training_state > "$OUT/checkpoint_sizes.txt" 2>&1
+    df -h / > "$OUT/disk_after.txt"
+    (( failed == 0 )) || exit 1
     ;;
 pi0timing)
     report_env

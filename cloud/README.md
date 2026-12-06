@@ -8,9 +8,9 @@ pod after `FIL_MAX_SECONDS` even if a step hangs. Pods are controlled from CLAIX
 
 | File | Use |
 |---|---|
-| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep), `dp` (production Diffusion Policy run), `pi0smoke` (pi0 + LoRA smoke on an A40, D16) and `pi0timing` (pi0 step time for three precision/camera settings, D16) |
+| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep), `dp` (production Diffusion Policy run), `pi0smoke` (pi0 + LoRA smoke on an A40, D16), `pi0timing` (pi0 step time per setting, D16) and `pi0train` (production pi0 + LoRA run, D16) |
 | `watch_pod.sh` | Read-only monitor: pod status until it is gone, and a filtered log stream (`steps` keeps training step lines) |
-| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json`, `pi0smoke.env.json`, `pi0timing.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
+| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json`, `pi0smoke.env.json`, `pi0timing.env.json`, `pi0train.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
 | `colab_pilot.ipynb` | Colab T4 pilot (done; `results/colab_pilot.json`) |
 
 ## Cloud setup
@@ -249,5 +249,24 @@ action expert only (vision tower and PaliGemma frozen). Override it at launch, e
 runpodctl pod create --name fil-pi0-timing --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
   --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
   --env "$(sed "s/@REF@/$REF/g" cloud/pi0timing.env.json)" \
+  --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
+```
+
+## pi0 + LoRA production run
+
+`pi0train` trains pi0_base + LoRA (`configs/square/pi0_lora.args`, D16) on the absolute-action
+dataset (`square-ph-image84-abs`, train revision from `results/lerobot_dataset_abs_manifest.json`)
+for 6k steps at batch 32 on one A40 (about 8.4 s per step, about 14 h). The held-out loss on the
+manifest's 20 validation episodes is logged every 500 steps (episodes = train + valid,
+`eval_split=0.1`). Each checkpoint's `pretrained_model` (about 1.7 GB) is uploaded to
+`FIL_PI0_REPO` under `checkpoints/<step>/` once LeRobot has finished writing it; only the last
+step's `training_state` (about 3.4 GB) is uploaded. The mode then checks every adapter's SHA-256
+against the Hub. The destination repo must exist and be private before launch. Trackio
+snapshots go to `FIL_TRACKIO_BUCKET`. Follow steps with `cloud/watch_pod.sh logs <pod-id> steps`.
+
+```bash
+runpodctl pod create --name fil-pi0-train --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
+  --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
+  --env "$(sed "s/@REF@/$REF/g" cloud/pi0train.env.json)" \
   --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
 ```
