@@ -24,7 +24,7 @@ Pass:   every episode's initial-state hash equals the phase-1 hash in
 
 Usage (accepted container, 4 CPU threads):
     python3 jobs/eval_square_policy.py --checkpoint <dir>/pretrained_model --dataset <low_dim_v15.hdf5> \
-        --seed 0 --first 0 --count 50 --out <run dir> [--ddim [STEPS]] [--provenance '{"repo": ...}']
+        --seed 0 --first 0 --count 50 --out <run dir> [--ddim [STEPS] | --flow_steps N] [--provenance '{"repo": ...}']
 """
 
 import argparse
@@ -84,6 +84,8 @@ def main():
     parser.add_argument("--horizon", type=int, default=400)
     parser.add_argument("--ddim", type=int, nargs="?", const=10, default=None, metavar="STEPS",
                         help="DP only: DDIM with STEPS inference steps (default 10) on the same weights")
+    parser.add_argument("--flow_steps", type=int, default=None, metavar="STEPS",
+                        help="pi0 only: Euler steps of the flow (default: the checkpoint's 10; D16 latency)")
     parser.add_argument("--n_action_steps", type=int, default=8,
                         help="required executed steps per prediction (checked against the config)")
     parser.add_argument("--threads", type=int, default=4)
@@ -104,7 +106,8 @@ def main():
     mode = action_mode(config)
     absolute = mode == "absolute"
     policy, pre, post = load_policy(args.checkpoint, ddim=args.ddim is not None,
-                                    ddim_steps=10 if args.ddim is None else args.ddim, base_path=args.base)
+                                    ddim_steps=10 if args.ddim is None else args.ddim,
+                                    flow_steps=args.flow_steps, base_path=args.base)
     task = TASK if config["type"] == "pi0" else None  # language prompt, as in the dataset (D16)
     if action_mode(policy.config) != mode:
         raise SystemExit("config.json and the loaded policy disagree on the action shape")
@@ -152,7 +155,8 @@ def main():
                      "horizon": args.horizon, "n_action_steps": config.get("n_action_steps"),
                      "sampler": (f"DDIM {args.ddim}" if args.ddim is not None else
                                  f"{config.get('noise_scheduler_type')} {config.get('num_inference_steps')}")
-                     if config["type"] == "diffusion" else None,
+                     if config["type"] == "diffusion" else
+                     f"Euler {policy.config.num_inference_steps}" if config["type"] == "pi0" else None,
                      "threads": args.threads, "torch_seed": "seed * 1000 + episode"},
         "failure_thresholds": {"file": THRESHOLDS_PATH.name,
                                "sha256": sha256(THRESHOLDS_PATH)},

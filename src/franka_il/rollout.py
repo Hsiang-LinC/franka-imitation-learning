@@ -105,7 +105,29 @@ def initial_state_hash(state):
     return hashlib.sha1(np.round(values[1:], 6).tobytes()).hexdigest()[:12]
 
 
-def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, base_path=None, device="cpu"):
+def merge_lora_layers(policy):
+    """Fold every LoRA layer of ``policy`` into its base layer, in place; return the count.
+
+    What PEFT's ``merge_and_unload`` does, on the policy object itself (PEFT injected the layers
+    in place): W <- W + scale * B @ A, then the wrapper is replaced by its base Linear. The
+    adapter's extra matmuls disappear; the function is unchanged up to rounding in the weight
+    dtype (bf16), which callers must check on outputs.
+    """
+    from peft.tuners.tuners_utils import BaseTunerLayer
+
+    layers = [(name, m) for name, m in policy.named_modules() if isinstance(m, BaseTunerLayer)]
+    for name, layer in layers:
+        layer.merge(safe_merge=True)  # raises if the merged weights are not finite
+        parent, _, child = name.rpartition(".")
+        setattr(policy.get_submodule(parent) if parent else policy, child, layer.get_base_layer())
+    left = [n for n, m in policy.named_modules() if isinstance(m, BaseTunerLayer)]
+    if left:
+        raise RuntimeError(f"LoRA layers left after merging: {left[:3]}")
+    return len(layers)
+
+
+def load_policy(checkpoint, *, ddim=False, ddim_steps=10, flow_steps=None, merge_lora=False,
+                processors_path=None, base_path=None, device="cpu"):
     """Load local LeRobot weights and their saved processors (CPU evaluation by default).
 
     ``device`` places the policy and the processors' device step, e.g. "cuda" for GPU latency
@@ -113,6 +135,10 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, 
 
     ``ddim=True`` samples a Diffusion Policy with DDIM in ``ddim_steps`` steps instead of its
     trained DDPM schedule; weights and ``num_train_timesteps`` stay those of the checkpoint.
+
+    ``flow_steps`` (pi0 only) integrates the flow in that many Euler steps instead of the
+    checkpoint's ``num_inference_steps`` (10); the weights are the same (D16 latency, #22).
+    ``merge_lora=True`` folds a LoRA adapter into the base weights (``merge_lora_layers``).
 
     A pi0 checkpoint trained with LoRA holds only the adapter (``adapter_config.json``). Its base
     weights load from ``base_path``, a local snapshot of the adapter's base model (offline CLAIX
@@ -137,6 +163,12 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, 
         # Set the scheduler before construction. The saved weights are shared.
         config.noise_scheduler_type = "DDIM"
         config.num_inference_steps = ddim_steps
+    if flow_steps is not None:
+        if config.type != "pi0":
+            raise ValueError("flow_steps requires a pi0 checkpoint")
+        if flow_steps < 1:
+            raise ValueError(f"flow_steps must be >= 1, got {flow_steps}")
+        config.num_inference_steps = flow_steps
 
     adapter = (checkpoint / "adapter_config.json").is_file()
     if adapter:
@@ -150,7 +182,11 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, 
             base_path, config=config, strict=True, local_files_only=True
         )
         PeftModel.from_pretrained(policy, checkpoint, config=peft_config, is_trainable=False)
+        if merge_lora:
+            merge_lora_layers(policy)
     else:
+        if merge_lora:
+            raise ValueError("merge_lora is only for LoRA adapter checkpoints")
         if base_path is not None:
             raise ValueError("base_path is only for LoRA adapter checkpoints")
         policy = get_policy_class(config.type).from_pretrained(

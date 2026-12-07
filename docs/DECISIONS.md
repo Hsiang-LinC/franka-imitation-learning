@@ -393,6 +393,21 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   Both predictions not supported (2k was worst; 43 < 45). Exploratory, seed 1: vs ACT c08 and vs
   DP absolute 3 vs 7 each (p = 0.34), vs DP delta 8 vs 5 (p = 0.58). Cost 8.48 USD (pod
   i8o54a6vg6o437, 13.9 h).
+- **Latency card (agreed 2026-12-07, #22):** on one CLAIX H100, where do the ~194 ms per
+  chunk of pi0abs-006000 go, and which speed-ups keep closed-loop success? Part A (output-preserving,
+  `jobs/pi0_latency.sh`): eager with LoRA unmerged (reference), LoRA merged, merged +
+  `torch.compile`. A level is kept only if its actions match the reference within max |delta| < 0.05
+  over the 8 executed steps on 20 observations. 10 warm-up and 200 synchronized calls, median /
+  p95 / p99, prefix vs denoising split from a line through the 10/5/1-step medians. Part B (changes
+  outputs): Euler steps 10 / 5 / 1 (2 only if 1 loses and 5 does not). Success on the CPU evaluator
+  (`FLOW=N`), seed 0 paired with the existing 10-step 47/50. Rule: the fewest steps with seed-0
+  success >= 44/50 (tolerance 3/50, agreed by the user), else 10. The chosen level runs once on
+  seed 1, paired with 43/50 (exact McNemar, reported as "no evidence of difference" or a bound).
+  Latency is also stated as the inference delay d = floor(latency / 50 ms) in 20 Hz control steps.
+  Sources: pi0 paper Table I (73 ms on an RTX 4090, 3 cameras, 10 steps 27 ms of it), SnapFlow
+  (arXiv 2604.05656, PyTorch pi0: 278 ms at 10 steps, 83 ms at 1), RTC (arXiv 2506.07339).
+  User's prediction (2026-12-07, before measuring): prefix 40 ms and denoising 150 ms. Merge saves
+  10 % and compile 30 %. 1 Euler step gives 40/50 on seed 0.
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the

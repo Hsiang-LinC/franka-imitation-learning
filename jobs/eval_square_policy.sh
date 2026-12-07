@@ -13,6 +13,9 @@
 # Group pi0abs (D16, #22) holds pi0 LoRA adapter checkpoints (absolute actions): they load on the
 # local pi0_base snapshot ($HPCWORK/franka-il/hf_models/pi0_base), need about 31 GB and run best
 # on 8 CPUs, and write to runs/square_eval_phase3 instead of runs/square_eval_phase2.
+# FLOW=N (environment, pi0 only) integrates the flow in N Euler steps instead of 10 on the same
+# weights (D16 latency card, #22); outputs go to <name>-eulerN. Pass it like DDIM:
+#   sbatch --export=ALL,FLOW=5 --array=40-49 ... jobs/eval_square_policy.sh pi0abs 0 10 configs/square/phase3_pi0_eval_checkpoints.json
 #
 # Args: GROUP (act|dp|dpabs|pi0abs) [SEED=0] [BLOCKS=1] [MANIFEST=configs/square/phase2_eval_checkpoints.json]
 #       (dpabs entries live in configs/square/phase2_eval_checkpoints_abs.json,
@@ -70,7 +73,12 @@ if [[ "$GROUP" == pi0abs ]]; then
 fi
 [[ "$mode" == "$want" ]] || { echo "$name has $mode actions, group $GROUP expects $want"; exit 1; }
 sampler=() run_name="$name"
+if [[ -n "${DDIM:-}" && -n "${FLOW:-}" ]]; then echo "DDIM and FLOW are exclusive"; exit 1; fi
 if [[ -n "${DDIM:-}" ]]; then sampler=(--ddim "$DDIM") run_name="${name}-ddim${DDIM}"; fi
+if [[ -n "${FLOW:-}" ]]; then
+    [[ "$GROUP" == pi0abs ]] || { echo "FLOW is for group pi0abs only"; exit 1; }
+    sampler=(--flow_steps "$FLOW") run_name="${name}-euler${FLOW}"
+fi
 out="runs/square_eval_${phase}/seed${SEED}/${run_name}/ep$(printf %03d "$FIRST")-${SLURM_ARRAY_JOB_ID}_${TASK}"
 mkdir -p "$root/$out"
 echo "$phase eval | $run_name @ ${commit:0:8} $folder | $mode actions | seed $SEED episodes $FIRST..$(( FIRST + COUNT - 1 )) | repo $(git rev-parse --short HEAD) | job ${SLURM_ARRAY_JOB_ID}_$TASK on $(hostname)"
