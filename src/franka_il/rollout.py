@@ -105,8 +105,11 @@ def initial_state_hash(state):
     return hashlib.sha1(np.round(values[1:], 6).tobytes()).hexdigest()[:12]
 
 
-def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, base_path=None):
-    """Load local LeRobot weights and their saved processors for CPU evaluation.
+def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, base_path=None, device="cpu"):
+    """Load local LeRobot weights and their saved processors (CPU evaluation by default).
+
+    ``device`` places the policy and the processors' device step, e.g. "cuda" for GPU latency
+    measurements; evaluation stays on CPU.
 
     ``ddim=True`` samples a Diffusion Policy with DDIM in ``ddim_steps`` steps instead of its
     trained DDPM schedule; weights and ``num_train_timesteps`` stay those of the checkpoint.
@@ -123,7 +126,7 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, 
     checkpoint = Path(checkpoint)
     if not checkpoint.is_dir():
         raise FileNotFoundError(checkpoint)
-    config = PreTrainedConfig.from_pretrained(checkpoint, cli_overrides=["--device=cpu"])
+    config = PreTrainedConfig.from_pretrained(checkpoint, cli_overrides=[f"--device={device}"])
     if config.type not in ("act", "diffusion", "pi0"):
         raise ValueError(f"Unsupported Square policy: {config.type}")
     if ddim:
@@ -154,12 +157,12 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None, 
             checkpoint, config=config, strict=True, local_files_only=True
         )
     policy.eval()
-    cpu = {"device_processor": {"device": "cpu"}}
+    place = {"device_processor": {"device": device}}
     preprocessor, postprocessor = make_pre_post_processors(
         policy_cfg=config,
         pretrained_path=processors_path if processors_path is not None else checkpoint,
-        preprocessor_overrides=cpu,
-        postprocessor_overrides=cpu,
+        preprocessor_overrides=place,
+        postprocessor_overrides=place,
     )
     return policy, preprocessor, postprocessor
 
