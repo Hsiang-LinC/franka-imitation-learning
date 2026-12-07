@@ -209,6 +209,12 @@ the paper-plus-project-page convention of the Diffusion Policy and ACT papers.
 Portfolio hosting preference (2026-12-03, tentative): use a Hugging Face Space for the
 résumé-facing project. Revisit presentation and hosting after the experiments finish.
 
+Narrative (agreed 2026-12-07, #22): the page is organized around the evaluation process and
+its rigor, not around methods or the VLA. The method progression (BC-RNN, ACT, DP, pi0) is the
+skeleton. Each section leads with how we know whether a claim holds: paired resets, selection vs
+report seeds, exact tests, failure taxonomy. Audience: robot-learning hiring teams (30 s README,
+5 min page, notebooks and issues for interviews).
+
 ## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
 
 The project shows a working progression BC-RNN → ACT → Diffusion Policy → VLA on one task and
