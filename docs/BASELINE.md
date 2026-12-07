@@ -262,6 +262,7 @@ hashes match). Evidence, job IDs and Hub revisions: #14.
 | ACT c08 100k | 47/50 | 84–98% |
 | DP delta 160k | 40/50 | 67–89% |
 | DP absolute 160k | 47/50 | 84–98% |
+| pi0_base + LoRA 6k (absolute, phase 3, D16) | 43/50 | 74–93% |
 
 - D15 (pre-registered, seed 1): absolute vs delta actions, 10 vs 3 discordant pairs, 0 both
   fail; exact McNemar p = 0.092, paired difference +14 pp (Newcombe 95% CI −0.3 to +28 pp).

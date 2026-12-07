@@ -387,6 +387,12 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   loss kept falling.
   User's selection prediction (recorded 2026-12-07, before seed-0 results): 2k is best and success
   falls at later checkpoints (held-out loss: minimum 0.148 at 2k, 0.331 at 6k).
+  **Outcome (2026-12-07, #22):** seed-0 selection 2k/3k/4k/5k/6k = 22/36/41/44/47 of 50
+  (Slurm 6303935): success rose while held-out loss doubled; 2k vs 6k 1 vs 26 discordant, exact
+  McNemar p = 4e-7. Selected 6k. Seed-1 report (6310001, used once): **43/50, Wilson 74–93 %**.
+  Both predictions not supported (2k was worst; 43 < 45). Exploratory, seed 1: vs ACT c08 and vs
+  DP absolute 3 vs 7 each (p = 0.34), vs DP delta 8 vs 5 (p = 0.58). Cost 8.48 USD (pod
+  i8o54a6vg6o437, 13.9 h).
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
