@@ -10,8 +10,13 @@
 # group dpabs must hold absolute checkpoints and every other group delta ones. Absolute outputs go
 # to dpabs-<step>[-ddimN], so they cannot collide with the delta dp-<step> runs.
 #
-# Args: GROUP (act|dp|dpabs) [SEED=0] [BLOCKS=1] [MANIFEST=configs/square/phase2_eval_checkpoints.json]
-#       (dpabs entries live in configs/square/phase2_eval_checkpoints_abs.json)
+# Group pi0abs (D16, #22) holds pi0 LoRA adapter checkpoints (absolute actions): they load on the
+# local pi0_base snapshot ($HPCWORK/franka-il/hf_models/pi0_base), need about 31 GB and run best
+# on 8 CPUs, and write to runs/square_eval_phase3 instead of runs/square_eval_phase2.
+#
+# Args: GROUP (act|dp|dpabs|pi0abs) [SEED=0] [BLOCKS=1] [MANIFEST=configs/square/phase2_eval_checkpoints.json]
+#       (dpabs entries live in configs/square/phase2_eval_checkpoints_abs.json,
+#        pi0abs entries in configs/square/phase3_pi0_eval_checkpoints.json)
 # Prerequisite (login node): bash jobs/fetch_checkpoints.sh [MANIFEST]   (pinned commits, offline afterwards)
 # Submit from the repo root:
 #   mkdir -p "$HPCWORK/franka-il/runs/logs"
@@ -23,6 +28,9 @@
 #   sbatch --array=0-19 -t 00:45:00 --job-name=square-eval-dpabs \
 #       --output="$HPCWORK/franka-il/runs/logs/%x-%A_%a.out" \
 #       jobs/eval_square_policy.sh dpabs 0 10 configs/square/phase2_eval_checkpoints_abs.json
+#   sbatch --array=0-49 -t 00:30:00 --cpus-per-task=8 --mem=48G --job-name=square-eval-pi0abs \
+#       --output="$HPCWORK/franka-il/runs/logs/%x-%A_%a.out" \
+#       jobs/eval_square_policy.sh pi0abs 0 10 configs/square/phase3_pi0_eval_checkpoints.json
 #SBATCH --job-name=square-eval
 #SBATCH --partition=c23ms
 #SBATCH --cpus-per-task=4
@@ -55,18 +63,22 @@ ckpt="$root/checkpoints/$name"
 # Header and group guard only; eval_square_policy.py detects the mode itself and records it.
 mode=$(python3 -c 'import json, sys; n = json.load(open(sys.argv[1]))["output_features"]["action"]["shape"]
 print({(7,): "delta", (10,): "absolute"}[tuple(n)])' "$ckpt/$folder/config.json")
-want=delta; [[ "$GROUP" == dpabs ]] && want=absolute
+want=delta; [[ "$GROUP" == dpabs || "$GROUP" == pi0abs ]] && want=absolute
+base=() phase=phase2 offline=HF_HUB_OFFLINE=1
+if [[ "$GROUP" == pi0abs ]]; then
+    base=(--base /data/hf_models/pi0_base) phase=phase3 offline=HF_HUB_OFFLINE=1,TRANSFORMERS_OFFLINE=1
+fi
 [[ "$mode" == "$want" ]] || { echo "$name has $mode actions, group $GROUP expects $want"; exit 1; }
 sampler=() run_name="$name"
 if [[ -n "${DDIM:-}" ]]; then sampler=(--ddim "$DDIM") run_name="${name}-ddim${DDIM}"; fi
-out="runs/square_eval_phase2/seed${SEED}/${run_name}/ep$(printf %03d "$FIRST")-${SLURM_ARRAY_JOB_ID}_${TASK}"
+out="runs/square_eval_${phase}/seed${SEED}/${run_name}/ep$(printf %03d "$FIRST")-${SLURM_ARRAY_JOB_ID}_${TASK}"
 mkdir -p "$root/$out"
-echo "phase-2 eval | $run_name @ ${commit:0:8} $folder | $mode actions | seed $SEED episodes $FIRST..$(( FIRST + COUNT - 1 )) | repo $(git rev-parse --short HEAD) | job ${SLURM_ARRAY_JOB_ID}_$TASK on $(hostname)"
+echo "$phase eval | $run_name @ ${commit:0:8} $folder | $mode actions | seed $SEED episodes $FIRST..$(( FIRST + COUNT - 1 )) | repo $(git rev-parse --short HEAD) | job ${SLURM_ARRAY_JOB_ID}_$TASK on $(hostname)"
 apptainer exec --cleanenv \
-    --env "OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK,MUJOCO_GL=osmesa,PYOPENGL_PLATFORM=osmesa,PYTHONPATH=/workspace/src,HF_HUB_OFFLINE=1" \
+    --env "OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK,MUJOCO_GL=osmesa,PYOPENGL_PLATFORM=osmesa,PYTHONPATH=/workspace/src,$offline" \
     --pwd /workspace --bind "$PWD:/workspace:ro,$root:/data" "$sif" \
     python3 jobs/eval_square_policy.py \
-    --checkpoint "/data/checkpoints/$name/$folder" \
+    --checkpoint "/data/checkpoints/$name/$folder" "${base[@]}" \
     --dataset /data/data/robomimic_v15/square/ph/low_dim_v15.hdf5 \
     --seed "$SEED" --first "$FIRST" --count "$COUNT" --horizon 400 --n_action_steps 8 \
     --threads "$SLURM_CPUS_PER_TASK" "${sampler[@]}" --provenance "$provenance" --out "/data/$out"
