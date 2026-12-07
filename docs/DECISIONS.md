@@ -206,8 +206,10 @@ page with figures and clips. The README carries a headline clip, the results tab
 links. Videos are hosted as release or Hub assets, not in notebook outputs. This follows
 the paper-plus-project-page convention of the Diffusion Policy and ACT papers.
 
-Portfolio hosting preference (2026-12-03, tentative): use a Hugging Face Space for the
-résumé-facing project. Revisit presentation and hosting after the experiments finish.
+Hosting (agreed 2026-12-07, replaces the tentative Hugging Face Space preference of 2026-12-03):
+Quarto renders the committed, executed notebooks to GitHub Pages, linked from the README. A
+Space would end up static because pi0 inference needs a GPU, and every Space upload needs a
+separate approval.
 
 Narrative (agreed 2026-12-07, #22): the page is organized around the evaluation process and
 its rigor, not around methods or the VLA. The method progression (BC-RNN, ACT, DP, pi0) is the
