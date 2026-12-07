@@ -7,7 +7,7 @@ paths). Notebooks only read those artifacts, so Run All never launches a job and
 notebook reopens without running earlier ones. Each notebook opens with purpose, kernel/venv,
 inputs, outputs, runtime and success check.
 
-**Committed outputs.** Result-analysis notebooks (00b, 01, 02, 05, 99) are committed executed, so
+**Committed outputs.** Result-analysis notebooks (00b, 01, 02, 05, 06, 99) are committed executed, so
 figures and tables render on GitHub. Their outputs must contain no private paths, node names,
 tokens or long logs, and the notebook stays under about 1 MB; save each figure also to
 `docs/figures/`. Lesson and working notebooks (00, 03, 04, exercises) are committed without
@@ -26,6 +26,7 @@ Numbered in reading order; one purpose per notebook.
 | 03_square_image_data | A | Square ph `demo_v15`/`low_dim_v15`, one demo rendered live (kernel `franka sim-square (OSMesa)`) → orientation, low-dim agreement, render time, 84×84 insertion visibility |
 | 04_policy_architectures | A | LeRobot 0.7.0 ACT/DP config defaults + #14 settings (no data) → vector diagrams of data flow, tensor shapes and execution windows |
 | 05_phase2_results | A | `results/square_phase2_episodes.csv` (`jobs/collect_phase2.py`) → ACT/DP seed-0 selection, seed-1 report, D15 paired test and power, failure stages and delta→abs failure moves, DDIM, pairing with BC-RNN |
+| 06_pi0_results | A | `results/square_phase3_episodes.csv`, `results/pi0_lora_losses.csv` (`jobs/collect_phase3.py`), `results/square_grasp_anatomy.csv` (`jobs/grasp_anatomy.py`) → pi0 LoRA selection vs held-out loss, seed-1 report next to phase 2, failure stages, 2k→6k transitions, grasp-failure anatomy |
 | Minimal diffusion policy (paused, D9) | B | Low-dim Lift data → own DP, compared with upstream |
 | Minimal action chunking (ACT-style, paused) | B | Same data → own chunking policy, compared with upstream |
 | Later: method comparison, sweeps | A | Frozen evaluator results → figures |

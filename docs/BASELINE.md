@@ -288,6 +288,30 @@ hashes match). Evidence, job IDs and Hub revisions: #14.
   ![seed-1 report](figures/square_phase2_report.png)
   ![paired outcomes](figures/square_phase2_paired.png)
 
+### Square pi0_base + LoRA (phase 3, RGB + proprioception, absolute actions)
+
+LeRobot 0.7.0 pi0_base + LoRA, trained 6k steps on RunPod (pod i8o54a6vg6o437, one training
+seed), evaluated on CLAIX in the accepted image `c15771e7…` with the phase-2 evaluator (group
+`pi0abs`, 10 Euler steps, 8 executed). Design, job IDs and Hub revision: D16 and #22.
+
+- Selection (seed 0, Slurm 6303935): 2k/3k/4k/5k/6k = 22/36/41/44/47 of 50, while held-out
+  loss rose from 0.148 to 0.331. 2k vs 6k: 1 vs 26 discordant, p = 4e-7. Selected 6k.
+- Report (seed 1, Slurm 6310001): 43/50, Wilson 74–93% (table above). Exploratory paired tests
+  against the phase-2 arms show no evidence of a difference (p ≥ 0.34).
+- Failure stages (exploratory): grasp dominates and falls most with training (16 → 2 of 50 on
+  seed 0). 14 of the 26 resets fixed between 2k and 6k failed at grasp at 2k.
+- Grasp anatomy (exploratory, `jobs/grasp_anatomy.py`): from 3k on the end effector closes at
+  the handle as in the demos. The largest pi0 sub-type is "both pads on the nut, never lifted"
+  (17 of 35), with repeated open/close switching.
+- GPU smoke (Slurm 6314366, one H100): GPU and CPU actions agree (max |Δ| 0.028 < 0.05 over the
+  8 executed steps). First look, not a latency result: median 194 ms per chunk, eager, LoRA
+  unmerged, peak 10.2 GiB.
+- Analysis: `notebooks/06_pi0_results.ipynb` from `results/square_phase3_episodes.csv`,
+  `results/pi0_lora_losses.csv` (`jobs/collect_phase3.py`) and `results/square_grasp_anatomy.csv` →
+  ![selection vs loss](figures/square_phase3_selection.png)
+  ![failure stages](figures/square_phase3_stages.png)
+  ![grasp anatomy](figures/square_phase3_grasp.png)
+
 ### Known install issue: egl_probe (robomimic dependency)
 
 `egl_probe` 1.0.2 declares `cmake_minimum_required(VERSION 2.8.12)`, which CMake ≥4 rejects,
