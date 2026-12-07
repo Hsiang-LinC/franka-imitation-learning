@@ -385,6 +385,8 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   Deviation (2026-12-06, after seeing held-out loss, so exploratory): checkpoint 2k joins the seed-0
   candidates (tentative), because held-out loss rose from 0.148 at 2k to 0.170 at 2.5k while train
   loss kept falling.
+  User's selection prediction (recorded 2026-12-07, before seed-0 results): 2k is best and success
+  falls at later checkpoints (held-out loss: minimum 0.148 at 2k, 0.331 at 6k).
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
