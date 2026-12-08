@@ -224,6 +224,12 @@ source notebook. Quarto does not re-execute the notebooks. The notebooks are als
 Analyses pages with code folded. AI assistance is stated once, in a "How this was built" note at
 the end of the page, not per section.
 
+Confidence badges (agreed 2026-12-08, #22): each finding and headline carries one small badge, set
+by the type of evidence: **Confirmed** (rule or test recorded before the run, p < 0.05),
+**Not significant** (recorded before the run, p ≥ 0.05) and **Exploratory** (found after looking
+at the data). A claim with parts of both kinds carries one badge per part. The legend sits once in
+the evaluation-protocol section.
+
 ## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
 
 The project shows a working progression BC-RNN → ACT → Diffusion Policy → VLA on one task and
