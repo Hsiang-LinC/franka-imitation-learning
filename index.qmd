@@ -136,7 +136,7 @@ Pending: latency split (prefix vs denoising), speed-ups and the H100 timings (no
 A possible reading of the grasp-to-insertion shift: the stages differ in how multi-modal the demonstrated actions are, and one Euler step returns their mean. This is a candidate way to cut latency without retraining.
 
 ::: {.pp-placeholder}
-Figure 3 · Chunk timeline on one 20 Hz axis: 50 actions predicted, 8 executed, inference delay d marked, latency split per setting (after the latency results)
+Figure 3 · Chunk timeline on one 20 Hz axis, two rows. Synchronous (as evaluated): 50 actions predicted, 8 executed, then a pause of d steps for inference. Asynchronous (Sim-to-real, Timing): the arm keeps executing the old chunk during inference, and the new chunk skips its first d actions. Latency split per setting (after the latency results)
 :::
 
 ## Question and setup
