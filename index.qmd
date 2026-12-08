@@ -182,14 +182,16 @@ Nothing here was run on hardware. Each part names one gap between this simulatio
 ### Timing
 
 ::: {.draft-note}
-Drafted by Claude from the user's answers; user to revise. Literature claims pending source-check.
+Text agreed 2026-12-08. Pending source-check before publishing: reference [3] (real-time chunking) and its description; pi0's executed steps.
 :::
 
 In simulation the world waits for the policy, so inference time never affects success. On a real arm at 20 Hz, every 50 ms of inference is a control step without a fresh command. pi0 predicts 50 actions and executes 8, so it pays this delay every 0.4 s.
 
 Cutting the flow steps from 10 to 1 gave 43 vs 43 of 50 successes on the report set (47 vs 46 on the selection set), no evidence of a difference. One Euler step returns roughly the conditional mean action, so this suggests the Square demonstrations are close to unimodal given the observation. The latency saving is bounded, because the vision-language prefix runs once per chunk however many steps the action expert takes [split: pending F4].
 
-On hardware I would first measure how old the observation is when its action executes, from camera exposure to motor command. I would then use the 42 unexecuted actions as a buffer for asynchronous execution (real-time chunking) instead of pausing the arm. Future work: the same evaluator can inject an artificial delay of d control steps in simulation, turning the measured milliseconds into a success-versus-delay curve before any hardware is involved.
+On hardware I would first measure how old the observation is when its action executes, from camera exposure to motor command. I would then run inference asynchronously: start computing the next chunk while the arm keeps executing the current one, and skip the new chunk's first d actions, which cover the steps executed during inference (Figure 3, bottom row). The 42 unexecuted actions act as a buffer: if inference runs late, the arm continues on the old plan instead of pausing. The cost is a possible jump where the two chunks meet. Real-time chunking [3] reduces it by guiding the new chunk to agree with the part of the old chunk it overlaps.
+
+Future work: this can be tested in simulation before any hardware is involved. On the same paired initial states, the evaluator would compare synchronous execution, pausing d control steps before each chunk, with asynchronous execution, with and without real-time chunking. Each setting gives a success-versus-delay curve, so a latency measured on any hardware can be read as an expected success rate. The curves are optimistic, because real delays vary from step to step.
 
 ### Evaluation on hardware
 
