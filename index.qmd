@@ -206,7 +206,7 @@ Real trials are expensive, so the smallest difference worth detecting should be 
 ### Perception
 
 ::: {.draft-note}
-Redrafted 2026-12-08 from the user's points (real-image effects, wrist camera); user to review.
+Text agreed 2026-12-08. Pending source-check before publishing (see CHECK comments in the source).
 :::
 
 The policies here see 84 × 84 renders, which pi0 receives upscaled to 224 × 224. A real camera can supply the resolution pi0 was pre-trained at, and its pre-training mixture includes a two-camera Franka setup [2].<!-- CHECK: Franka entry and its camera count in the pi0 pre-training mixture, [2]. --> The adapter trained here would not transfer, however: its vision tower was trained in full on renders. A hardware version would be fine-tuned again from pi0_base on real demonstrations, with the same LoRA recipe and evaluation protocol.
