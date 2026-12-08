@@ -18,3 +18,10 @@ __pycache__/
 
 .venvs/
 .claude/worktrees/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Quarto project page build output
+/_site/
+/.quarto/

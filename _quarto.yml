@@ -1,0 +1,40 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - notebooks/02_bc_rnn_baseline.ipynb
+    - notebooks/05_phase2_results.ipynb
+    - notebooks/06_pi0_results.ipynb
+
+website:
+  title: "Imitation learning on robomimic Square"
+  repo-url: https://github.com/Hsiang-LinC/franka-imitation-learning
+  navbar:
+    left:
+      - href: index.qmd
+        text: Project page
+      - text: Analyses
+        menu:
+          - href: notebooks/02_bc_rnn_baseline.ipynb
+            text: "02 · BC-RNN baseline"
+          - href: notebooks/05_phase2_results.ipynb
+            text: "05 · ACT and Diffusion Policy"
+          - href: notebooks/06_pi0_results.ipynb
+            text: "06 · pi0 + LoRA"
+    right:
+      - icon: github
+        href: https://github.com/Hsiang-LinC/franka-imitation-learning
+
+format:
+  html:
+    theme: cosmo
+    css: site/styles.css
+    toc: true
+    toc-location: right
+    code-fold: true
+    code-summary: "Code"
+    notebook-links: global
+
+execute:
+  enabled: false
