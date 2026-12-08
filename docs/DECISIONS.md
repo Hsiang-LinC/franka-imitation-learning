@@ -218,7 +218,8 @@ report seeds, exact tests, failure taxonomy. Audience: robot-learning hiring tea
 5 min page, notebooks and issues for interviews).
 
 Page structure (agreed 2026-12-08, #22): the page text is one hand-written `index.qmd`, drafted
-first as a Claude Docs artifact. Figures are not copied: `{{< embed >}}` pulls labelled outputs
+first as a Claude Docs artifact; from 2026-12-08 `index.qmd` is the only copy edited, and the artifact
+is kept unchanged as history. Figures are not copied: `{{< embed >}}` pulls labelled outputs
 (`#| label:`) from the committed, executed analysis notebooks, so each figure links back to its
 source notebook. Quarto does not re-execute the notebooks. The notebooks are also rendered as
 Analyses pages with code folded. AI assistance is stated once, in a "How this was built" note at
