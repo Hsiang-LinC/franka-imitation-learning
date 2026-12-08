@@ -217,6 +217,13 @@ skeleton. Each section leads with how we know whether a claim holds: paired rese
 report seeds, exact tests, failure taxonomy. Audience: robot-learning hiring teams (30 s README,
 5 min page, notebooks and issues for interviews).
 
+Page structure (agreed 2026-12-08, #22): the page text is one hand-written `index.qmd`, drafted
+first as a Claude Docs artifact. Figures are not copied: `{{< embed >}}` pulls labelled outputs
+(`#| label:`) from the committed, executed analysis notebooks, so each figure links back to its
+source notebook. Quarto does not re-execute the notebooks. The notebooks are also rendered as
+Analyses pages with code folded. AI assistance is stated once, in a "How this was built" note at
+the end of the page, not per section.
+
 ## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
 
 The project shows a working progression BC-RNN → ACT → Diffusion Policy → VLA on one task and
