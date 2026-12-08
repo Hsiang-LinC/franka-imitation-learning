@@ -196,12 +196,12 @@ Future work: this can be tested in simulation before any hardware is involved. O
 ### Evaluation on hardware
 
 ::: {.draft-note}
-Drafted by Claude from the user's answers; user to revise.
+Text agreed 2026-12-08. Pending source-check before publishing: references [4] and [5] (read from search summaries, full text not yet read).
 :::
 
-In simulation an initial state is a seed, and a hash proves that both policies started from it. On hardware I would keep the pairing and lose the hash. Both policies would start from the same fixed list of physical initial states (nut pose and robot configuration), set with marks or a fixture and photographed before each trial, so pairing errors can be checked afterwards. Both policies run on each initial state back to back, in random order, so drift in lighting or hardware affects both alike. Pairing matters more on hardware, not less: an unpaired comparison needs more trials for the same power.
+In simulation an initial state is a seed, and a hash proves that both policies started from it. On hardware I would keep the pairing and lose the hash. Following hardware evaluation practice [4, 5], both policies would start from the same fixed list of physical initial states (nut pose and robot configuration), reset with marks or a fixture and photographed before each trial. On each initial state the policies run back to back in random order, and the person resetting the scene does not know which runs next, so reset errors add noise but no bias. Pairing matters even more than in simulation, because each trial is expensive and paired comparisons need fewer trials for the same power.
 
-Real trials are expensive, so I would fix the smallest difference worth detecting before running, and accept that a small trial count shows only large effects. At 17 of 20 successes, the Wilson 95% interval spans 64–95%. I would report that interval rather than a bare p-value. I would also score how far each episode gets (grasp, transport, place, insert) as a secondary metric, which separates policies that fail at different stages. Simulation stays the screen: only settings that hold up there go to hardware.
+Real trials are expensive, so I would fix the smallest difference worth detecting before running, and accept that a small trial count shows only large effects. At 17 of 20 successes, the Wilson 95% interval spans 64–95%. I would report that interval rather than a bare p-value. Without simulator state, failures cannot be classified automatically, so a person would score each episode from video against a progress rubric (grasp, transport, place, insert). This separates policies that fail at different stages. Simulation stays the screen: only settings that hold up there go to hardware.
 
 ### Perception
 
@@ -257,3 +257,9 @@ User to confirm the wording of “How this was built”.
 [1] A. Mandlekar, D. Xu, J. Wong, S. Nasiriany, C. Wang, R. Kulkarni, L. Fei-Fei, S. Savarese, Y. Zhu, R. Martín-Martín. *What Matters in Learning from Offline Human Demonstrations for Robot Manipulation.* CoRL 2021. [arXiv:2108.03298](https://arxiv.org/abs/2108.03298).
 
 [2] K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, et al. *π0: A Vision-Language-Action Flow Model for General Robot Control.* [arXiv:2410.24164](https://arxiv.org/abs/2410.24164), 2024.
+
+[3] K. Black, M. Y. Galliker, S. Levine. *Real-Time Execution of Action Chunking Flow Policies.* NeurIPS 2025. [arXiv:2506.07339](https://arxiv.org/abs/2506.07339).
+
+[4] TRI LBM Team. *A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation.* [arXiv:2507.05331](https://arxiv.org/abs/2507.05331), 2025.
+
+[5] H. Kress-Gazit et al. *Robot Learning as an Empirical Science: Best Practices for Policy Evaluation.* [arXiv:2409.09491](https://arxiv.org/abs/2409.09491), 2024.
