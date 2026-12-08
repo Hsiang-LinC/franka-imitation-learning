@@ -63,9 +63,7 @@ Paired outcomes per initial state on the report set: each column is one initial 
 
 Every success rate on this page comes from one frozen evaluator, and every comparison pairs two policies on the same initial states.
 
-::: {.pp-placeholder}
-Figure 1 · Evaluation pipeline (image file to be added: `site/figures/pipeline.png`)
-:::
+![](site/figures/pipeline.png){fig-alt="Evaluation pipeline: data, training, selection on 50 initial states, report on 50 held-out initial states used once, paired analysis with failure stages. Ablations take the same path. Rules and predictions are fixed before each run."}
 
 *Figure 1. Evaluation pipeline behind every result on this page.* Checkpoints are selected on 50 initial states and reported once on 50 held-out initial states. Failure analysis assigns each failed episode to the task stage where it stopped. Comparisons use paired statistical tests and thresholds fixed before each run.
 
@@ -158,9 +156,7 @@ The robot, task, data and evaluator stay fixed. Only the learned policy and its 
 
 The chunked policies all execute 8 actions (0.4 s) before predicting again.
 
-::: {.pp-placeholder}
-Figure 2 · pi0 + LoRA architecture (image file to be added: `site/figures/pi0_lora.png`)
-:::
+![](site/figures/pi0_lora.png){fig-alt="pi0 + LoRA as trained here. Two cameras and the task prompt form the prefix, computed once per chunk. The action expert reads it through the KV cache and runs N Euler steps to produce 50 actions, of which 8 are executed. Blue parts are trained in full. Hatched parts are frozen with LoRA r = 32."}
 
 *Figure 2. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8. Layout after Black et al. 2024, Fig. 3 [2].
 
