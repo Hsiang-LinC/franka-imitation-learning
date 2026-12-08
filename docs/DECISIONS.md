@@ -230,6 +230,10 @@ by the type of evidence: **Confirmed** (rule or test recorded before the run, p 
 at the data). A claim with parts of both kinds carries one badge per part. The legend sits once in
 the evaluation-protocol section.
 
+Visual style (agreed 2026-12-08, #22): a paper project-page header (title, author, link buttons
+Code / Notebooks / Models / Issues, headline clip) over a plain built-in Quarto theme (`cosmo`)
+with a small custom stylesheet that also holds the badge colours.
+
 ## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
 
 The project shows a working progression BC-RNN → ACT → Diffusion Policy → VLA on one task and
