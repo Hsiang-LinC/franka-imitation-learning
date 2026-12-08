@@ -235,6 +235,13 @@ Visual style (agreed 2026-12-08, #22): a paper project-page header (title, autho
 Code / Notebooks / Models / Issues, headline clip) over a plain built-in Quarto theme (`cosmo`)
 with a small custom stylesheet that also holds the badge colours.
 
+Unverified claims (agreed 2026-12-08, #22): every literature or hardware claim in `index.qmd` not yet
+checked against its primary source carries an HTML comment `<!-- CHECK: what to verify -->` right
+after it. The comments are invisible on the page; `grep -n "CHECK:" index.qmd` lists them. The
+section's draft-note points to them. Remove a comment only after reading the source, and no CHECK
+comment may remain when the page is published. The forward-looking sim-to-real section is written
+impersonally ("the first measurement is ..."), not "I would".
+
 ## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
 
 The project shows a working progression BC-RNN → ACT → Diffusion Policy → VLA on one task and
