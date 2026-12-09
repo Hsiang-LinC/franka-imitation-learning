@@ -162,7 +162,7 @@ The chunked policies all execute 8 actions (0.4 s) before predicting again.
 ![](site/figures/pi0_lora.png){fig-alt="pi0 + LoRA as trained here. Two cameras and the task prompt form the prefix, computed once per chunk. The action expert reads it through the KV cache and runs N Euler steps to produce 50 actions, of which 8 are executed. Blue parts are trained in full. Hatched parts are frozen with LoRA r = 32."}
 :::
 
-*Figure 2. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8. Layout after Black et al. 2024, Fig. 3 [2].
+*Figure 2. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8 (the pi0 paper executes 16 on its 20 Hz Franka setup). Layout after Black et al. 2024, Fig. 3 [2].
 
 ## Limitations
 
@@ -181,51 +181,35 @@ Nothing here was run on hardware. Each part names one gap between this simulatio
 
 ### Timing
 
-::: {.draft-note}
-Text agreed 2026-12-08. Pending source-check before publishing (see CHECK comments in the source).
-:::
-
 In simulation the world waits for the policy, so inference time never affects success. On a real arm at 20 Hz, every 50 ms of inference is a control step without a fresh command. pi0 predicts 50 actions and executes 8, so it pays this delay every 0.4 s.
 
 Cutting the flow steps from 10 to 1 gave 43 vs 43 of 50 successes on the report set (47 vs 46 on the selection set), no evidence of a difference. One Euler step returns roughly the conditional mean action, so this suggests the Square demonstrations are close to unimodal given the observation. The latency saving is bounded, because the vision-language prefix runs once per chunk however many steps the action expert takes [split: pending F4].
 
-On hardware, the first measurement is the age of the observation when its action executes, from camera exposure to motor command. Inference can then run asynchronously: the next chunk is computed while the arm keeps executing the current one, and the new chunk's first d actions, which cover the steps executed during inference, are skipped (Figure 3, bottom row). The 42 unexecuted actions act as a buffer: if inference runs late, the arm continues on the old plan instead of pausing. The cost is a possible jump where the two chunks meet. Real-time chunking [3] reduces it by guiding the new chunk to agree with the part of the old chunk it overlaps.<!-- CHECK: RTC mechanism (frozen actions + inpainting guidance) against the full text of [3]; search summary confirms freeze + inpaint, training-free. -->
+On hardware, the first measurement is the age of the observation when its action executes, from camera exposure to motor command. Inference can then run asynchronously: the next chunk is computed while the arm keeps executing the current one, and the new chunk's first d actions, which cover the steps executed during inference, are skipped (Figure 3, bottom row). The 42 unexecuted actions act as a buffer: if inference runs late, the arm continues on the old plan instead of pausing. The cost is a possible jump where the two chunks meet. Real-time chunking [3] reduces it by guiding the new chunk to agree with the part of the old chunk it overlaps.
 
 Future work: this can be tested in simulation before any hardware is involved. On the same paired initial states, the evaluator would compare synchronous execution, pausing d control steps before each chunk, with asynchronous execution, with and without real-time chunking. Each setting gives a success-versus-delay curve, so a latency measured on any hardware can be read as an expected success rate. The curves are optimistic, because real delays vary from step to step.
 
 ### Evaluation on hardware
 
-::: {.draft-note}
-Text agreed 2026-12-08. Pending source-check before publishing (see CHECK comments in the source).
-:::
-
-In simulation an initial state is a seed, and a hash proves that both policies started from it. On hardware the pairing remains but the hash is lost. Following hardware evaluation practice [4, 5],<!-- CHECK: [4] blind randomized A/B, controlled initial conditions; [5] reporting recommendations. Read from search summaries only. --> both policies would start from the same fixed list of physical initial states (nut pose and robot configuration), reset with marks or a fixture and photographed before each trial. On each initial state the policies run back to back in random order, and the person resetting the scene does not know which runs next, so reset errors add noise but no bias. Pairing matters even more than in simulation, because each trial is expensive and paired comparisons need fewer trials for the same power.
+In simulation an initial state is a seed, and a hash proves that both policies started from it. On hardware the pairing remains but the hash is lost. Following hardware evaluation practice [4, 5], both policies would start from the same fixed list of physical initial states (nut pose and robot configuration), reset by matching a live camera image to an overlay of a reference photo, or with marks in the scene. On each initial state the policies run back to back in random order, and the person resetting the scene does not know which runs next, so reset errors add noise but no bias. Pairing matters even more than in simulation, because each trial is expensive and paired comparisons need fewer trials for the same power.
 
 Real trials are expensive, so the smallest difference worth detecting should be fixed before running, accepting that a small trial count shows only large effects. At 17 of 20 successes the Wilson 95% interval spans 64–95%, which says more than a bare p-value. Without simulator state, failures cannot be classified automatically, so a person would score each episode from video against a progress rubric (grasp, transport, place, insert). This separates policies that fail at different stages. Simulation stays the screen: only settings that hold up there go to hardware.
 
 ### Perception
 
-::: {.draft-note}
-Text agreed 2026-12-08. Pending source-check before publishing (see CHECK comments in the source).
-:::
+The policies here see 84 × 84 renders, which pi0 receives upscaled to 224 × 224. A real camera can supply the resolution pi0 was pre-trained at, and its pre-training mixture includes a two-camera Franka setup [2]. The adapter trained here would not transfer, however: its vision tower was trained in full on renders. A hardware version would be fine-tuned again from pi0_base on real demonstrations, with the same LoRA recipe and evaluation protocol.
 
-The policies here see 84 × 84 renders, which pi0 receives upscaled to 224 × 224. A real camera can supply the resolution pi0 was pre-trained at, and its pre-training mixture includes a two-camera Franka setup [2].<!-- CHECK: Franka entry and its camera count in the pi0 pre-training mixture, [2]. --> The adapter trained here would not transfer, however: its vision tower was trained in full on renders. A hardware version would be fine-tuned again from pi0_base on real demonstrations, with the same LoRA recipe and evaluation protocol.
-
-Rendered images are also cleaner than camera images. A real scene adds lighting changes, reflections, occlusion by the arm, motion blur and sensor noise. The wrist camera is affected most, because it moves and sits close to the scene. There are two remedies: augmenting the training images with these effects, or training on real images. Training on real images removes the gap but also the simulator as a test bed, because the policy would then be evaluated on renders it was not trained on. Real-to-sim evaluation narrows this by making the simulator look like the real scene, for example by overlaying real backgrounds and object textures [6].<!-- CHECK: [6] visual matching = green screening + texture matching; read from search summary only. -->
+Rendered images are also cleaner than camera images. A real scene adds lighting changes, reflections, occlusion by the arm, motion blur and sensor noise. The wrist camera is affected most, because it moves and sits close to the scene. There are two remedies: augmenting the training images with these effects, or training on real images. Training on real images removes the gap but also the simulator as a test bed, because the policy would then be evaluated on renders it was not trained on. Real-to-sim evaluation narrows this by making the simulator look like the real scene, for example by overlaying real backgrounds and object textures [6].
 
 Before training, the camera poses would be fixed and the run-time images checked against the demonstrations (resolution, colour, crop). The grasp failures of the selected checkpoint (6 of 100 episodes) are too few and too mixed to say whether better images would remove them.
 
 ### Control stack
 
-::: {.draft-note}
-Text agreed 2026-12-09. Pending source-check before publishing (see CHECK comments in the source).
-:::
+In simulation, robosuite's operational-space controller turns each 20 Hz target pose into joint torques using the simulator's own dynamics model, so targets are tracked almost exactly. On the real arm the same absolute target poses would go to a Cartesian impedance controller in Franka's 1 kHz real-time loop. Its dynamics model is approximate, so targets are tracked less closely. The 20 Hz targets would have to be interpolated into a smooth 1 kHz stream: commands that exceed the arm's velocity, acceleration or jerk limits stop the motion with an error, and if no command arrives for 20 consecutive cycles (20 ms) the loop is stopped.
 
-In simulation, robosuite's operational-space controller turns each 20 Hz target pose into joint torques using the simulator's own dynamics model, so targets are tracked almost exactly. On the real arm the same absolute target poses would go to a Cartesian impedance controller in Franka's 1 kHz real-time loop.<!-- CHECK: libfranka 1 kHz loop and its behaviour when a command is missed. --> Its dynamics model is approximate, so targets are tracked less closely. The 20 Hz targets would be interpolated into a smooth 1 kHz stream, inside workspace and force limits.
+The impedance gains would be tuned on hardware, above all for the insertion, where a compliant arm can slide the nut onto the peg instead of jamming. Gains that are too stiff raise contact forces and can trip the arm's collision reflexes, which stop the motion with an error when estimated external forces or torques exceed configurable thresholds.
 
-The impedance gains would be tuned on hardware, above all for the insertion, where a compliant arm can slide the nut onto the peg instead of jamming. Gains that are too stiff can also trip the arm's collision reflexes, which stop it when contact forces exceed a threshold.<!-- CHECK: Franka collision thresholds and reflex stop behaviour. -->
-
-The gripper adds a further gap. The simulated gripper takes a new command at every step; the real Franka Hand is slower, and its grasp command typically runs to completion before the next is accepted.<!-- CHECK: Franka Hand speed and blocking grasp/move commands (libfranka / franka_ros). --> pi0's failed grasps often switch between open and closed (F3), so on hardware the gripper may not finish closing before the next open command. One fix is to change the gripper command only after the policy's output has persisted for several steps, tested first in simulation.
+The gripper adds a further gap. The simulated gripper takes a new command at every step; on the real Franka Hand, move and grasp are blocking commands that run until they finish or are stopped, so a new command waits for the previous one. pi0's failed grasps often switch between open and closed (F3), so on hardware a late open command could wait behind a grasp, or a grasp behind an open. One fix is to change the gripper command only after the policy's output has persisted for several steps, tested first in simulation.
 
 ### What should transfer
 
@@ -254,12 +238,12 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 
 [1] A. Mandlekar, D. Xu, J. Wong, S. Nasiriany, C. Wang, R. Kulkarni, L. Fei-Fei, S. Savarese, Y. Zhu, R. Martín-Martín. *What Matters in Learning from Offline Human Demonstrations for Robot Manipulation.* CoRL 2021. [arXiv:2108.03298](https://arxiv.org/abs/2108.03298).
 
-[2] K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, et al. *π0: A Vision-Language-Action Flow Model for General Robot Control.* [arXiv:2410.24164](https://arxiv.org/abs/2410.24164), 2024.
+[2] K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, et al. *π0: A Vision-Language-Action Flow Model for General Robot Control.* RSS 2025. [arXiv:2410.24164](https://arxiv.org/abs/2410.24164).
 
 [3] K. Black, M. Y. Galliker, S. Levine. *Real-Time Execution of Action Chunking Flow Policies.* NeurIPS 2025. [arXiv:2506.07339](https://arxiv.org/abs/2506.07339).
 
 [4] TRI LBM Team. *A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation.* [arXiv:2507.05331](https://arxiv.org/abs/2507.05331), 2025.
 
-[5] H. Kress-Gazit et al. *Robot Learning as an Empirical Science: Best Practices for Policy Evaluation.* [arXiv:2409.09491](https://arxiv.org/abs/2409.09491), 2024.
+[5] H. Kress-Gazit, K. Hashimoto, N. Kuppuswamy, P. Shah, P. Horgan, G. Richardson, S. Feng, B. Burchfiel. *Robot Learning as an Empirical Science: Best Practices for Policy Evaluation.* [arXiv:2409.09491](https://arxiv.org/abs/2409.09491), 2024.
 
-[6] X. Li et al. *Evaluating Real-World Robot Manipulation Policies in Simulation.* CoRL 2024. [arXiv:2405.05941](https://arxiv.org/abs/2405.05941).<!-- CHECK: first author name. -->
+[6] X. Li et al. *Evaluating Real-World Robot Manipulation Policies in Simulation.* CoRL 2024. [arXiv:2405.05941](https://arxiv.org/abs/2405.05941).
