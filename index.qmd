@@ -47,7 +47,7 @@ One training seed per policy, simulation only, intervals about ±10 points wide:
 
 - [Confirmed]{.badge-ev .confirmed} **Validation loss picked the worst checkpoint.** pi0's held-out loss doubled from 2k to 6k steps while success rose from 22 to 47 of 50 (paired, p = 4e-7). → [F1](#f1)
 - [Exploratory]{.badge-ev .exploratory} **The three action-chunking policies show no evidence of a difference in success.** pi0 + LoRA 43/50, ACT and DP absolute 47/50 each (paired tests, p ≥ 0.34). Their few failures sit at different stages. → [F3](#f3)
-- [Not significant]{.badge-ev .notsig} **Cutting pi0's flow steps from 10 to 1 shows no evidence of lower success.** Report set 43 vs 43 (6 vs 6 discordant, p = 1), selection set 47 vs 46. [Exploratory]{.badge-ev .exploratory} The same count hides a shift: grasp failures fall from 4 to 1, insertion failures rise from 1 to 5. → [F4](#f4)
+- [Not significant]{.badge-ev .notsig} **One flow step and merged LoRA cut pi0's latency per chunk from 181 to 38 ms, with no evidence of lower success.** Report set 43 vs 43 for 10 vs 1 steps (6 vs 6 discordant, p = 1), selection set 47 vs 46. [Exploratory]{.badge-ev .exploratory} The same count hides a shift: grasp failures fall from 4 to 1, insertion failures rise from 1 to 5. → [F4](#f4)
 
 ## Results
 
