@@ -447,6 +447,9 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   comparisons stay paired. Absolute times are for an RTX 4090, the GPU of the pi0 paper's Table I
   (JAX, 3 cameras; ours LeRobot PyTorch, 2 cameras), not for the CLAIX H100 that measured the
   ~194 ms during evaluation. The user's prediction is judged on the split and the relative savings.
+  User's prediction for the RTX 4090 (2026-12-09, pod running, before any timing): the split
+  stays about as predicted for the H100, prefix smaller than denoising at 10 steps (prefix about
+  20 % of the chunk).
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
