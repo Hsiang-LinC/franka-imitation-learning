@@ -389,6 +389,10 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   latency and, if feasible, quantization of the VLA, all judged by closed-loop success.
 - **Demoted:** the multi-budget data-efficiency sweep (D8) becomes optional (at most one extra
   low budget); a harder task is not pursued.
+- **OOD out of scope (user, 2026-12-09, #19):** the portfolio reports in-distribution success
+  only. An OOD evaluation would call for the next step too (augmented or recovery training to
+  raise OOD success), which is a separate project. #19 closes on the in-distribution analysis
+  (notebooks 05–07 and the project page). OOD and recovery stay as candidates in ROADMAP.
 - **Feasibility (measured 2026-12-06, job 6271866, `results/pi0_cpu_feasibility.json`):**
   `lerobot/pi0_base` and `pi05_base` load into the accepted container unchanged (all keys loaded)
   and run on CLAIX CPU. pi0 per 50-step chunk at batch 1: float32 4.23 s (8 threads) / 2.93 s
