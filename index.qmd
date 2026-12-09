@@ -229,10 +229,6 @@ The gripper adds a further gap. The simulated gripper takes a new command at eve
 
 ### What should transfer
 
-::: {.draft-note}
-Text agreed 2026-12-09. Expectations, not results.
-:::
-
 Methods transfer, numbers do not, and mechanisms need to be re-tested on hardware.
 
 | Result | On hardware | Why | How to test it |
