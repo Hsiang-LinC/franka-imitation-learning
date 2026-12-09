@@ -230,7 +230,7 @@ The gripper adds a further gap. The simulated gripper takes a new command at eve
 ### What should transfer
 
 ::: {.draft-note}
-Drafted by Claude from the user's answers; user to revise. Expectations, not results.
+Text agreed 2026-12-09. Expectations, not results.
 :::
 
 Methods transfer, numbers do not, and mechanisms need to be re-tested on hardware.
@@ -240,9 +240,9 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 | Evaluation protocol | Transfers. | It is a method, not a property of the simulator. | Apply the same rules to paired physical initial states (see Evaluation on hardware). |
 | F1: validation loss vs. success | The lesson transfers; the selected checkpoint does not. | Held-out loss measures how closely the policy imitates the demonstrations, not whether it completes the task. robomimic reports the same gap on Square [1]. | Select by rollouts again. Real rollouts are slow, so a cheaper selection signal becomes more valuable. |
 | Success rates | Do not transfer. | Physics, images and the controller all change. | — |
-| F2: absolute actions | The direction may transfer. | Absolute targets do not accumulate drift, but they rely on accurate camera-to-robot calibration. | Compare both action types on paired initial states. |
-| F3: grasp failures | Grasp may remain the weakest stage; the sub-types need re-checking. | In the same simulator the demonstrations and pi0's successful episodes lift the nut, so the physics permits the grasp. The failures point to the policy: pi0 touches the nut with both finger pads but does not lift it, often switching between open and closed. | Apply the same stage classifier to hardware episodes. |
-| F4: one flow step | The latency structure transfers; equal success may not. | The prefix runs once per chunk on any hardware. One Euler step returns roughly the mean action chunk. Noisier real images and demonstrations from several operators may make the actions more multi-modal, and there a mean action fails more often. | First in simulation: compare the spread of 10-step samples between task stages. Then compare 1 and 10 steps on hardware, and measure latency on the deployment GPU. |
+| F2: absolute actions | The direction may transfer. | Absolute targets do not accumulate drift, but they tie the policy to the camera placement used in training. | Compare both action types on paired initial states. |
+| F3: grasp failures | Grasp may remain the weakest stage; the sub-types need re-checking. The open/close switching may worsen with a slower gripper (see Control stack). | In the same simulator the demonstrations and pi0's successful episodes lift the nut, so the physics permits the grasp. The failures point to the policy: pi0 touches the nut with both finger pads but does not lift it, often switching between open and closed. | Score hardware episodes with the progress rubric (see Evaluation on hardware). |
+| F4: one flow step | The latency structure transfers; equal success may not. | The prefix runs once per chunk on any hardware. One Euler step returns roughly the mean action chunk. Noisier real images and demonstrations from several operators may make the actions more multi-modal, and there a mean action fails more often. | First in simulation: compare the spread of 10-step samples between task stages, and the success-versus-delay curves (see Timing). Then compare 1 and 10 steps on hardware, and measure latency on the deployment GPU. |
 
 ## Evidence and reproduction
 
