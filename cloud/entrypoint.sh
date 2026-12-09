@@ -28,7 +28,8 @@
 #   pi0latency  GPU pod (RTX 4090): Part A of the D16 latency card. Fetches this repo at FIL_REF,
 #          pi0_base at its pinned revision, the evaluated adapter (pi0abs-006000, SHA-256 checked
 #          against configs/square/phase3_pi0_eval_checkpoints.json) and the Square low_dim_v15.hdf5
-#          (env metadata only, pinned revision), then runs jobs/pi0_latency.py offline: eager,
+#          (env metadata only, pinned revision), installs gcc for torch.compile (the image has none)
+#          and checks compile on a tiny function, then runs jobs/pi0_latency.py offline: eager,
 #          LoRA merged, merged + torch.compile, each at 10/5/1 Euler steps. Writes latency.json.
 #
 # Environment (set in cloud/*.env.json):
@@ -777,6 +778,14 @@ pi0latency)
     monitor
     timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
         || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    # torch.compile needs a C compiler for Triton's launcher; the image purges gcc after its build
+    # (containers/lerobot-square/Dockerfile), so install it for this run and fail fast if compile
+    # still cannot build a tiny CUDA function.
+    { apt-get update -qq && apt-get install -y -qq --no-install-recommends gcc libc6-dev; } > "$OUT/apt_gcc.log" 2>&1 \
+        || { log "gcc install failed (see apt_gcc.log)"; exit 1; }
+    gcc --version | head -1 | tee "$OUT/gcc_version.txt"
+    timeout 600 python3 -c "import torch; f = torch.compile(lambda x: x * 2 + 1); print('compile smoke ok:', f(torch.ones(4, device='cuda')).tolist())" \
+        || { log "torch.compile smoke failed"; exit 1; }
     D=/root/fil/data
     mkdir -p "$D"
     # Repository source at FIL_REF (public repo): jobs/, src/ and configs/ come from one commit.

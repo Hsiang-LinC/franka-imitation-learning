@@ -278,7 +278,10 @@ unmerged, LoRA merged and merged + `torch.compile`, each at 10, 5 and 1 Euler st
 (`jobs/pi0_latency.py`: 20 observations, 10 warm-up and 200 timed calls, agreement check against
 the eager actions). The pod downloads the repository at `FIL_REF`, `lerobot/pi0_base` at its pinned
 revision, the adapter at the manifest commit (SHA-256 checked) and the raw Square
-`low_dim_v15.hdf5` (environment metadata only, SHA-256 checked), then runs offline. It writes
+`low_dim_v15.hdf5` (environment metadata only, SHA-256 checked). The image has no C compiler, which
+Triton needs for `torch.compile`, so the mode installs `gcc` and `libc6-dev` with apt and checks
+compile on a tiny function before it runs offline. The first run (pod jftwh8v7gh1e1x) lacked this
+step and recorded only eager and merged. It writes
 `latency.json`, `inputs.json` and `pi0_latency.log` to the report repo. The watchdog allows 60 min.
 
 ```bash
