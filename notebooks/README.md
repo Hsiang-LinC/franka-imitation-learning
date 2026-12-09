@@ -27,7 +27,7 @@ Numbered in reading order; one purpose per notebook.
 | 04_policy_architectures | A | LeRobot 0.7.0 ACT/DP config defaults + #14 settings (no data) → vector diagrams of data flow, tensor shapes and execution windows |
 | 05_phase2_results | A | `results/square_phase2_episodes.csv` (`jobs/collect_phase2.py`) → ACT/DP seed-0 selection, seed-1 report, D15 paired test and power, failure stages and delta→abs failure moves, DDIM, pairing with BC-RNN |
 | 06_pi0_results | A | `results/square_phase3_episodes.csv`, `results/pi0_lora_losses.csv` (`jobs/collect_phase3.py`), `results/square_grasp_anatomy.csv` (`jobs/grasp_anatomy.py`) → pi0 LoRA selection vs held-out loss, seed-1 report next to phase 2, failure stages, 2k→6k transitions, grasp-failure anatomy |
-| 07_pi0_latency | A | `results/pi0_latency_rtx4090{,_compile_run,_agreement}.json` (`jobs/pi0_latency.py`, RunPod mode `pi0latency`) → Table 1, latency vs Euler steps, prefix/step split, agreement rule, host effect, Figure 3 chunk timeline |
+| 07_pi0_latency | A | `results/pi0_latency_rtx4090{,_compile_run,_agreement}.json` (`jobs/pi0_latency.py`, RunPod mode `pi0latency`), Euler-step rows of `results/square_phase3_episodes.csv` (`jobs/collect_phase3.py`) → Table 1, latency vs Euler steps, prefix/step split, agreement rule, host effect, Figure 3 chunk timeline |
 | Minimal diffusion policy (paused, D9) | B | Low-dim Lift data → own DP, compared with upstream |
 | Minimal action chunking (ACT-style, paused) | B | Same data → own chunking policy, compared with upstream |
 | Later: method comparison, sweeps | A | Frozen evaluator results → figures |

@@ -1,18 +1,18 @@
 """Collect the phase-3 pi0 + LoRA Square evaluations and training losses into small result files.
 
 Inputs
-  EVAL_ROOT/seed{S}/pi0abs-<step>/<block>/eval.json   written by jobs/eval_square_policy.py
-      (group pi0abs); stage and cause tags come from the frozen classifier inside the evaluator
+  EVAL_ROOT/seed{S}/pi0abs-<step>[-eulerN]/<block>/eval.json   written by jobs/eval_square_policy.py
+      (group pi0abs; -eulerN runs use N Euler steps instead of the default 10, FLOW=N, D16); stage and cause tags come from the frozen classifier inside the evaluator
       (configs/square/failure_thresholds.json, the #33 version also used for the phase-2 v3 labels).
   configs/square/phase3_pi0_eval_checkpoints.json      Hub commit and adapter sha256 per checkpoint.
   results/square_phase2_episodes.csv                   initial-state hashes of the other arms.
   --trackio-db   Trackio SQLite of the training run (optional; writes the loss curve).
 
 Outputs
-  results/square_phase3_episodes.csv  one row per (seed, checkpoint, episode), phase-2 columns.
+  results/square_phase3_episodes.csv  one row per (seed, checkpoint, sampler, episode), phase-2 columns.
   results/pi0_lora_losses.csv         step, train_loss, eval_loss (held-out demos, every 500 steps).
 
-Checks: 50 episodes per checkpoint, commit and adapter hash match the config, horizon 400 and 8
+Checks: 50 episodes per checkpoint and sampler, commit and adapter hash match the config, horizon 400 and 8
 executed steps, and episode i of a seed starts from the same initial state as every phase-2 arm.
 
 Rebuild (CLAIX, repo root, any Python 3; reads $HPCWORK):
@@ -51,7 +51,7 @@ def episode_rows(root):
         for e in rep["episodes"]:
             rows.append({"seed": s["seed"], "arm": "pi0-abs", "method": "pi0+LoRA",
                          "inputs": "rgb+proprio", "action_mode": "absolute", "chunk_size": 50,
-                         "step": int(ck["name"].split("-")[1]), "sampler": "Euler 10",
+                         "step": int(ck["name"].split("-")[1]), "sampler": s["sampler"] or "Euler 10",
                          "checkpoint": ck["name"], "hub_commit": ck["commit"][:8],
                          "episode": e["episode"], "success": int(e["success"]),
                          "steps": e["steps"], "seconds": e["seconds"],
@@ -61,11 +61,11 @@ def episode_rows(root):
 
 
 def check(rows):
-    per_ck = Counter((r["seed"], r["checkpoint"]) for r in rows)
+    per_ck = Counter((r["seed"], r["checkpoint"], r["sampler"]) for r in rows)
     assert set(per_ck.values()) == {N_EPISODES}, per_ck
-    for (seed, ck) in per_ck:
-        eps = sorted(r["episode"] for r in rows if (r["seed"], r["checkpoint"]) == (seed, ck))
-        assert eps == list(range(N_EPISODES)), (seed, ck)
+    for key in per_ck:
+        eps = sorted(r["episode"] for r in rows if (r["seed"], r["checkpoint"], r["sampler"]) == key)
+        assert eps == list(range(N_EPISODES)), key
     with PHASE2.open() as fh:
         ref = {(int(r["seed"]), int(r["episode"])): r["init_sha1"] for r in csv.DictReader(fh)}
     bad = [(r["seed"], r["checkpoint"], r["episode"]) for r in rows
@@ -106,12 +106,12 @@ def main():
     p.add_argument("--losses", type=Path, default=REPO / "results/pi0_lora_losses.csv")
     a = p.parse_args()
 
-    rows = sorted(episode_rows(a.eval_root), key=lambda r: (r["seed"], r["step"], r["episode"]))
+    rows = sorted(episode_rows(a.eval_root), key=lambda r: (r["seed"], r["step"], -int(r["sampler"].split()[1]), r["episode"]))
     per_ck = check(rows)
     write(a.out, rows, COLUMNS)
-    for (seed, ck), n in sorted(per_ck.items()):
-        k = sum(r["success"] for r in rows if (r["seed"], r["checkpoint"]) == (seed, ck))
-        print(f"  seed {seed}  {ck}  {k:2d}/{n}")
+    for key, n in per_ck.items():
+        k = sum(r["success"] for r in rows if (r["seed"], r["checkpoint"], r["sampler"]) == key)
+        print(f"  seed {key[0]}  {key[1]}  {key[2]:8s}  {k:2d}/{n}")
     if a.trackio_db:
         run, losses = loss_rows(a.trackio_db)
         print("trackio run", run)

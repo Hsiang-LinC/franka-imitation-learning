@@ -303,6 +303,10 @@ seed), evaluated on CLAIX in the accepted image `c15771e7…` with the phase-2 e
 - Grasp anatomy (exploratory, `jobs/grasp_anatomy.py`): from 3k on the end effector closes at
   the handle as in the demos. The largest pi0 sub-type is "both pads on the nut, never lifted"
   (17 of 35), with repeated open/close switching.
+- Flow steps and latency (D16, `notebooks/07_pi0_latency.ipynb`): 1 Euler step selected on seed 0
+  (46/50, 5 steps 47/50, 10 steps 47/50). Report 43 vs 43 for 1 vs 10 steps (6 vs 6 discordant,
+  p = 1). On an RTX 4090 a chunk takes 181 ms eager at 10 steps and 38 ms with merged LoRA at
+  1 step. `torch.compile` changes the actions beyond the 0.05 tolerance and is dropped.
 - GPU smoke (Slurm 6314366, one H100): GPU and CPU actions agree (max |Δ| 0.028 < 0.05 over the
   8 executed steps). First look, not a latency result: median 194 ms per chunk, eager, LoRA
   unmerged, peak 10.2 GiB.
