@@ -34,7 +34,7 @@ format:
     theme: cosmo
     css: site/styles.css
     toc: true
-    toc-location: right
+    toc-location: left
     code-fold: true
     code-summary: "Code"
     notebook-links: global
