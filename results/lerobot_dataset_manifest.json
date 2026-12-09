@@ -2,7 +2,7 @@
  "repo_id": "Hsiang-Lin/square-ph-image84",
  "repo_type": "dataset",
  "private": true,
- "license": "mit (source robomimic/robomimic_datasets is MIT)",
+ "license": "unresolved, kept private (robomimic states no dataset license; its MIT license covers the code. Source check 2026-12-09, #20)",
  "format": "LeRobotDataset v3.0 (LeRobot 0.7.0), images as PNG (lossless)",
  "revisions": {
   "main": {
