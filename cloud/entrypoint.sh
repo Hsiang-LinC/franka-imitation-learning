@@ -757,7 +757,11 @@ pi0timing)
     # backward pass runs through the prefix. Later --peft flags override the args file.
     EXPERT_LORA='--peft.target_modules=.*\.gemma_expert\.model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)'
     EXPERT_FULL='--peft.full_training_modules=[state_proj,action_in_proj,action_out_proj,action_time_mlp_in,action_time_mlp_out]'
-    declare -A EXTRA=([base]="" [A]="--accelerator.mixed_precision=bf16"
+    # The args file now sets bf16 autocast and empty_cameras=0, so every variant sets both
+    # explicitly: base = no autocast with the empty third camera slot (as in a3f2ea7, which the
+    # #22 timing pods used), A adds bf16, AB also drops the slot.
+    declare -A EXTRA=([base]="--accelerator.mixed_precision=no --policy.empty_cameras=1"
+                      [A]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=1"
                       [AB]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=0"
                       [ABE]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=0 $EXPERT_LORA $EXPERT_FULL")
     NAMES=()

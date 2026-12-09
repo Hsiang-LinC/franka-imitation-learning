@@ -17,7 +17,7 @@ for c in json.load(open(sys.argv[1]))["checkpoints"]:
         print(c["name"], c["repo"], c["commit"], c["folder"], sep="\t")
 PY
     dest="$ROOT/$name"
-    if compgen -G "$dest/$folder/*model.safetensors" >/dev/null && "$(cat "$dest/COMMIT" 2>/dev/null)" == "$commit" ]]; then
+    if compgen -G "$dest/$folder/*model.safetensors" >/dev/null && [[ "$(cat "$dest/COMMIT" 2>/dev/null)" == "$commit" ]]; then
         echo "$name: present"; continue
     fi
     hf download "$repo" --revision "$commit" --include "$folder/*" --local-dir "$dest" </dev/null >/dev/null
