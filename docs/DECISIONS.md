@@ -470,6 +470,17 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   `latency.json` was written (log in the report repo, `runpod/pi0latency-72842js226gs1c/`).
   The timings stand. Whether compile keeps the actions within 0.05 is open. Fixed in
   `jobs/pi0_latency.py` (clone each output). Cost about 0.26 USD (16 min).
+  **Agreement rerun (2026-12-09, pod 9uu8cdhkgjhgdx, commit 992a08b, #22):**
+  `results/pi0_latency_rtx4090_agreement.json` (sha256 cfe8f71b...a17e33ee). Merged + compile is
+  **dropped** under the agreed rule: max |delta| vs eager 0.065 / 0.074 / 0.057 at 10 / 5 / 1 steps
+  (limit 0.05). Merged is kept again with the same deviations as the first pod (0.036 / 0.037 /
+  0.044). For scale, 5 vs 10 Euler steps differ by 0.13. This host (AMD EPYC 75F3) ran eager and
+  merged about 2x slower than the Ryzen 9 7950X hosts of the first two pods, with mean GPU use
+  12 % vs 20-25 %, so those timings are host-bound and not used. Its compiled timings (44.2 /
+  36.2 / 30.1 ms) are within 8 % of the second pod: CUDA graphs remove most per-kernel CPU work.
+  Reported timings: eager and merged from the first two pods, compile from the second pod, marked
+  as changing the actions beyond the tolerance. Cost about 0.41 USD (25 min). Part A spend in
+  total about 0.75 USD.
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
