@@ -252,11 +252,7 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 - **Pinned environment**: robosuite 1.5.1, MuJoCo 3.2.7, robomimic 0.5, LeRobot 0.7.0, one container image by digest.
 - **Reproduce one number**: one command runs the evaluator on a pinned checkpoint and checks the initial-state hashes.
 
-**How this was built.** The experiment design, decisions, predictions and analysis are mine. Code and figures were written with Claude Code, and every decision is recorded in the issue tracker before its result.
-
-::: {.draft-note}
-User to confirm the wording of “How this was built”.
-:::
+**How this was built.** The experiment design, decisions and analysis are mine; Claude Code assisted with the code, figures and writing.
 
 ### References {.unnumbered}
 
