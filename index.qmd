@@ -135,7 +135,7 @@ With the same weights and no retraining, two inference settings cut pi0's latenc
 - **LoRA merged into the base weights.** This changes the actions by at most 0.044, within the agreed tolerance of 0.05.
 
 ::: {.draft-note}
-Temporary table, to be replaced by an embed from notebook 07 (built from `results/pi0_latency_rtx4090*.json`). Still to write: the failure-shift caveat and next steps.
+Temporary table, to be replaced by an embed from notebook 07 (built from `results/pi0_latency_rtx4090*.json`). Still to write: next steps.
 :::
 
 | Euler steps | Success, selection / report | Eager | LoRA merged | Merged + compile |
@@ -153,7 +153,12 @@ Temporary table, to be replaced by an embed from notebook 07 (built from `result
 - **Compilation cut the cost per step to about 1.5 ms**, so the prefix became the larger part. It also moved the actions beyond the tolerance, so it is not part of the claim above.
 - **Eager timing depends on the host CPU.** On a slower host CPU, eager latency doubled while compiled latency rose by 8–10 %. Mean GPU use stayed at 12–25 %. This points to the eager policy spending much of its time launching GPU kernels one at a time, which compilation largely removes.
 
-A possible reading of the grasp-to-insertion shift: the stages differ in how multi-modal the demonstrated actions are, and one Euler step returns their mean. This is a candidate way to cut latency without retraining.
+[Exploratory]{.badge-ev .exploratory} **The same count hides a shift.** On the report set, 12 of 50 episodes changed outcome: 6 succeeded only with ten steps and 6 only with one. Only one initial state failed under both settings.
+
+- **Report set:** grasp failures fell from 4 to 1, and insertion failures rose from 1 to 5.
+- **Both sets (100 initial states):** grasp failures fell from 6 to 3, and insertion failures rose from 1 to 6.
+
+One possible reading: one Euler step returns roughly the conditional mean action. This may smooth out the open/close switching seen in failed grasps (F3), but lose precision during insertion, where the demonstrated actions may vary more. This reading was formed after looking at the data and needs fresh initial states to confirm.
 
 ::: {.pp-placeholder}
 Figure 3 · Chunk timeline on one 20 Hz axis, two rows. Synchronous (as evaluated): 50 actions predicted, 8 executed, then a pause of d steps for inference. Asynchronous (Sim-to-real, Timing): the arm keeps executing the old chunk during inference, and the new chunk skips its first d actions. Latency split per setting (after the latency results)
