@@ -10,7 +10,7 @@ phases below define the order. Live status:
 |---|---|---|
 | 1 · BC-RNN baseline | M0 compute #2; M3 env/replay #8–9; M4 data #10–11; M5 BC-RNN #12 (state), #13 (vision, optional); report #15 | Own checkpoint reloads into the matching simulator; closed-loop success counts and success/failure videos with recorded settings |
 | 2 · ACT vs Diffusion Policy | M6 frozen benchmark #14; M7 data #16, ACT #17, Diffusion #21 | Both methods evaluated on Square with the same RGB + proprioception inputs (D7), data, executed horizon and held-out resets; DP checked against its paper's Square result; ACT sweep reported (D13) |
-| 3 · Improvements + portfolio | M8 ablations #18, analysis #19; pretrained VLA PEFT #22 (D8); M9 portfolio #20 | Data-budget sweep that includes a PEFT-fine-tuned pretrained VLA, execution-horizon sweep, both with uncertainty; failure analysis, reproducible report and videos |
+| 3 · Improvements + portfolio | M8 ablations #18, analysis #19; pretrained VLA PEFT #22 (D16); M9 portfolio #20 | pi0 + LoRA on the frozen evaluator next to ACT and DP, inference latency and flow steps judged by closed-loop success (D16); failure analysis, project page and clips. The demonstration-budget sweep is optional (D16) |
 
 Phase-3 candidates, to be decided after phase 2: OOD evaluation (initial poses outside the demo range, visual perturbation, mid-episode pushes for recovery; no new demos needed), RL fine-tuning of Diffusion Policy with robosuite's shaped reward (DPPO-style), robomimic Square mh (300 demos from 6 operators of three quality tiers; quality vs quantity with the built-in filter keys; whether its demos contain recoveries is unverified). Absolute vs delta actions for DP was tested in phase 2 (D15).
 
@@ -59,9 +59,14 @@ Rough schedule: steps 2–5 about one week; 6–8 about two; 9 about two; 10 two
    (docs/BASELINE.md, `notebooks/05_phase2_results.ipynb`); DP paper check passed (DP absolute 84–98% contains the
    paper's 0.92). Issues #14, #16, #17, #21, #29 closed 2026-12-05; checkpoints on the Hub with
    model cards.
-10. Pretrained VLA vs from scratch on Square across demonstration budgets (D8 arms),
-    with inference latency; execution-horizon sweep.
-11. Project page and README (D12).
+10. pi0 + LoRA on the full 180-demo split (D16). Done: checkpoint selected by rollouts
+    (pi0abs-006000, seed-1 report 43/50, `notebooks/06_pi0_results.ipynb`); 1 vs 10 Euler steps
+    43 vs 43; latency on an RTX 4090, 181 → 38 ms with merged LoRA and one step
+    (`notebooks/07_pi0_latency.ipynb`). Evidence in #22. Open: Part B per-episode rows and the
+    pi0 headline clip (CLAIX), adapter model card.
+11. Project page (`index.qmd`, Quarto, D12): text agreed and source-checked; GitHub Pages
+    publication and public Hub repos need the user's approval (#20).
+    Optional: execution-horizon sweep, one extra low demonstration budget (#18).
 
 Track B (D5) is paused until after phase 2. Layout added only as steps need it:
 `containers/`, `pyproject.toml` + `src/franka_il/` (conversion, rollout adapter),
