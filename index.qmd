@@ -134,16 +134,7 @@ With the same weights and no retraining, two inference settings cut pi0's latenc
 - **Fewer flow steps.** One Euler step instead of ten showed no evidence of lower success (43 vs 43 of 50 on the report set).
 - **LoRA merged into the base weights.** This changes the actions by at most 0.044, within the agreed tolerance of 0.05.
 
-::: {.draft-note}
-Temporary table, to be replaced by an embed from notebook 07 (built from `results/pi0_latency_rtx4090*.json`).
-:::
-
-| Euler steps | Success, selection / report | Eager | LoRA merged | Merged + compile |
-|---|---|---|---|---|
-| 10 | 47 / 43 | 181 ms · d = 3 | 105 ms · d = 2 | 41 ms · d = 0 |
-| 5 | 47 / — | 113 ms · d = 2 | 68 ms · d = 1 | 33 ms · d = 0 |
-| 1 | 46 / 43 | 59 ms · d = 1 | **38 ms · d = 0** | 27 ms · d = 0 |
-| Actions vs eager (max abs) | | reference | ≤ 0.044, kept | ≤ 0.074, **not kept** |
+{{< embed notebooks/07_pi0_latency.ipynb#latency-table >}}
 
 *Table 1. pi0 inference latency per 50-action chunk.* One RTX 4090, batch 1, median of 200 calls. d is the inference delay in 20 Hz control steps, d = floor(latency / 50 ms). Success is out of 50 and was measured with the unmerged policy. A level is kept only if its actions stay within 0.05 of eager over the 8 executed steps. Compiled timings use `max-autotune`.
 
@@ -152,6 +143,10 @@ Temporary table, to be replaced by an embed from notebook 07 (built from `result
 - **Merging LoRA saved 42 % at 10 steps.** The prediction recorded before the run was 10 %. Unmerged, each of the 252 adapted layers runs extra low-rank matrix products, and the action expert repeats them at every Euler step. Merging is a standard step when deploying a LoRA model. Here it cut the cost per step from 13.6 to about 7.4 ms.
 - **Compilation cut the cost per step to about 1.5 ms**, so the prefix became the larger part. It also moved the actions beyond the tolerance, so it is not part of the claim above.
 - **Eager timing depends on the host CPU.** On a slower host CPU, eager latency doubled while compiled latency rose by 8–10 %. Mean GPU use stayed at 12–25 %. This points to the eager policy spending much of its time launching GPU kernels one at a time, which compilation largely removes.
+
+{{< embed notebooks/07_pi0_latency.ipynb#latency-steps >}}
+
+*Figure 2. Latency per chunk against the number of Euler steps.* Points are medians of 200 calls on one RTX 4090. Lines are fits of a fixed part plus a cost per Euler step. The dashed level changed the actions beyond the tolerance.
 
 [Exploratory]{.badge-ev .exploratory} **The same count hides a shift.** On the report set, 12 of 50 episodes changed outcome: 6 succeeded only with ten steps and 6 only with one. Only one initial state failed under both settings.
 
@@ -165,9 +160,9 @@ One possible reading: one Euler step returns roughly the conditional mean action
 - **Ten steps at almost no extra cost.** Compiled, ten Euler steps take 41 ms and one step takes 27 ms, so the ten-step behaviour costs only 14 ms more. Compilation changed the actions beyond the tolerance, so a closed-loop run must first show that the compiled policy keeps its success.
 - **Different step counts per stage.** The shift above suggests one step during the grasp and ten during insertion. A first test needs no rollouts: compare the spread of ten-step samples between stages. If insertion shows the larger spread, the next test switches the step count at run time from the gripper state, on fresh initial states.
 
-::: {.pp-placeholder}
-Figure 3 · Chunk timeline on one 20 Hz axis, two rows. Synchronous (as evaluated): 50 actions predicted, 8 executed, then a pause of d steps for inference. Asynchronous (Sim-to-real, Timing): the arm keeps executing the old chunk during inference, and the new chunk skips its first d actions. Latency split per setting (after the latency results)
-:::
+{{< embed notebooks/07_pi0_latency.ipynb#chunk-timeline >}}
+
+*Figure 3. Chunk timeline at 20 Hz for the evaluated setting (eager, 10 Euler steps, 181 ms).* Each box is one executed action, numbered by its index in the chunk. Synchronous (as evaluated): after 8 actions the arm holds its last target until the next chunk arrives. Asynchronous (see Sim-to-real, Timing): the next chunk is computed while the arm moves, and its first 4 actions belong to ticks that have already passed. With the merged policy at one Euler step (38 ms), inference is shorter than one control step.
 
 ## Question and setup
 
@@ -192,7 +187,7 @@ The chunked policies all execute 8 actions (0.4 s) before predicting again.
 ![](site/figures/pi0_lora.png){fig-alt="pi0 + LoRA as trained here. Two cameras and the task prompt form the prefix, computed once per chunk. The action expert reads it through the KV cache and runs N Euler steps to produce 50 actions, of which 8 are executed. Blue parts are trained in full. Hatched parts are frozen with LoRA r = 32."}
 :::
 
-*Figure 2. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8 (the pi0 paper executes 16 on its 20 Hz Franka setup). Layout after Black et al. 2024, Fig. 3 [2].
+*Figure 4. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8 (the pi0 paper executes 16 on its 20 Hz Franka setup). Layout after Black et al. 2024, Fig. 3 [2].
 
 ## Limitations
 
@@ -257,7 +252,7 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 
 ## Evidence and reproduction
 
-- **Analysis notebooks**, committed with their outputs: phase-1 BC-RNN ([02](notebooks/02_bc_rnn_baseline.ipynb)), ACT and Diffusion Policy ([05](notebooks/05_phase2_results.ipynb)), pi0 ([06](notebooks/06_pi0_results.ipynb)), latency (07, to be written).
+- **Analysis notebooks**, committed with their outputs: phase-1 BC-RNN ([02](notebooks/02_bc_rnn_baseline.ipynb)), ACT and Diffusion Policy ([05](notebooks/05_phase2_results.ipynb)), pi0 ([06](notebooks/06_pi0_results.ipynb)), latency ([07](notebooks/07_pi0_latency.ipynb)).
 - **Issue tracker**: every design card, prediction and run record, written before results.
 - **Model cards** on the Hugging Face Hub for the ACT and Diffusion Policy checkpoints, with commits and settings. The pi0 adapter card is still to be written.
 - **Pinned environment**: robosuite 1.5.1, MuJoCo 3.2.7, robomimic 0.5, LeRobot 0.7.0, one container image by digest.
