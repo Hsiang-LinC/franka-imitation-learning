@@ -218,14 +218,14 @@ Before training, the camera poses would be fixed and the run-time images checked
 ### Control stack
 
 ::: {.draft-note}
-Redrafted 2026-12-08 with the user's choice to add contact limits and the gripper; user to review.
+Text agreed 2026-12-09. Pending source-check before publishing (see CHECK comments in the source).
 :::
 
 In simulation, robosuite's operational-space controller turns each 20 Hz target pose into joint torques using the simulator's own dynamics model, so targets are tracked almost exactly. On the real arm the same absolute target poses would go to a Cartesian impedance controller in Franka's 1 kHz real-time loop.<!-- CHECK: libfranka 1 kHz loop and its behaviour when a command is missed. --> Its dynamics model is approximate, so targets are tracked less closely. The 20 Hz targets would be interpolated into a smooth 1 kHz stream, inside workspace and force limits.
 
 The impedance gains would be tuned on hardware, above all for the insertion, where a compliant arm can slide the nut onto the peg instead of jamming. Gains that are too stiff can also trip the arm's collision reflexes, which stop it when contact forces exceed a threshold.<!-- CHECK: Franka collision thresholds and reflex stop behaviour. -->
 
-The gripper differs most. The simulated gripper takes a new command at every step; the real Franka Hand is slower, and its grasp command typically runs to completion before the next is accepted.<!-- CHECK: Franka Hand speed and blocking grasp/move commands (libfranka / franka_ros). --> pi0's failed grasps often switch between open and closed (F3), so on hardware the gripper may not finish closing before the next open command. One fix is to change the gripper command only after the policy's output has persisted for several steps, tested first in simulation.
+The gripper adds a further gap. The simulated gripper takes a new command at every step; the real Franka Hand is slower, and its grasp command typically runs to completion before the next is accepted.<!-- CHECK: Franka Hand speed and blocking grasp/move commands (libfranka / franka_ros). --> pi0's failed grasps often switch between open and closed (F3), so on hardware the gripper may not finish closing before the next open command. One fix is to change the gripper command only after the policy's output has persisted for several steps, tested first in simulation.
 
 ### What should transfer
 
