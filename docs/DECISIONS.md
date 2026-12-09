@@ -453,6 +453,15 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   User's prediction for the RTX 4090 (2026-12-09, pod running, before any timing): the split
   stays about as predicted for the H100, prefix smaller than denoising at 10 steps (prefix about
   20 % of the chunk).
+  **Part A outcome (2026-12-09, pod jftwh8v7gh1e1x, commit 96956a8, #22):** RTX 4090, torch
+  2.11 + cu128, batch 1, medians of 200 calls (`results/pi0_latency_rtx4090.json`, sha256
+  e3b67d79...f4be5d). Eager 10/5/1 steps: 180.8 / 113.1 / 58.7 ms. Line fit: prefix and overhead
+  45.2 ms, 13.57 ms per Euler step (max residual 0.09 ms). Merged (252 LoRA layers): 104.9 / 68.0 /
+  38.3 ms, kept (max |delta| 0.036 / 0.037 / 0.044 < 0.05). Merged + compile: not measured, the
+  image has no C compiler for Triton (`compile_error` in the JSON). Pre- and postprocessing below
+  0.2 ms. Peak memory 10.4 GiB. Cost about 0.08 USD (10 min). Prediction: prefix smaller than
+  denoising supported (45 vs 136 ms, prefix 25 % of the 10-step chunk vs about 20 % predicted).
+  Merge saves 42 % at 10 steps, not the predicted 10 %. Compile untested.
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the

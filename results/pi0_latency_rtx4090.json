@@ -1,0 +1,145 @@
+{
+ "checkpoint": "/root/fil/data/ckpt/checkpoints/006000/pretrained_model",
+ "protocol": {
+  "observations": 20,
+  "warmup": 10,
+  "timed": 200,
+  "steps": [
+   10,
+   5,
+   1
+  ],
+  "tolerance": 0.05,
+  "executed": 8,
+  "batch": 1
+ },
+ "cuda": {
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8"
+ },
+ "load_s": 74.8,
+ "dtype_census": {
+  "bfloat16": {
+   "other": 526647296,
+   "language_model": 2508455936,
+   "gemma_expert": 574750720
+  },
+  "float32": {
+   "vision_tower": 824884704,
+   "multi_modal_projector": 4722688,
+   "language_model": 39299072,
+   "gemma_expert": 13898752,
+   "other": 6496320
+  }
+ },
+ "pre_ms": {
+  "n": 19,
+  "median": 0.18,
+  "p95": 0.22,
+  "p99": 0.3,
+  "min": 0.17,
+  "max": 0.32
+ },
+ "post_ms": {
+  "n": 19,
+  "median": 0.02,
+  "p95": 0.03,
+  "p99": 0.04,
+  "min": 0.02,
+  "max": 0.04
+ },
+ "merged_layers": 252,
+ "compile_error": "InductorError: LoweringException: RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.\n  target: aten.convolution.default\n  args[0]: TensorBox(StorageBox(\n    ComputedBuffer(name='buf0', layout=FixedLayout('cuda:0', torch.bfloat16, size=[2, 3, 224, 224], stride=[150528, 50176, 224, 1]), data=Pointwise(\n      'cuda',\n      torch.bfloat16,\n      def inner_fn(index):\n          i0, i1, i2, i3 = index\n          tmp0 = ops.index_expr(i0, t",
+ "peak_mem_gib": 10.41,
+ "levels": {
+  "eager": {
+   "10": {
+    "ms": {
+     "n": 200,
+     "median": 180.82,
+     "p95": 182.59,
+     "p99": 185.21,
+     "min": 179.68,
+     "max": 187.21
+    },
+    "first_pass_s": 3.8,
+    "max_abs_vs_eager": 0.0
+   },
+   "5": {
+    "ms": {
+     "n": 200,
+     "median": 113.1,
+     "p95": 115.12,
+     "p99": 116.45,
+     "min": 112.2,
+     "max": 118.32
+    },
+    "first_pass_s": 2.3,
+    "max_abs_vs_eager": 0.0
+   },
+   "1": {
+    "ms": {
+     "n": 200,
+     "median": 58.68,
+     "p95": 59.56,
+     "p99": 60.12,
+     "min": 58.45,
+     "max": 60.57
+    },
+    "first_pass_s": 1.2,
+    "max_abs_vs_eager": 0.0
+   },
+   "kept": true
+  },
+  "merged": {
+   "10": {
+    "ms": {
+     "n": 200,
+     "median": 104.87,
+     "p95": 105.55,
+     "p99": 106.56,
+     "min": 104.09,
+     "max": 111.47
+    },
+    "first_pass_s": 2.1,
+    "max_abs_vs_eager": 0.036
+   },
+   "5": {
+    "ms": {
+     "n": 200,
+     "median": 67.95,
+     "p95": 69.13,
+     "p99": 69.56,
+     "min": 67.54,
+     "max": 72.29
+    },
+    "first_pass_s": 1.4,
+    "max_abs_vs_eager": 0.0374
+   },
+   "1": {
+    "ms": {
+     "n": 200,
+     "median": 38.29,
+     "p95": 38.66,
+     "p99": 39.03,
+     "min": 38.18,
+     "max": 40.35
+    },
+    "first_pass_s": 0.8,
+    "max_abs_vs_eager": 0.0437
+   },
+   "kept": true
+  }
+ },
+ "steps_vs_10": {
+  "10": 0.0,
+  "5": 0.1312,
+  "1": 0.5566
+ },
+ "split_estimate_ms": {
+  "prefix_and_overhead": 45.2,
+  "per_euler_step": 13.57,
+  "max_residual": 0.09
+ }
+}
