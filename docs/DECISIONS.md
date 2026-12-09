@@ -210,6 +210,9 @@ Hosting (agreed 2026-12-07, replaces the tentative Hugging Face Space preference
 Quarto renders the committed, executed notebooks to GitHub Pages, linked from the README. A
 Space would end up static because pi0 inference needs a GPU, and every Space upload needs a
 separate approval.
+Deployment (user, 2026-12-09): `.github/workflows/pages.yml` renders the site on every push to
+`main` that touches it and deploys with GitHub Actions (Pages source: Actions). Pull requests
+only render. URL: https://hsiang-linc.github.io/franka-imitation-learning/
 
 Narrative (agreed 2026-12-07, #22): the page is organized around the evaluation process and
 its rigor, not around methods or the VLA. The method progression (BC-RNN, ACT, DP, pi0) is the

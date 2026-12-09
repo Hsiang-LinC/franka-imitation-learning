@@ -1,0 +1,68 @@
+# Render the project page with Quarto and publish it to GitHub Pages (DECISIONS D12).
+# Notebooks are committed with their outputs and _quarto.yml disables execution, so the build
+# needs no simulator or GPU. Pull requests only render (a check). Pushes to main render and
+# deploy. Pages source: GitHub Actions (repository settings).
+name: pages
+
+on:
+  pull_request:
+    paths:
+      - index.qmd
+      - _quarto.yml
+      - site/**
+      - notebooks/*.ipynb
+      - docs/figures/**
+      - docs/media/**
+      - .github/workflows/pages.yml
+  push:
+    branches: [main]
+    paths:
+      - index.qmd
+      - _quarto.yml
+      - site/**
+      - notebooks/*.ipynb
+      - docs/figures/**
+      - docs/media/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Jupyter for reading the notebooks (no execution)
+        run: python -m pip install --quiet jupyter
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+      - name: Render
+        run: quarto render
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5
