@@ -172,7 +172,7 @@ stop_trackio_sync() {
 
 final_trackio_sync() {
     # Last snapshot and sync; records the bucket path and snapshot checksums for the report.
-    [[ "$FIL_MODE" =~ ^(act|dp)$ && -n "${TRACKIO_DEST:-}" ]] || return 0
+    [[ "$FIL_MODE" =~ ^(act|dp|pi0train)$ && -n "${TRACKIO_DEST:-}" ]] || return 0
     stop_trackio_sync
     local status=synced
     sync_trackio || { status=failed; log "final trackio sync failed (see trackio_sync.log)"; }
@@ -686,8 +686,9 @@ pi0train)
     # after save_checkpoint returns).
     upload_ready() {
         local last step
-        last=$(readlink -f "$CKPTS/last" 2>/dev/null) || return 0
-        [[ -n "$last" ]] || return 0
+        # -e: the link target must exist (-f succeeds while the first save is still in progress).
+        last=$(readlink -e "$CKPTS/last" 2>/dev/null) || return 0
+        [[ "$(basename "$last")" =~ ^[0-9]+$ ]] || return 0
         for dir in "$CKPTS"/[0-9]*; do
             [[ -d "$dir" ]] || continue
             step=$(basename "$dir")
