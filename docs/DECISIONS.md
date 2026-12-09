@@ -242,6 +242,9 @@ section's draft-note points to them. Remove a comment only after reading the sou
 comment may remain when the page is published. The forward-looking sim-to-real section is written
 impersonally ("the first measurement is ..."), not "I would".
 
+Writing style (agreed 2026-12-09, #22): short sentences, no semicolons joining sentences, and
+lists set as bullets rather than run into a paragraph.
+
 ## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
 
 The project shows a working progression BC-RNN → ACT → Diffusion Policy → VLA on one task and

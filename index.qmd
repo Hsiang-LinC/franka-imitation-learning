@@ -81,7 +81,7 @@ Every success rate on this page comes from one frozen evaluator, and every compa
 
 - [Confirmed]{.badge-ev .confirmed} the rule or test was recorded before the run, and p < 0.05.
 - [Not significant]{.badge-ev .notsig} the test was recorded before the run, and p ≥ 0.05.
-- [Exploratory]{.badge-ev .exploratory} found after looking at the data; it needs fresh initial states to confirm.
+- [Exploratory]{.badge-ev .exploratory} found after looking at the data. It needs fresh initial states to confirm.
 
 ## Findings
 
@@ -174,6 +174,7 @@ These are single-run, simulation-only results with intervals about ±10 points w
 - **Not a controlled method ranking.** The policies differ in code base, inputs, action space and training budget.
 - **Some findings are exploratory.** The grasp sub-types (F3) and the failure shift at one flow step (F4) were found by looking at the data. They need fresh initial states to confirm.
 - **Undertraining is possible.** Success was still rising at the last ACT and pi0 checkpoints.
+- **Desktop GPUs only.** Latency was measured with output-preserving speed-ups only. Quantization, TensorRT export and on-robot (edge) hardware were not tested.
 
 ## From simulation to a real robot
 
@@ -209,7 +210,7 @@ In simulation, robosuite's operational-space controller turns each 20 Hz target 
 
 The impedance gains would be tuned on hardware, above all for the insertion, where a compliant arm can slide the nut onto the peg instead of jamming. Gains that are too stiff raise contact forces and can trip the arm's collision reflexes, which stop the motion with an error when estimated external forces or torques exceed configurable thresholds.
 
-The gripper adds a further gap. The simulated gripper takes a new command at every step; on the real Franka Hand, move and grasp are blocking commands that run until they finish or are stopped, so a new command waits for the previous one. pi0's failed grasps often switch between open and closed (F3), so on hardware a late open command could wait behind a grasp, or a grasp behind an open. One fix is to change the gripper command only after the policy's output has persisted for several steps, tested first in simulation.
+The gripper adds a further gap. The simulated gripper takes a new command at every step. On the real Franka Hand, move and grasp are blocking commands that run until they finish or are stopped, so a new command waits for the previous one. pi0's failed grasps often switch between open and closed (F3), so on hardware a late open command could wait behind a grasp, or a grasp behind an open. One fix is to change the gripper command only after the policy's output has persisted for several steps, tested first in simulation.
 
 ### What should transfer
 
@@ -218,11 +219,11 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 | Result | On hardware | Why | How to test it |
 |---|---|---|---|
 | Evaluation protocol | Transfers. | It is a method, not a property of the simulator. | Apply the same rules to paired physical initial states (see Evaluation on hardware). |
-| F1: validation loss vs. success | The lesson transfers; the selected checkpoint does not. | Held-out loss measures how closely the policy imitates the demonstrations, not whether it completes the task. robomimic reports the same gap on Square [1]. | Select by rollouts again. Real rollouts are slow, so a cheaper selection signal becomes more valuable. |
+| F1: validation loss vs. success | The lesson transfers. The selected checkpoint does not. | Held-out loss measures how closely the policy imitates the demonstrations, not whether it completes the task. robomimic reports the same gap on Square [1]. | Select by rollouts again. Real rollouts are slow, so a cheaper selection signal becomes more valuable. |
 | Success rates | Do not transfer. | Physics, images and the controller all change. | — |
 | F2: absolute actions | The direction may transfer. | Absolute targets do not accumulate drift, but they tie the policy to the camera placement used in training. | Compare both action types on paired initial states. |
-| F3: grasp failures | Grasp may remain the weakest stage; the sub-types need re-checking. The open/close switching may worsen with a slower gripper (see Control stack). | In the same simulator the demonstrations and pi0's successful episodes lift the nut, so the physics permits the grasp. The failures point to the policy: pi0 touches the nut with both finger pads but does not lift it, often switching between open and closed. | Score hardware episodes with the progress rubric (see Evaluation on hardware). |
-| F4: one flow step | The latency structure transfers; equal success may not. | The prefix runs once per chunk on any hardware. One Euler step returns roughly the mean action chunk. Noisier real images and demonstrations from several operators may make the actions more multi-modal, and there a mean action fails more often. | First in simulation: compare the spread of 10-step samples between task stages, and the success-versus-delay curves (see Timing). Then compare 1 and 10 steps on hardware, and measure latency on the deployment GPU. |
+| F3: grasp failures | Grasp may remain the weakest stage, and its sub-types need re-checking. The open/close switching may worsen with blocking gripper commands (see Control stack). | In the same simulator the demonstrations and pi0's successful episodes lift the nut, so the physics permits the grasp. The failures point to the policy: pi0 touches the nut with both finger pads but does not lift it, often switching between open and closed. | Score hardware episodes with the progress rubric (see Evaluation on hardware). |
+| F4: one flow step | The latency structure transfers. Equal success may not. | The prefix runs once per chunk on any hardware. One Euler step returns roughly the mean action chunk. Noisier real images and demonstrations from several operators may make the actions more multi-modal, and there a mean action fails more often. | First in simulation: compare the spread of 10-step samples between task stages, and the success-versus-delay curves (see Timing). Then compare 1 and 10 steps on hardware, and measure latency on the deployment GPU. |
 
 ## Evidence and reproduction
 
@@ -232,7 +233,7 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 - **Pinned environment**: robosuite 1.5.1, MuJoCo 3.2.7, robomimic 0.5, LeRobot 0.7.0, one container image by digest.
 - **Reproduce one number**: one command runs the evaluator on a pinned checkpoint and checks the initial-state hashes.
 
-**How this was built.** The experiment design, decisions and analysis are mine; Claude Code assisted with the code, figures and writing.
+**How this was built.** The experiment design, decisions and analysis are mine. Claude Code assisted with the code, figures and writing.
 
 ### References {.unnumbered}
 
