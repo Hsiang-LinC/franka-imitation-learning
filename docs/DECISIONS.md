@@ -441,6 +441,12 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   (arXiv 2604.05656, PyTorch pi0: 278 ms at 10 steps, 83 ms at 1), RTC (arXiv 2506.07339).
   User's prediction (2026-12-07, before measuring): prefix 40 ms and denoising 150 ms. Merge saves
   10 % and compile 30 %. 1 Euler step gives 40/50 on seed 0.
+  Change (2026-12-09, before Part A ran, #22): CLAIX is unreachable, so Part A moves to one RunPod
+  RTX 4090 (`cloud/entrypoint.sh` mode `pi0latency`, about 1 USD, watchdog 60 min). The levels,
+  agreement rule and timing protocol are unchanged; all levels run on the same GPU, so the
+  comparisons stay paired. Absolute times are for an RTX 4090, the GPU of the pi0 paper's Table I
+  (JAX, 3 cameras; ours LeRobot PyTorch, 2 cameras), not for the CLAIX H100 that measured the
+  ~194 ms during evaluation. The user's prediction is judged on the split and the relative savings.
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the

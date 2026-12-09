@@ -130,7 +130,7 @@ The other policies show no shared pattern. On the report set ACT's 3 failures ar
 [Not significant]{.badge-ev .notsig} Report set 43 vs 43 of 50 (6 vs 6 discordant, p = 1). [Exploratory]{.badge-ev .exploratory} The failure shift.
 
 ::: {.draft-note}
-Pending: latency split (prefix vs denoising), speed-ups and the H100 timings (notebook 07). The user writes this finding after the results.
+Pending: latency split (prefix vs denoising), speed-ups and the RTX 4090 timings (notebook 07). The user writes this finding after the results.
 :::
 
 A possible reading of the grasp-to-insertion shift: the stages differ in how multi-modal the demonstrated actions are, and one Euler step returns their mean. This is a candidate way to cut latency without retraining.

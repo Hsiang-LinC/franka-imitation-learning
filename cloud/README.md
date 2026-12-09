@@ -8,9 +8,9 @@ pod after `FIL_MAX_SECONDS` even if a step hangs. Pods are controlled from CLAIX
 
 | File | Use |
 |---|---|
-| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep), `dp` (production Diffusion Policy run), `pi0smoke` (pi0 + LoRA smoke on an A40, D16), `pi0timing` (pi0 step time per setting, D16) and `pi0train` (production pi0 + LoRA run, D16) |
+| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep), `dp` (production Diffusion Policy run), `pi0smoke` (pi0 + LoRA smoke on an A40, D16), `pi0timing` (pi0 step time per setting, D16), `pi0train` (production pi0 + LoRA run, D16) and `pi0latency` (pi0 inference latency, D16 Part A) |
 | `watch_pod.sh` | Read-only monitor: pod status until it is gone, and a filtered log stream (`steps` keeps training step lines) |
-| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json`, `pi0smoke.env.json`, `pi0timing.env.json`, `pi0train.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
+| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json`, `pi0smoke.env.json`, `pi0timing.env.json`, `pi0train.env.json`, `pi0latency.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
 | `colab_pilot.ipynb` | Colab T4 pilot (done; `results/colab_pilot.json`) |
 
 ## Cloud setup
@@ -268,5 +268,22 @@ snapshots go to `FIL_TRACKIO_BUCKET`. Follow steps with `cloud/watch_pod.sh logs
 runpodctl pod create --name fil-pi0-train --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
   --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
   --env "$(sed "s/@REF@/$REF/g" cloud/pi0train.env.json)" \
+  --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
+```
+
+## pi0 inference latency (D16 latency card, Part A)
+
+`pi0latency` measures the evaluated policy (`pi0abs-006000`) on one RTX 4090: eager with LoRA
+unmerged, LoRA merged and merged + `torch.compile`, each at 10, 5 and 1 Euler steps
+(`jobs/pi0_latency.py`: 20 observations, 10 warm-up and 200 timed calls, agreement check against
+the eager actions). The pod downloads the repository at `FIL_REF`, `lerobot/pi0_base` at its pinned
+revision, the adapter at the manifest commit (SHA-256 checked) and the raw Square
+`low_dim_v15.hdf5` (environment metadata only, SHA-256 checked), then runs offline. It writes
+`latency.json`, `inputs.json` and `pi0_latency.log` to the report repo. The watchdog allows 60 min.
+
+```bash
+runpodctl pod create --name fil-pi0-latency --gpu-id "NVIDIA GeForce RTX 4090" --gpu-count 1 \
+  --cloud-type SECURE --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 60 --ssh=false \
+  --env "$(sed "s/@REF@/$REF/g" cloud/pi0latency.env.json)" \
   --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
 ```

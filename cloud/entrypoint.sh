@@ -25,6 +25,11 @@
 #          the absolute dataset, 6k steps, adapter checkpoints every 1k uploaded to FIL_PI0_REPO
 #          as they appear, optimizer state for the last step only, held-out loss every 500 steps,
 #          live Trackio snapshots to FIL_TRACKIO_BUCKET.
+#   pi0latency  GPU pod (RTX 4090): Part A of the D16 latency card. Fetches this repo at FIL_REF,
+#          pi0_base at its pinned revision, the evaluated adapter (pi0abs-006000, SHA-256 checked
+#          against configs/square/phase3_pi0_eval_checkpoints.json) and the Square low_dim_v15.hdf5
+#          (env metadata only, pinned revision), then runs jobs/pi0_latency.py offline: eager,
+#          LoRA merged, merged + torch.compile, each at 10/5/1 Euler steps. Writes latency.json.
 #
 # Environment (set in cloud/*.env.json):
 #   FIL_MODE, FIL_REF (repo commit), FIL_HUB_REPO (private report repo),
@@ -764,6 +769,67 @@ pi0timing)
         summarize_timing "${NAMES[@]}" || log "timing summary failed"
     done
     cat "$OUT/timing_summary.json"
+    ;;
+pi0latency)
+    # D16 latency card, Part A (moved from CLAIX H100 to one RunPod RTX 4090 on 2026-12-09).
+    report_env
+    check_gpu "${FIL_GPU_NAME:-RTX 4090}" || exit 1
+    monitor
+    timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
+        || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    D=/root/fil/data
+    mkdir -p "$D"
+    # Repository source at FIL_REF (public repo): jobs/, src/ and configs/ come from one commit.
+    timeout 300 python3 - "$FIL_REF" "$D/repo" <<'PY' || { log "repo download failed"; exit 1; }
+import io, sys, tarfile, urllib.request
+ref, dest = sys.argv[1:]
+url = f"https://codeload.github.com/Hsiang-LinC/franka-imitation-learning/tar.gz/{ref}"
+with urllib.request.urlopen(url, timeout=120) as r:
+    data = r.read()
+with tarfile.open(fileobj=io.BytesIO(data)) as t:
+    root = t.getnames()[0].split("/")[0]
+    try:
+        t.extractall("/root/fil/data", filter="data")
+    except TypeError:  # Python without extraction filters; the archive is GitHub's own
+        t.extractall("/root/fil/data")
+import os; os.rename(f"/root/fil/data/{root}", dest)
+print("repo", ref, "->", dest)
+PY
+    # Inputs, each pinned: base model revision, adapter commit + SHA-256, raw dataset revision + SHA-256.
+    timeout 2400 python3 - "$D" <<'PY' > "$OUT/inputs.json" || { log "input download or check failed"; exit 1; }
+import hashlib, json, sys
+from pathlib import Path
+from huggingface_hub import hf_hub_download, snapshot_download
+d = Path(sys.argv[1])
+sha = lambda p: hashlib.file_digest(open(p, "rb"), "sha256").hexdigest()
+entry = next(c for c in json.load(open(d / "repo/configs/square/phase3_pi0_eval_checkpoints.json"))["checkpoints"]
+             if c["name"] == "pi0abs-006000")
+base_rev = "6e245399ad403ccf02b8112b73cfdc2633068f38"
+base = snapshot_download("lerobot/pi0_base", revision=base_rev, local_dir=d / "pi0_base")
+snapshot_download(entry["repo"], revision=entry["commit"], allow_patterns=[entry["folder"] + "/*"],
+                  local_dir=d / "ckpt")
+ckpt = d / "ckpt" / entry["folder"]
+adapter = sha(ckpt / "adapter_model.safetensors")
+if adapter != entry["adapter_sha256"]:
+    raise SystemExit(f"adapter SHA-256 {adapter} != manifest {entry['adapter_sha256']}")
+data_rev = "74fa018461f479cd9fd15b924a16103012096203"
+hdf5 = hf_hub_download("robomimic/robomimic_datasets", "v1.5/square/ph/low_dim_v15.hdf5", repo_type="dataset",
+                       revision=data_rev, local_dir=d / "robomimic")
+data_sha = sha(hdf5)
+if data_sha != "45d8cabb6d57a4c03e839aa5e4b3e58fb60fe8bd20e1951fec563a2abfd14951":  # Hub LFS hash, docs/BASELINE.md
+    raise SystemExit(f"low_dim_v15.hdf5 SHA-256 {data_sha} does not match docs/BASELINE.md")
+print(json.dumps(dict(base=dict(repo="lerobot/pi0_base", revision=base_rev, path=base),
+                      checkpoint=dict(entry, path=str(ckpt)),
+                      dataset=dict(repo="robomimic/robomimic_datasets", revision=data_rev, path=hdf5, sha256=data_sha)),
+                 indent=1))
+PY
+    cat "$OUT/inputs.json"
+    ( cd "$D/repo" && MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa PYTHONPATH="$D/repo/src" \
+        HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCHINDUCTOR_CACHE_DIR=/root/fil/inductor \
+        python3 jobs/pi0_latency.py --checkpoint "$D/ckpt/checkpoints/006000/pretrained_model" \
+        --base "$D/pi0_base" --dataset "$D/robomimic/v1.5/square/ph/low_dim_v15.hdf5" \
+        --out "$OUT/latency.json" ) 2>&1 | tee "$OUT/pi0_latency.log"
+    (( PIPESTATUS[0] == 0 )) || { log "pi0_latency.py failed"; exit 1; }
     ;;
 *)
     log "unknown FIL_MODE '$FIL_MODE'"

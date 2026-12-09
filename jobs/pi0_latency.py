@@ -1,4 +1,7 @@
-"""GPU inference latency of the evaluated pi0 + LoRA policy on one CLAIX H100 (D16 latency card, #22).
+"""GPU inference latency of the evaluated pi0 + LoRA policy on one GPU (D16 latency card, #22).
+
+Runs on one RunPod RTX 4090 (cloud/entrypoint.sh, mode pi0latency) since 2026-12-09; the CLAIX
+H100 wrapper jobs/pi0_latency.sh still works where CLAIX is reachable.
 
 Question it answers: how long does one 50-step action chunk take, where does the time go, and
 which output-preserving speed-ups (LoRA merge, torch.compile) keep the actions unchanged?
@@ -21,7 +24,7 @@ count, its actions differ from the eager actions at the same step count by max |
 over the 8 executed steps (normalized space, as in jobs/pi0_gpu_smoke.py). Otherwise its
 timings are reported but flagged "dropped".
 
-Writes one JSON file (--out). Run in the accepted image (jobs/pi0_latency.sh).
+Writes one JSON file (--out). Run in the accepted image (cloud/entrypoint.sh pi0latency, or jobs/pi0_latency.sh).
 """
 import argparse
 import json
