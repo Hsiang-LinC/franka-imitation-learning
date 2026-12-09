@@ -60,7 +60,9 @@ def stats(ms):
 
 def chunks(policy, batches, noises):
     with torch.inference_mode():
-        return [policy.predict_action_chunk(b, noise=n).float() for b, n in zip(batches, noises)]
+        # clone(): under max-autotune the compiled function replays CUDA graphs, whose output buffers
+        # are overwritten by the next call (pod 72842js226gs1c failed here on 2026-12-09).
+        return [policy.predict_action_chunk(b, noise=n).float().clone() for b, n in zip(batches, noises)]
 
 
 def time_level(policy, batches, noises):

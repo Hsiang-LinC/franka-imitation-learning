@@ -462,6 +462,14 @@ rather than repeating published sweeps. Tentative scope, revises D8:
   0.2 ms. Peak memory 10.4 GiB. Cost about 0.08 USD (10 min). Prediction: prefix smaller than
   denoising supported (45 vs 136 ms, prefix 25 % of the 10-step chunk vs about 20 % predicted).
   Merge saves 42 % at 10 steps, not the predicted 10 %. Compile untested.
+  **Compile rerun (2026-12-09, pod 72842js226gs1c, commit 00d8901, gcc installed at start, #22):**
+  all levels on one RTX 4090. Eager 178.9 / 111.3 / 57.4 ms and merged 104.1 / 67.0 / 37.3 ms
+  (10/5/1 steps) repeat the first pod within 2 %. Merged + compile (`max-autotune`, first call
+  252 / 128 / 66 s): 41.1 / 33.5 / 27.3 ms. The agreement check then failed: compiled outputs live
+  in CUDA-graph buffers that the next call overwrote, so the stored actions were invalid and no
+  `latency.json` was written (log in the report repo, `runpod/pi0latency-72842js226gs1c/`).
+  The timings stand. Whether compile keeps the actions within 0.05 is open. Fixed in
+  `jobs/pi0_latency.py` (clone each output). Cost about 0.26 USD (16 min).
 - **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
   14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
   about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
