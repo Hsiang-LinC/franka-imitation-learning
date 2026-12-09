@@ -19,14 +19,10 @@ Hsiang-Lin Chan · 2026
 :::
 
 ::: {.pp-teaser}
-![](docs/media/square_s1_ep08_act_dp_delta_abs.gif){fig-alt="ACT, Diffusion Policy with delta actions and Diffusion Policy with absolute actions on the same report initial state."}
+![](docs/media/square_s1_ep08_pi0_act_dpabs.gif){fig-alt="pi0 + LoRA, ACT and Diffusion Policy with absolute actions on the same report initial state. All three place the nut on the peg. pi0 closes the gripper later and finishes at step 235, ACT at 138 and Diffusion Policy at 150."}
 
 ::: {.pp-caption}
-Same initial state, three policies (report set, episode 8).
-:::
-
-::: {.draft-note}
-Placeholder clip: the headline clip of pi0, ACT and DP absolute on one report initial state is still to be made.
+Same initial state, three policies (report set, episode 8). All three succeed. pi0 + LoRA grasps later and takes 235 steps, ACT 138 and Diffusion Policy 150.
 :::
 :::
 :::
