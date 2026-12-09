@@ -135,7 +135,7 @@ With the same weights and no retraining, two inference settings cut pi0's latenc
 - **LoRA merged into the base weights.** This changes the actions by at most 0.044, within the agreed tolerance of 0.05.
 
 ::: {.draft-note}
-Temporary table, to be replaced by an embed from notebook 07 (built from `results/pi0_latency_rtx4090*.json`). Still to write: next steps.
+Temporary table, to be replaced by an embed from notebook 07 (built from `results/pi0_latency_rtx4090*.json`).
 :::
 
 | Euler steps | Success, selection / report | Eager | LoRA merged | Merged + compile |
@@ -159,6 +159,11 @@ Temporary table, to be replaced by an embed from notebook 07 (built from `result
 - **Both sets (100 initial states):** grasp failures fell from 6 to 3, and insertion failures rose from 1 to 6.
 
 One possible reading: one Euler step returns roughly the conditional mean action. This may smooth out the open/close switching seen in failed grasps (F3), but lose precision during insertion, where the demonstrated actions may vary more. This reading was formed after looking at the data and needs fresh initial states to confirm.
+
+**Next steps.**
+
+- **Ten steps at almost no extra cost.** Compiled, ten Euler steps take 41 ms and one step takes 27 ms, so the ten-step behaviour costs only 14 ms more. Compilation changed the actions beyond the tolerance, so a closed-loop run must first show that the compiled policy keeps its success.
+- **Different step counts per stage.** The shift above suggests one step during the grasp and ten during insertion. A first test needs no rollouts: compare the spread of ten-step samples between stages. If insertion shows the larger spread, the next test switches the step count at run time from the gripper state, on fresh initial states.
 
 ::: {.pp-placeholder}
 Figure 3 · Chunk timeline on one 20 Hz axis, two rows. Synchronous (as evaluated): 50 actions predicted, 8 executed, then a pause of d steps for inference. Asynchronous (Sim-to-real, Timing): the arm keeps executing the old chunk during inference, and the new chunk skips its first d actions. Latency split per setting (after the latency results)
@@ -209,7 +214,7 @@ Nothing here was run on hardware. Each part names one gap between this simulatio
 
 In simulation the world waits for the policy, so inference time never affects success. On a real arm at 20 Hz, every 50 ms of inference is a control step without a fresh command. pi0 predicts 50 actions and executes 8, so it pays this delay every 0.4 s.
 
-Cutting the flow steps from 10 to 1 gave 43 vs 43 of 50 successes on the report set (47 vs 46 on the selection set), no evidence of a difference. One Euler step returns roughly the conditional mean action, so this suggests the Square demonstrations are close to unimodal given the observation. The latency saving is bounded, because the vision-language prefix runs once per chunk however many steps the action expert takes [split: pending F4].
+Cutting the flow steps from 10 to 1 gave 43 vs 43 of 50 successes on the report set (47 vs 46 on the selection set), no evidence of a difference. One Euler step returns roughly the conditional mean action, so this suggests the Square demonstrations are close to unimodal given the observation. The latency saving is bounded, because the vision-language prefix runs once per chunk however many steps the action expert takes (45 ms of the 181 ms eager chunk, see F4).
 
 On hardware, the first measurement is the age of the observation when its action executes, from camera exposure to motor command. Inference can then run asynchronously: the next chunk is computed while the arm keeps executing the current one, and the new chunk's first d actions, which cover the steps executed during inference, are skipped (Figure 3, bottom row). The 42 unexecuted actions act as a buffer: if inference runs late, the arm continues on the old plan instead of pausing. The cost is a possible jump where the two chunks meet. Real-time chunking [3] reduces it by guiding the new chunk to agree with the part of the old chunk it overlaps.
 
