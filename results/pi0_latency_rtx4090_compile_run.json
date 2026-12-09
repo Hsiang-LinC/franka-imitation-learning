@@ -1,0 +1,63 @@
+{
+ "source": "pod 72842js226gs1c, commit 00d8901, RTX 4090 (host AMD Ryzen 9 7950X); timings parsed from pi0_latency.log (report repo runpod/pi0latency-72842js226gs1c/). The run crashed in the agreement check after timing (CUDA-graph outputs overwritten), so it wrote no latency.json and has no agreement values. Agreement for compile: results/pi0_latency_rtx4090_agreement.json.",
+ "log_sha256": "fdccd6071df46fce19bc6628711768230f4782aa68e6817f70cd153761a644cf",
+ "protocol": {
+  "observations": 20,
+  "warmup": 10,
+  "timed": 200,
+  "batch": 1
+ },
+ "levels": {
+  "eager": {
+   "10": {
+    "median": 178.89,
+    "p99": 198.04,
+    "first_pass_s": 3.7
+   },
+   "5": {
+    "median": 111.32,
+    "p99": 114.24,
+    "first_pass_s": 2.2
+   },
+   "1": {
+    "median": 57.44,
+    "p99": 60.95,
+    "first_pass_s": 1.2
+   }
+  },
+  "merged": {
+   "10": {
+    "median": 104.14,
+    "p99": 105.6,
+    "first_pass_s": 2.1
+   },
+   "5": {
+    "median": 66.98,
+    "p99": 68.03,
+    "first_pass_s": 1.4
+   },
+   "1": {
+    "median": 37.33,
+    "p99": 38.22,
+    "first_pass_s": 0.7
+   }
+  },
+  "merged+compile": {
+   "10": {
+    "median": 41.11,
+    "p99": 41.68,
+    "first_pass_s": 252.4
+   },
+   "5": {
+    "median": 33.48,
+    "p99": 34.79,
+    "first_pass_s": 128.3
+   },
+   "1": {
+    "median": 27.31,
+    "p99": 30.14,
+    "first_pass_s": 65.7
+   }
+  }
+ }
+}

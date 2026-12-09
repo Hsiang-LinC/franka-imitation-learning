@@ -1,0 +1,54 @@
+{
+ "purpose": "Phase-3 selection evaluation of pi0_base + LoRA (absolute actions) on phase-1 reset seed 0 (D16, #22). All entries pinned to the repo commit recorded by the pod after its hash check (pod i8o54a6vg6o437, 2026-12-07). Candidates 3k-6k as agreed; 2k added after seeing held-out loss (exploratory deviation, D16).",
+ "settings": {
+  "seed": 0,
+  "episodes": 50,
+  "horizon": 400,
+  "executed_steps": 8,
+  "flow_steps": "10 Euler (checkpoint config)",
+  "base": "lerobot/pi0_base @ 6e245399ad403ccf02b8112b73cfdc2633068f38 (local snapshot hf_models/pi0_base)",
+  "action": "absolute 10-D (position, rot6d, gripper), executed as 7-D on an absolute OSC"
+ },
+ "checkpoints": [
+  {
+   "name": "pi0abs-002000",
+   "group": "pi0abs",
+   "repo": "Hsiang-Lin/fil-square-pi0-abs-v1",
+   "commit": "8c56b7853d22876b32f122a75f51b25534c7e85a",
+   "folder": "checkpoints/002000/pretrained_model",
+   "adapter_sha256": "d8cd41c9e2344a8e8a3d5203d07081a3c6f37dda66d40eb98e28dfc02854797f"
+  },
+  {
+   "name": "pi0abs-003000",
+   "group": "pi0abs",
+   "repo": "Hsiang-Lin/fil-square-pi0-abs-v1",
+   "commit": "8c56b7853d22876b32f122a75f51b25534c7e85a",
+   "folder": "checkpoints/003000/pretrained_model",
+   "adapter_sha256": "7fd9f3a2c573b95e79e2cc56a1f33eae237af7c06e94fd6c767a4782ae5e7931"
+  },
+  {
+   "name": "pi0abs-004000",
+   "group": "pi0abs",
+   "repo": "Hsiang-Lin/fil-square-pi0-abs-v1",
+   "commit": "8c56b7853d22876b32f122a75f51b25534c7e85a",
+   "folder": "checkpoints/004000/pretrained_model",
+   "adapter_sha256": "bf65d722a6d6c7284f3db0dcb01e1cf971a61832fec573d13905ca1d86c7a78f"
+  },
+  {
+   "name": "pi0abs-005000",
+   "group": "pi0abs",
+   "repo": "Hsiang-Lin/fil-square-pi0-abs-v1",
+   "commit": "8c56b7853d22876b32f122a75f51b25534c7e85a",
+   "folder": "checkpoints/005000/pretrained_model",
+   "adapter_sha256": "e3c220e76330b8b11273a9f1c2077c266c0e26c295c66354f98e489cc7ca0afe"
+  },
+  {
+   "name": "pi0abs-006000",
+   "group": "pi0abs",
+   "repo": "Hsiang-Lin/fil-square-pi0-abs-v1",
+   "commit": "8c56b7853d22876b32f122a75f51b25534c7e85a",
+   "folder": "checkpoints/006000/pretrained_model",
+   "adapter_sha256": "c771318b31487eea329dbe75d14f4a0dd16263ce65bf15615768bc3bd7ab180f"
+  }
+ ]
+}

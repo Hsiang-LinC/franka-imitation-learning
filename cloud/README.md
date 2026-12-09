@@ -8,9 +8,9 @@ pod after `FIL_MAX_SECONDS` even if a step hangs. Pods are controlled from CLAIX
 
 | File | Use |
 |---|---|
-| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep) and `dp` (production Diffusion Policy run) |
-| `watch_pod.sh` | Read-only monitor: pod status until it is gone, and a filtered log stream |
-| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
+| `entrypoint.sh` | `probe` (CPU pod), `smoke` (short ACT/DP runs), `act` (production ACT sweep), `dp` (production Diffusion Policy run), `pi0smoke` (pi0 + LoRA smoke on an A40, D16), `pi0timing` (pi0 step time per setting, D16), `pi0train` (production pi0 + LoRA run, D16) and `pi0latency` (pi0 inference latency, D16 Part A) |
+| `watch_pod.sh` | Read-only monitor: pod status until it is gone, and a filtered log stream (`steps` keeps training step lines) |
+| `probe.env.json`, `smoke.env.json`, `act.env.json`, `dp.env.json`, `pi0smoke.env.json`, `pi0timing.env.json`, `pi0train.env.json`, `pi0latency.env.json` | Pod environment; `@REF@` is replaced by the pushed commit at launch |
 | `colab_pilot.ipynb` | Colab T4 pilot (done; `results/colab_pilot.json`) |
 
 ## Cloud setup
@@ -218,3 +218,75 @@ entrypoint log, `env.json` (RunPod variable names only, never values), training 
 load every 10 s, exit codes, checkpoint file listings and, for `act` and `dp`, the final Trackio snapshot.
 ACT CPU metrics cover each trainer's process tree (including data workers). RSS sums can count
 shared pages more than once. Analysis happens on CLAIX.
+
+## pi0 + LoRA smoke (D16, #22)
+
+Arguments come from `configs/square/pi0_lora.args` (shared with the CLAIX CPU smoke
+`jobs/pi0_train_smoke.sh`). The pod first loads the gated PaliGemma tokenizer with `HF_TOKEN` and
+stops if the token cannot read it, then trains 250 steps (batch 32) with one Hub checkpoint and
+resumes from it to 300. A checkpoint is about 5 GB (adapter 1.7 GB including the fully trained
+vision tower, optimizer state 3.3 GB; CPU smoke job 6272523), so it counts against the Hub quota.
+
+```bash
+runpodctl pod create --name fil-pi0-smoke --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
+  --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
+  --env "$(sed "s/@REF@/$REF/g" cloud/pi0smoke.env.json)" \
+  --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
+```
+
+### pi0 step-time comparison (D16, #22)
+
+`pi0timing` runs the same arguments for 20 steps each (batch 32, no checkpoint, no Hub push) in
+three settings: base, A (`--accelerator.mixed_precision=bf16`) and AB (A plus
+`--policy.empty_cameras=0`). It writes `timing_summary.json` (median update time over steps 6-20,
+data wait, peak memory, exit code) after each setting and continues after a failed one. The
+watchdog allows 30 min. Follow the step lines with `cloud/watch_pod.sh logs <pod-id> steps`.
+`FIL_TIMING_SETTINGS` picks the settings (default `base A AB`); `ABE` is AB with LoRA on the
+action expert only (vision tower and PaliGemma frozen). Override it at launch, e.g.
+`--env "$(sed "s/@REF@/$REF/g" cloud/pi0timing.env.json | jq -c '.FIL_TIMING_SETTINGS="AB ABE"')"`.
+
+```bash
+runpodctl pod create --name fil-pi0-timing --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
+  --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
+  --env "$(sed "s/@REF@/$REF/g" cloud/pi0timing.env.json)" \
+  --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
+```
+
+## pi0 + LoRA production run
+
+`pi0train` trains pi0_base + LoRA (`configs/square/pi0_lora.args`, D16) on the absolute-action
+dataset (`square-ph-image84-abs`, train revision from `results/lerobot_dataset_abs_manifest.json`)
+for 6k steps at batch 32 on one A40 (about 8.4 s per step, about 14 h). The held-out loss on the
+manifest's 20 validation episodes is logged every 500 steps (episodes = train + valid,
+`eval_split=0.1`). Each checkpoint's `pretrained_model` (about 1.7 GB) is uploaded to
+`FIL_PI0_REPO` under `checkpoints/<step>/` once LeRobot has finished writing it; only the last
+step's `training_state` (about 3.4 GB) is uploaded. The mode then checks every adapter's SHA-256
+against the Hub. The destination repo must exist and be private before launch. Trackio
+snapshots go to `FIL_TRACKIO_BUCKET`. Follow steps with `cloud/watch_pod.sh logs <pod-id> steps`.
+
+```bash
+runpodctl pod create --name fil-pi0-train --gpu-id "NVIDIA A40" --gpu-count 1 --cloud-type SECURE \
+  --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 80 --ssh=false \
+  --env "$(sed "s/@REF@/$REF/g" cloud/pi0train.env.json)" \
+  --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
+```
+
+## pi0 inference latency (D16 latency card, Part A)
+
+`pi0latency` measures the evaluated policy (`pi0abs-006000`) on one RTX 4090: eager with LoRA
+unmerged, LoRA merged and merged + `torch.compile`, each at 10, 5 and 1 Euler steps
+(`jobs/pi0_latency.py`: 20 observations, 10 warm-up and 200 timed calls, agreement check against
+the eager actions). The pod downloads the repository at `FIL_REF`, `lerobot/pi0_base` at its pinned
+revision, the adapter at the manifest commit (SHA-256 checked) and the raw Square
+`low_dim_v15.hdf5` (environment metadata only, SHA-256 checked). The image has no C compiler, which
+Triton needs for `torch.compile`, so the mode installs `gcc` and `libc6-dev` with apt and checks
+compile on a tiny function before it runs offline. The first run (pod jftwh8v7gh1e1x) lacked this
+step and recorded only eager and merged. It writes
+`latency.json`, `inputs.json` and `pi0_latency.log` to the report repo. The watchdog allows 60 min.
+
+```bash
+runpodctl pod create --name fil-pi0-latency --gpu-id "NVIDIA GeForce RTX 4090" --gpu-count 1 \
+  --cloud-type SECURE --min-cuda-version 12.8 --image "$IMAGE" --container-disk-in-gb 60 --ssh=false \
+  --env "$(sed "s/@REF@/$REF/g" cloud/pi0latency.env.json)" \
+  --docker-args "bash -c 'eval \"\$FIL_BOOT\"'"
+```

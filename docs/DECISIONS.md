@@ -206,8 +206,44 @@ page with figures and clips. The README carries a headline clip, the results tab
 links. Videos are hosted as release or Hub assets, not in notebook outputs. This follows
 the paper-plus-project-page convention of the Diffusion Policy and ACT papers.
 
-Portfolio hosting preference (2026-12-03, tentative): use a Hugging Face Space for the
-résumé-facing project. Revisit presentation and hosting after the experiments finish.
+Hosting (agreed 2026-12-07, replaces the tentative Hugging Face Space preference of 2026-12-03):
+Quarto renders the committed, executed notebooks to GitHub Pages, linked from the README. A
+Space would end up static because pi0 inference needs a GPU, and every Space upload needs a
+separate approval.
+
+Narrative (agreed 2026-12-07, #22): the page is organized around the evaluation process and
+its rigor, not around methods or the VLA. The method progression (BC-RNN, ACT, DP, pi0) is the
+skeleton. Each section leads with how we know whether a claim holds: paired resets, selection vs
+report seeds, exact tests, failure taxonomy. Audience: robot-learning hiring teams (30 s README,
+5 min page, notebooks and issues for interviews).
+
+Page structure (agreed 2026-12-08, #22): the page text is one hand-written `index.qmd`, drafted
+first as a Claude Docs artifact; from 2026-12-08 `index.qmd` is the only copy edited, and the artifact
+is kept unchanged as history. Figures are not copied: `{{< embed >}}` pulls labelled outputs
+(`#| label:`) from the committed, executed analysis notebooks, so each figure links back to its
+source notebook. Quarto does not re-execute the notebooks. The notebooks are also rendered as
+Analyses pages with code folded. AI assistance is stated once, in a "How this was built" note at
+the end of the page, not per section.
+
+Confidence badges (agreed 2026-12-08, #22): each finding and headline carries one small badge, set
+by the type of evidence: **Confirmed** (rule or test recorded before the run, p < 0.05),
+**Not significant** (recorded before the run, p ≥ 0.05) and **Exploratory** (found after looking
+at the data). A claim with parts of both kinds carries one badge per part. The legend sits once in
+the evaluation-protocol section.
+
+Visual style (agreed 2026-12-08, #22): a paper project-page header (title, author, link buttons
+Code / Notebooks / Models / Issues, headline clip) over a plain built-in Quarto theme (`cosmo`)
+with a small custom stylesheet that also holds the badge colours.
+
+Unverified claims (agreed 2026-12-08, #22): every literature or hardware claim in `index.qmd` not yet
+checked against its primary source carries an HTML comment `<!-- CHECK: what to verify -->` right
+after it. The comments are invisible on the page; `grep -n "CHECK:" index.qmd` lists them. The
+section's draft-note points to them. Remove a comment only after reading the source, and no CHECK
+comment may remain when the page is published. The forward-looking sim-to-real section is written
+impersonally ("the first measurement is ..."), not "I would".
+
+Writing style (agreed 2026-12-09, #22): short sentences, no semicolons joining sentences, and
+lists set as bullets rather than run into a paragraph.
 
 ## D13 · Portfolio framing: a light comparison, not a benchmark study (2026-12-02)
 
@@ -340,3 +376,126 @@ action representation; a second arm is deferred:
   action representation later DP work uses. Details:
   docs/BASELINE.md, notebooks/05, #14.
 
+
+## D16 · Phase-3 scope follows job-relevant skills (tentative 2026-12-06, #22)
+
+The portfolio targets robot-learning engineering roles (VLA post-training, deployment to
+real-time control, evaluation rigor), not a research contribution, so phase 3 adds skills
+rather than repeating published sweeps. Tentative scope, revises D8:
+- **Pretrained VLA:** `pi0_base` + LoRA (LeRobot 0.7.0 built-in `--peft.*`) on the full
+  180-demo Square split, evaluated by the frozen protocol (D14) next to ACT and DP. Replaces
+  SmolVLA as the main arm; SmolVLA only as a cheap pipeline check if needed.
+- **Deployment:** execution-horizon sweep on existing checkpoints (evaluation only), inference
+  latency and, if feasible, quantization of the VLA, all judged by closed-loop success.
+- **Demoted:** the multi-budget data-efficiency sweep (D8) becomes optional (at most one extra
+  low budget); a harder task is not pursued.
+- **OOD out of scope (user, 2026-12-09, #19):** the portfolio reports in-distribution success
+  only. An OOD evaluation would call for the next step too (augmented or recovery training to
+  raise OOD success), which is a separate project. #19 closes on the in-distribution analysis
+  (notebooks 05–07 and the project page). OOD and recovery stay as candidates in ROADMAP.
+- **Feasibility (measured 2026-12-06, job 6271866, `results/pi0_cpu_feasibility.json`):**
+  `lerobot/pi0_base` and `pi05_base` load into the accepted container unchanged (all keys loaded)
+  and run on CLAIX CPU. pi0 per 50-step chunk at batch 1: float32 4.23 s (8 threads) / 2.93 s
+  (16); bfloat16 1.78 s / 1.35 s; pi05 is 5–20% slower. Job MaxRSS 37 GiB. Projected 100-episode
+  evaluation (upper bound, full 400 steps): pi0 bfloat16 at 8 threads about 30 core-h, so
+  evaluation stays on CLAIX. The PaliGemma tokenizer loads without `sentencepiece` (fast
+  tokenizer; task prompt 15 of 48 tokens, exact round trip), so no image rebuild is needed.
+  `google/paligemma-3b-pt-224` is gated: the Gemma license was accepted on the account
+  (2026-12-06); the RunPod token must also be able to read it (unchecked).
+- **pi0 LoRA design (revised and agreed 2026-12-06, card in #22):** absolute 10-D actions
+  (`square-ph-image84-abs`, D15; compared with DP absolute in the same action space, ACT labelled
+  as delta), 20 Hz (robomimic and D14; pi0's own Franka setup also runs at 20 Hz), two cameras and
+  no empty slot, chunk 50 predicted / 8 executed (D14). LoRA r = alpha = 32 on attention and MLP of
+  both Gemma stacks, vision tower and projections trained in full: pi0's VLM and action expert
+  co-adapt in pretraining, and freezing the VLM costs pi0 23-56 points on LIBERO (arXiv
+  2611.09964) and drops real-robot task progress 0.76 to 0.15, while LoRA r32 matches full
+  fine-tuning (arXiv 2607.10172). Expert-only LoRA was measured (4.8 s per step) and rejected on
+  this evidence. Schedule as in 2607.10172 and openpi: AdamW, cosine 1k warmup, 2.5e-5 to 2.5e-6;
+  6k steps at batch 32 (about 7 epochs of the 180-demo split; 2611.09964: pi0 saturates in 6-8
+  epochs), `scheduler_decay_steps=6000` so LeRobot does not rescale the warmup. bf16 parameters
+  and autocast, gradient checkpointing, seed 0, one A40 (8.3 s per step, about $8.5).
+  Checkpoints every 1k steps (adapter weights to the Hub, optimizer state for the last only);
+  held-out loss on the 20 validation episodes every 500 steps; closed-loop selection on seed 0 for
+  3k/4k/5k/6k (D14 rule), report seed 1 once. Failure handling: success near 0 is treated as a
+  pipeline bug first (offline action error on validation demos, compared with ACT); held-out loss
+  still falling at 6k counts as under-training and may justify a resume from the last training
+  state (new spend approval). Arguments: `configs/square/pi0_lora.args`. User's prediction
+  (recorded 2026-12-06, before training): seed-1 success >= 90 % (>= 45/50), by analogy with pi0's
+  94.2 % on LIBERO in LIBERO-Plus (a full fine-tune, multi-task).
+  Deviation (2026-12-06, after seeing held-out loss, so exploratory): checkpoint 2k joins the seed-0
+  candidates (tentative), because held-out loss rose from 0.148 at 2k to 0.170 at 2.5k while train
+  loss kept falling.
+  User's selection prediction (recorded 2026-12-07, before seed-0 results): 2k is best and success
+  falls at later checkpoints (held-out loss: minimum 0.148 at 2k, 0.331 at 6k).
+  **Outcome (2026-12-07, #22):** seed-0 selection 2k/3k/4k/5k/6k = 22/36/41/44/47 of 50
+  (Slurm 6303935): success rose while held-out loss doubled; 2k vs 6k 1 vs 26 discordant, exact
+  McNemar p = 4e-7. Selected 6k. Seed-1 report (6310001, used once): **43/50, Wilson 74–93 %**.
+  Both predictions not supported (2k was worst; 43 < 45). Exploratory, seed 1: vs ACT c08 and vs
+  DP absolute 3 vs 7 each (p = 0.34), vs DP delta 8 vs 5 (p = 0.58). Cost 8.48 USD (pod
+  i8o54a6vg6o437, 13.9 h).
+- **Latency card (agreed 2026-12-07, #22):** on one CLAIX H100, where do the ~194 ms per
+  chunk of pi0abs-006000 go, and which speed-ups keep closed-loop success? Part A (output-preserving,
+  `jobs/pi0_latency.sh`): eager with LoRA unmerged (reference), LoRA merged, merged +
+  `torch.compile`. A level is kept only if its actions match the reference within max |delta| < 0.05
+  over the 8 executed steps on 20 observations. 10 warm-up and 200 synchronized calls, median /
+  p95 / p99, prefix vs denoising split from a line through the 10/5/1-step medians. Part B (changes
+  outputs): Euler steps 10 / 5 / 1 (2 only if 1 loses and 5 does not). Success on the CPU evaluator
+  (`FLOW=N`), seed 0 paired with the existing 10-step 47/50. Rule: the fewest steps with seed-0
+  success >= 44/50 (tolerance 3/50, agreed by the user), else 10. The chosen level runs once on
+  seed 1, paired with 43/50 (exact McNemar, reported as "no evidence of difference" or a bound).
+  Latency is also stated as the inference delay d = floor(latency / 50 ms) in 20 Hz control steps.
+  Sources: pi0 paper Table I (73 ms on an RTX 4090, 3 cameras, 10 steps 27 ms of it), SnapFlow
+  (arXiv 2604.05656, PyTorch pi0: 278 ms at 10 steps, 83 ms at 1), RTC (arXiv 2506.07339).
+  User's prediction (2026-12-07, before measuring): prefix 40 ms and denoising 150 ms. Merge saves
+  10 % and compile 30 %. 1 Euler step gives 40/50 on seed 0.
+  Change (2026-12-09, before Part A ran, #22): CLAIX is unreachable, so Part A moves to one RunPod
+  RTX 4090 (`cloud/entrypoint.sh` mode `pi0latency`, about 1 USD, watchdog 60 min). The levels,
+  agreement rule and timing protocol are unchanged; all levels run on the same GPU, so the
+  comparisons stay paired. Absolute times are for an RTX 4090, the GPU of the pi0 paper's Table I
+  (JAX, 3 cameras; ours LeRobot PyTorch, 2 cameras), not for the CLAIX H100 that measured the
+  ~194 ms during evaluation. The user's prediction is judged on the split and the relative savings.
+  User's prediction for the RTX 4090 (2026-12-09, pod running, before any timing): the split
+  stays about as predicted for the H100, prefix smaller than denoising at 10 steps (prefix about
+  20 % of the chunk).
+  **Part A outcome (2026-12-09, pod jftwh8v7gh1e1x, commit 96956a8, #22):** RTX 4090, torch
+  2.11 + cu128, batch 1, medians of 200 calls (`results/pi0_latency_rtx4090.json`, sha256
+  e3b67d79...f4be5d). Eager 10/5/1 steps: 180.8 / 113.1 / 58.7 ms. Line fit: prefix and overhead
+  45.2 ms, 13.57 ms per Euler step (max residual 0.09 ms). Merged (252 LoRA layers): 104.9 / 68.0 /
+  38.3 ms, kept (max |delta| 0.036 / 0.037 / 0.044 < 0.05). Merged + compile: not measured, the
+  image has no C compiler for Triton (`compile_error` in the JSON). Pre- and postprocessing below
+  0.2 ms. Peak memory 10.4 GiB. Cost about 0.08 USD (10 min). Prediction: prefix smaller than
+  denoising supported (45 vs 136 ms, prefix 25 % of the 10-step chunk vs about 20 % predicted).
+  Merge saves 42 % at 10 steps, not the predicted 10 %. Compile untested.
+  **Compile rerun (2026-12-09, pod 72842js226gs1c, commit 00d8901, gcc installed at start, #22):**
+  all levels on one RTX 4090. Eager 178.9 / 111.3 / 57.4 ms and merged 104.1 / 67.0 / 37.3 ms
+  (10/5/1 steps) repeat the first pod within 2 %. Merged + compile (`max-autotune`, first call
+  252 / 128 / 66 s): 41.1 / 33.5 / 27.3 ms. The agreement check then failed: compiled outputs live
+  in CUDA-graph buffers that the next call overwrote, so the stored actions were invalid and no
+  `latency.json` was written (log in the report repo, `runpod/pi0latency-72842js226gs1c/`).
+  The timings stand. Whether compile keeps the actions within 0.05 is open. Fixed in
+  `jobs/pi0_latency.py` (clone each output). Cost about 0.26 USD (16 min).
+  **Agreement rerun (2026-12-09, pod 9uu8cdhkgjhgdx, commit 992a08b, #22):**
+  `results/pi0_latency_rtx4090_agreement.json` (sha256 cfe8f71b...a17e33ee). Merged + compile is
+  **dropped** under the agreed rule: max |delta| vs eager 0.065 / 0.074 / 0.057 at 10 / 5 / 1 steps
+  (limit 0.05). Merged is kept again with the same deviations as the first pod (0.036 / 0.037 /
+  0.044). For scale, 5 vs 10 Euler steps differ by 0.13. This host (AMD EPYC 75F3) ran eager and
+  merged about 2x slower than the Ryzen 9 7950X hosts of the first two pods, with mean GPU use
+  12 % vs 20-25 %, so those timings are host-bound and not used. Its compiled timings (44.2 /
+  36.2 / 30.1 ms) are within 8 % of the second pod: CUDA graphs remove most per-kernel CPU work.
+  Reported timings: eager and merged from the first two pods, compile from the second pod, marked
+  as changing the actions beyond the tolerance. Cost about 0.41 USD (25 min). Part A spend in
+  total about 0.75 USD.
+- **Smoke result (2026-12-06, #22):** CPU training and evaluation-path smokes passed. A40:
+  14.2 s per step at batch 32, compute-bound (GPU 100 %, 39 of 46 GB); the 30k-step plan would cost
+  about $70 (118 A40-hours), above the cap, so the training budget or recipe must change before the
+  full run (decision pending). Hub push and resume of a pi0 checkpoint are still unverified.
+  Balance after the smoke: $10.26.
+- **Step-time comparison (2026-12-06, pod `pi0timing`, commit a3f2ea7, #22):** one A40, batch 32,
+  median of steps 6-20: pi0_lora.args 14.17 s; + `--accelerator.mixed_precision=bf16` 12.27 s
+  (-13 %); + `--policy.empty_cameras=0` 8.27 s (-42 %), 30k steps then about $41 at $0.59/h.
+  The masked camera is computation only: its tokens are excluded from attention in both
+  directions and take no position ids (`make_att_2d_masks`, `cumsum(pad_masks)`), and losses
+  match the baseline to the third decimal. In training the vision tower runs in fp32
+  (`_vision_autocast` is off when `self.training`). Expert-only LoRA on top of AB (vision tower
+  and PaliGemma frozen, 10.2M learnable, commit 3765175): 4.82 s per step (AB control 8.33 s),
+  14.3 GB allocated; 10k steps about $8. Recipe and step-budget decision pending.

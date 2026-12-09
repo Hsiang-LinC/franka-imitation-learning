@@ -1,0 +1,35 @@
+/* Project page styles (D12). Kept small: header, badges, draft markers. */
+
+/* Header: paper project-page convention */
+.pp-header .draft-note { text-align: left; }
+.pp-header { text-align: center; margin: 1.5rem 0 2rem; }
+.pp-header h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 0.5rem; }
+.pp-header .pp-author { color: #555; margin-bottom: 1rem; }
+.pp-buttons a {
+  display: inline-block; margin: 0.2rem; padding: 0.35rem 1rem;
+  border-radius: 999px; background: #2b2b2b; color: #fff; text-decoration: none;
+  font-size: 0.9rem;
+}
+.pp-buttons a:hover { background: #555; }
+.pp-teaser { margin-top: 1.25rem; }
+.pp-teaser img { max-width: 100%; border-radius: 6px; }
+.pp-teaser figcaption, .pp-caption { color: #666; font-size: 0.85rem; margin-top: 0.4rem; }
+
+/* Confidence badges: set by the type of evidence (D12) */
+.badge-ev {
+  display: inline-block; padding: 0.1em 0.55em; margin-right: 0.35em;
+  border-radius: 999px; font-size: 0.72em; font-weight: 600;
+  letter-spacing: 0.02em; vertical-align: 0.15em; white-space: nowrap;
+}
+.badge-ev.confirmed { background: #e3f2e1; color: #1e6b2a; border: 1px solid #9fcf9f; }
+.badge-ev.notsig    { background: #fbf0d6; color: #7a5600; border: 1px solid #e3c579; }
+.badge-ev.exploratory { background: #eceae6; color: #4d4a45; border: 1px solid #c8c4bc; }
+
+/* Embedded notebook cells on the project page: show the figure, not the printed tables */
+#quarto-document-content .quarto-embed-nb-cell .cell-output-stdout { display: none; }
+
+/* Draft markers, removed before publishing */
+.draft-note { color: #8a6d00; background: #fff8e1; border-left: 3px solid #e0b400;
+  padding: 0.3rem 0.7rem; font-size: 0.85rem; margin: 0.5rem 0 1rem; }
+.pp-placeholder { border: 2px dashed #c8c4bc; color: #777; padding: 1.5rem;
+  text-align: center; border-radius: 6px; margin: 1rem 0; font-size: 0.9rem; }

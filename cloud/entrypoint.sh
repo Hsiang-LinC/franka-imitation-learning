@@ -11,6 +11,26 @@
 #   act    GPU pod: three concurrent ACT runs with private Hub checkpoints.
 #   dp     GPU pod: one Diffusion Policy run (official Square image settings, EMA) with private
 #          Hub checkpoints.
+#   pi0smoke  GPU pod (A40): pi0_base + LoRA with configs/square/pi0_lora.args (D16): gated
+#          tokenizer access, 250 steps with one Hub checkpoint at 250 (about 5 GB: adapter with the
+#          fully trained vision tower plus optimizer state), resume from the Hub to 300; step time
+#          and GPU memory for the full-run budget.
+#   pi0timing  GPU pod (A40): step time of pi0_base + LoRA (same args, batch 32) for three
+#          configurations of 20 steps each, no checkpoints: base, A (+ bf16 autocast via
+#          --accelerator.mixed_precision=bf16), AB (A + --policy.empty_cameras=0). Writes
+#          timing_summary.json after each configuration; training lines also go to stdout.
+#          FIL_TIMING_SETTINGS selects settings (default "base A AB"); ABE = AB with LoRA on the
+#          action expert only (vision tower and PaliGemma frozen).
+#   pi0train  GPU pod (A40): production pi0_base + LoRA run (D16): configs/square/pi0_lora.args on
+#          the absolute dataset, 6k steps, adapter checkpoints every 1k uploaded to FIL_PI0_REPO
+#          as they appear, optimizer state for the last step only, held-out loss every 500 steps,
+#          live Trackio snapshots to FIL_TRACKIO_BUCKET.
+#   pi0latency  GPU pod (RTX 4090): Part A of the D16 latency card. Fetches this repo at FIL_REF,
+#          pi0_base at its pinned revision, the evaluated adapter (pi0abs-006000, SHA-256 checked
+#          against configs/square/phase3_pi0_eval_checkpoints.json) and the Square low_dim_v15.hdf5
+#          (env metadata only, pinned revision), installs gcc for torch.compile (the image has none)
+#          and checks compile on a tiny function, then runs jobs/pi0_latency.py offline: eager,
+#          LoRA merged, merged + torch.compile, each at 10/5/1 Euler steps. Writes latency.json.
 #
 # Environment (set in cloud/*.env.json):
 #   FIL_MODE, FIL_REF (repo commit), FIL_HUB_REPO (private report repo),
@@ -152,7 +172,7 @@ stop_trackio_sync() {
 
 final_trackio_sync() {
     # Last snapshot and sync; records the bucket path and snapshot checksums for the report.
-    [[ "$FIL_MODE" =~ ^(act|dp)$ && -n "${TRACKIO_DEST:-}" ]] || return 0
+    [[ "$FIL_MODE" =~ ^(act|dp|pi0train)$ && -n "${TRACKIO_DEST:-}" ]] || return 0
     stop_trackio_sync
     local status=synced
     sync_trackio || { status=failed; log "final trackio sync failed (see trackio_sync.log)"; }
@@ -188,12 +208,13 @@ setup_trackio() {  # bucket preflight, then local-only Trackio in $TRACKIO_LIVE 
     mkdir -p "$TRACKIO_DIR"
 }
 
-check_gpu() {
-    python3 - <<'PY'
+check_gpu() {  # check_gpu [name substring], default RTX 4090
+    python3 - "${1:-RTX 4090}" <<'PY'
+import sys
 import torch
 
-if torch.cuda.device_count() != 1 or "RTX 4090" not in torch.cuda.get_device_name(0):
-    raise SystemExit("Expected one visible RTX 4090")
+if torch.cuda.device_count() != 1 or sys.argv[1] not in torch.cuda.get_device_name(0):
+    raise SystemExit(f"Expected one visible {sys.argv[1]}")
 PY
 }
 
@@ -285,6 +306,85 @@ train() {  # train <name> <args...> ; log in $OUT/<name>.log, exit code recorded
     echo "$name $rc" >> "$OUT/exit_codes.txt"
     log "train $name exit $rc"
     return "$rc"
+}
+
+train_live() {  # like train, but also prints progress, errors and metric lines to stdout
+    # The full log goes to $OUT/<name>.log; stdout gets one line per tqdm/log segment (\r splits),
+    # filtered to step metrics, setup milestones and errors, so `watch_pod.sh logs <id> steps`
+    # shows them live.
+    local name=$1; shift
+    log "train $name: lerobot-train $*"
+    lerobot-train "$@" 2>&1 | tee "$OUT/$name.log" | python3 -u -c '
+import io, re, sys
+keep = re.compile(r"step:[0-9.]+[KMBT]? |^ERROR|^\w*(Error|Exception)\b|out of memory|Killed|"
+                  r"Creating (dataset|policy)|num_learnable_params|mixed_precision")
+noise = re.compile(r"libtorchcodec|libnpp|torchcodec")
+for line in io.TextIOWrapper(sys.stdin.buffer, errors="replace", newline=None):
+    line = line.strip()
+    line = line[line.find("INFO "):] if line.find("INFO ") > 0 else line  # drop a tqdm prefix
+    if keep.search(line) and not noise.search(line):
+        print(f"[{sys.argv[1]}] {line[:400]}", flush=True)
+' "$name"
+    local rc=${PIPESTATUS[0]}
+    echo "$name $rc" >> "$OUT/exit_codes.txt"
+    log "train $name exit $rc"
+    return "$rc"
+}
+
+summarize_timing() {  # summarize_timing <name>... ; per-run step metrics into $OUT/timing_summary.json
+    python3 - "$OUT" "$@" > "$OUT/timing_summary.json" <<'PY'
+import json, re, statistics, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+out, names = Path(sys.argv[1]), sys.argv[2:]
+codes = dict(l.split() for l in (out / "exit_codes.txt").read_text().splitlines() if l.strip()) \
+    if (out / "exit_codes.txt").exists() else {}
+windows = {}
+for l in (out / "timing_windows.txt").read_text().splitlines() if (out / "timing_windows.txt").exists() else []:
+    name, start, end = l.split()
+    windows[name] = (int(start), int(end))
+gpu = []  # (epoch, util %, MiB)
+for l in (out / "gpu.csv").read_text().splitlines()[1:] if (out / "gpu.csv").exists() else []:
+    try:
+        t, util, mem, _ = (x.strip() for x in l.split(","))
+        stamp = datetime.strptime(t, "%Y/%m/%d %H:%M:%S.%f").replace(tzinfo=timezone.utc).timestamp()
+        gpu.append((stamp, float(util.split()[0]), float(mem.split()[0])))
+    except ValueError:
+        continue
+pattern = re.compile(r"step:(\d+) .*?loss:(\S+) .*?data_s:([\d.]+) .*?updt_s:([\d.]+) .*?step_s:([\d.]+)"
+                     r"(?: .*?mem_gb:([\d.]+))?")
+med = lambda xs: round(statistics.median(xs), 3) if xs else None
+summary = {}
+for name in names:
+    log = out / f"{name}.log"
+    text = log.read_text(errors="replace").replace("\r", "\n") if log.exists() else ""
+    steps = {}
+    for m in pattern.finditer(text):
+        steps[int(m[1])] = dict(loss=m[2], data_s=float(m[3]), update_s=float(m[4]), step_s=float(m[5]),
+                                mem_gb=float(m[6]) if m[6] else None)
+    late = [s for k, s in sorted(steps.items()) if 6 <= k <= 20]
+    window = windows.get(name)
+    gpu_in = [g for g in gpu if window and window[0] <= g[0] <= window[1]]
+    summary[name] = dict(
+        exit_code=int(codes[name]) if name in codes else None,
+        steps_logged=len(steps), last_step=max(steps, default=None),
+        median_update_s_6_20=med([s["update_s"] for s in late]),
+        median_step_s_6_20=med([s["step_s"] for s in late]),
+        median_data_s_6_20=med([s["data_s"] for s in late]),
+        max_data_s_6_20=max((s["data_s"] for s in late), default=None),
+        first_step_s=steps.get(1, {}).get("step_s"),
+        peak_mem_gb_allocated=max((s["mem_gb"] for s in steps.values() if s["mem_gb"]), default=None),
+        peak_gpu_mem_mib_nvidia_smi=max((g[2] for g in gpu_in), default=None),
+        median_gpu_util_pct=med([g[1] for g in gpu_in if g[1] > 0]),
+        losses=[steps[k]["loss"] for k in sorted(steps)],
+        non_finite_loss=any(s["loss"].lower() in ("nan", "inf", "-inf") for s in steps.values()),
+        mixed_precision=(re.findall(r"'mixed_precision': '(\w+)'", text) or [None])[0],
+        empty_cameras=(re.findall(r"'empty_cameras': (\d+)", text) or [None])[0],
+        wall_s=window[1] - window[0] if window else None,
+    )
+print(json.dumps(summary, indent=2))
+PY
 }
 
 list_checkpoint() {  # list_checkpoint <name> <run dir>
@@ -519,6 +619,231 @@ dp)
     list_checkpoint dp "$OUT/runs/dp"
     df -h / > "$OUT/disk_after.txt"
     (( failed == 0 )) || exit 1
+    ;;
+pi0smoke)
+    report_env
+    check_gpu "${FIL_GPU_NAME:-A40}" || exit 1
+    monitor
+    # The PaliGemma tokenizer is gated: fail here, before the 14 GB base download.
+    timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
+        || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    MANIFEST_ARGS=$(prepare_training) || exit 1
+    mapfile -t DATA_ARGS <<< "$MANIFEST_ARGS"
+    timeout 60 python3 -c "import urllib.request; urllib.request.urlretrieve('$RAW/configs/square/pi0_lora.args', '/root/fil/pi0_lora.args')" || exit 1
+    mapfile -t PI0_ARGS < <(grep -v -e '^#' -e '^[[:space:]]*$' /root/fil/pi0_lora.args)
+    cp /root/fil/pi0_lora.args "$OUT/"
+    R=$OUT/runs
+    # Tag 000250 does not collide with the ACT smoke's 000100/000150 in the same repo and is its
+    # latest checkpoint, so the resume picks it up. One checkpoint only: Hub quota (D11).
+    train pi0 "${PI0_ARGS[@]}" --policy.device=cuda --policy.pretrained_path=lerobot/pi0_base \
+        --policy.pretrained_revision=6e245399ad403ccf02b8112b73cfdc2633068f38 \
+        --policy.push_to_hub=false --policy.private=true --save_checkpoint_to_hub=true \
+        "--policy.repo_id=$FIL_HUB_REPO" \
+        "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}" "--dataset.episodes=${DATA_ARGS[2]}" \
+        --batch_size=32 --steps=250 --save_freq=250 --log_freq=10 --env_eval_freq=0 \
+        "--num_workers=${FIL_WORKERS_PI0:-4}" --output_dir=$R/pi0 --job_name=pi0 || exit 1
+    list_checkpoint pi0 $R/pi0
+    train pi0_resume_hub "--config_path=$FIL_HUB_REPO" --resume=true --steps=300 \
+        --save_checkpoint_to_hub=false --output_dir=$R/pi0_resume_hub
+    list_checkpoint pi0_resume_hub $R/pi0_resume_hub
+    df -h / > "$OUT/disk_after.txt"
+    ;;
+pi0train)
+    # Production pi0_base + LoRA run (D16 design card, #22): configs/square/pi0_lora.args on the
+    # absolute-action dataset, 6k steps, adapter weights every 1k steps uploaded as they appear,
+    # optimizer state only for the last step; held-out loss on the manifest's 20 validation
+    # episodes (episodes = train + valid, eval_split = 0.1 holds out the last 20, checked on CLAIX
+    # by jobs/pi0_train_smoke.sh).
+    report_env
+    check_gpu "${FIL_GPU_NAME:-A40}" || exit 1
+    timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
+        || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    MANIFEST_ARGS=$(prepare_training "${FIL_PI0_REPO:?}") || exit 1
+    mapfile -t DATA_ARGS <<< "$MANIFEST_ARGS"
+    EPISODES=$(python3 -c "import json; s = json.load(open('$OUT/dataset_manifest.json'))['splits']; print(json.dumps(s['train'] + s['valid'], separators=(',', ':')))") || exit 1
+    setup_trackio || exit 1
+    timeout 60 python3 -c "import urllib.request; urllib.request.urlretrieve('$RAW/configs/square/pi0_lora.args', '/root/fil/pi0_lora.args')" || exit 1
+    mapfile -t PI0_ARGS < <(grep -v -e '^#' -e '^[[:space:]]*$' /root/fil/pi0_lora.args)
+    cp /root/fil/pi0_lora.args "$OUT/"
+    STEPS=${FIL_PI0_STEPS:-6000}; EVERY=${FIL_PI0_SAVE_FREQ:-1000}
+    CKPTS="$OUT/runs/pi0/checkpoints"
+    RUN_ARGS=("${PI0_ARGS[@]}" --policy.device=cuda --policy.pretrained_path=lerobot/pi0_base
+              --policy.pretrained_revision=6e245399ad403ccf02b8112b73cfdc2633068f38
+              --policy.push_to_hub=false --policy.private=true --save_checkpoint_to_hub=false
+              "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}"
+              "--dataset.episodes=$EPISODES" --dataset.eval_split=0.1
+              --eval_steps=500 --max_eval_samples=640
+              --batch_size=32 "--steps=$STEPS" "--save_freq=$EVERY" --log_freq=50 --env_eval_freq=0
+              "--num_workers=${FIL_WORKERS_PI0:-4}"
+              --trackio.enable=true --trackio.project=franka-square-pi0 --trackio.disable_artifact=true
+              "--output_dir=$OUT/runs/pi0" --job_name=pi0)
+    train_live pi0 "${RUN_ARGS[@]}" &
+    JOB_PID=$!
+    monitor pi0 "$JOB_PID"
+    start_trackio_sync
+    # Upload each finished checkpoint's pretrained_model (adapter + fully trained modules, ~1.7 GB).
+    # A step is finished once LeRobot points checkpoints/last at it (update_last_checkpoint runs
+    # after save_checkpoint returns).
+    upload_ready() {
+        local last step
+        # -e: the link target must exist (-f succeeds while the first save is still in progress).
+        last=$(readlink -e "$CKPTS/last" 2>/dev/null) || return 0
+        [[ "$(basename "$last")" =~ ^[0-9]+$ ]] || return 0
+        for dir in "$CKPTS"/[0-9]*; do
+            [[ -d "$dir" ]] || continue
+            step=$(basename "$dir")
+            [[ -e "$OUT/uploaded_$step" || 10#$step -gt 10#$(basename "$last") ]] && continue
+            if timeout 1800 hf upload "$FIL_PI0_REPO" "$dir/pretrained_model" "checkpoints/$step/pretrained_model" \
+                    --repo-type model --commit-message "pi0 checkpoint $step (pod ${RUNPOD_POD_ID:-nopod})" \
+                    >> "$OUT/checkpoint_upload.log" 2>&1; then
+                touch "$OUT/uploaded_$step"; log "uploaded checkpoint $step"
+            else
+                log "upload of checkpoint $step failed, retrying later"
+            fi
+        done
+    }
+    while kill -0 "$JOB_PID" 2>/dev/null; do sleep 60; upload_ready; done
+    failed=0
+    wait "$JOB_PID" || failed=1
+    upload_ready
+    last=$(basename "$(readlink -f "$CKPTS/last" 2>/dev/null)")
+    if [[ -n "$last" && -d "$CKPTS/$last/training_state" ]]; then
+        timeout 1800 hf upload "$FIL_PI0_REPO" "$CKPTS/$last/training_state" "checkpoints/$last/training_state" \
+            --repo-type model --commit-message "pi0 training state $last (pod ${RUNPOD_POD_ID:-nopod})" \
+            >> "$OUT/checkpoint_upload.log" 2>&1 && log "uploaded training state $last" \
+            || { log "training state upload failed"; failed=1; }
+    fi
+    # Every local step must be on the Hub with the same adapter bytes.
+    timeout 300 python3 - "$FIL_PI0_REPO" "$CKPTS" > "$OUT/pi0_checkpoints.json" <<'PY' || { log "pi0 checkpoint verification failed"; failed=1; }
+import hashlib, json, sys
+from pathlib import Path
+from huggingface_hub import HfApi
+repo, root = sys.argv[1], Path(sys.argv[2])
+api = HfApi()
+info = api.model_info(repo, files_metadata=True)
+remote = {f.rfilename: (f.lfs.sha256 if f.lfs else None) for f in info.siblings}
+records = []
+for d in sorted(p for p in root.iterdir() if p.name.isdecimal()):
+    rel = f"checkpoints/{d.name}/pretrained_model/adapter_model.safetensors"
+    with (d / "pretrained_model/adapter_model.safetensors").open("rb") as f:
+        local = hashlib.file_digest(f, "sha256").hexdigest()
+    if remote.get(rel) != local:
+        raise SystemExit(f"{rel}: Hub {remote.get(rel)} != local {local}")
+    records.append(dict(step=int(d.name), adapter_sha256=local))
+print(json.dumps(dict(repo=repo, commit=info.sha, checkpoints=records), indent=2))
+PY
+    du -sh "$CKPTS"/*/pretrained_model "$CKPTS"/*/training_state > "$OUT/checkpoint_sizes.txt" 2>&1
+    df -h / > "$OUT/disk_after.txt"
+    (( failed == 0 )) || exit 1
+    ;;
+pi0timing)
+    report_env
+    check_gpu "${FIL_GPU_NAME:-A40}" || exit 1
+    monitor
+    timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
+        || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    MANIFEST_ARGS=$(prepare_training) || exit 1
+    mapfile -t DATA_ARGS <<< "$MANIFEST_ARGS"
+    timeout 60 python3 -c "import urllib.request; urllib.request.urlretrieve('$RAW/configs/square/pi0_lora.args', '/root/fil/pi0_lora.args')" || exit 1
+    mapfile -t PI0_ARGS < <(grep -v -e '^#' -e '^[[:space:]]*$' /root/fil/pi0_lora.args)
+    cp /root/fil/pi0_lora.args "$OUT/"
+    # No checkpoint is written or pushed; later flags override the args file (empty_cameras).
+    COMMON=("${PI0_ARGS[@]}" --policy.device=cuda --policy.pretrained_path=lerobot/pi0_base
+            --policy.pretrained_revision=6e245399ad403ccf02b8112b73cfdc2633068f38
+            --policy.push_to_hub=false --save_checkpoint=false
+            "--dataset.repo_id=${DATA_ARGS[0]}" "--dataset.revision=${DATA_ARGS[1]}" "--dataset.episodes=${DATA_ARGS[2]}"
+            --batch_size=32 --steps=20 --log_freq=1 --env_eval_freq=0 "--num_workers=${FIL_WORKERS_PI0:-4}")
+    # ABE: AB with LoRA on the action expert only (vision tower and PaliGemma frozen), so no
+    # backward pass runs through the prefix. Later --peft flags override the args file.
+    EXPERT_LORA='--peft.target_modules=.*\.gemma_expert\.model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)'
+    EXPERT_FULL='--peft.full_training_modules=[state_proj,action_in_proj,action_out_proj,action_time_mlp_in,action_time_mlp_out]'
+    # The args file now sets bf16 autocast and empty_cameras=0, so every variant sets both
+    # explicitly: base = no autocast with the empty third camera slot (as in a3f2ea7, which the
+    # #22 timing pods used), A adds bf16, AB also drops the slot.
+    declare -A EXTRA=([base]="--accelerator.mixed_precision=no --policy.empty_cameras=1"
+                      [A]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=1"
+                      [AB]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=0"
+                      [ABE]="--accelerator.mixed_precision=bf16 --policy.empty_cameras=0 $EXPERT_LORA $EXPERT_FULL")
+    NAMES=()
+    for name in ${FIL_TIMING_SETTINGS:-base A AB}; do
+        read -ra extra <<< "${EXTRA[$name]}"
+        start=$(date +%s)
+        train_live "$name" "${COMMON[@]}" "${extra[@]}" "--output_dir=$OUT/runs/$name" "--job_name=$name" \
+            || log "$name failed; continuing with the next configuration"
+        echo "$name $start $(date +%s)" >> "$OUT/timing_windows.txt"
+        NAMES+=("$name")
+        summarize_timing "${NAMES[@]}" || log "timing summary failed"
+    done
+    cat "$OUT/timing_summary.json"
+    ;;
+pi0latency)
+    # D16 latency card, Part A (moved from CLAIX H100 to one RunPod RTX 4090 on 2026-12-09).
+    report_env
+    check_gpu "${FIL_GPU_NAME:-RTX 4090}" || exit 1
+    monitor
+    timeout 300 python3 -c "from transformers import AutoTokenizer as A; t = A.from_pretrained('google/paligemma-3b-pt-224'); print('tokenizer ok:', type(t).__name__, len(t))" \
+        || { log "gated tokenizer not readable with HF_TOKEN"; exit 1; }
+    # torch.compile needs a C compiler for Triton's launcher; the image purges gcc after its build
+    # (containers/lerobot-square/Dockerfile), so install it for this run and fail fast if compile
+    # still cannot build a tiny CUDA function.
+    { apt-get update -qq && apt-get install -y -qq --no-install-recommends gcc libc6-dev; } > "$OUT/apt_gcc.log" 2>&1 \
+        || { log "gcc install failed (see apt_gcc.log)"; exit 1; }
+    gcc --version | head -1 | tee "$OUT/gcc_version.txt"
+    timeout 600 python3 -c "import torch; f = torch.compile(lambda x: x * 2 + 1); print('compile smoke ok:', f(torch.ones(4, device='cuda')).tolist())" \
+        || { log "torch.compile smoke failed"; exit 1; }
+    D=/root/fil/data
+    mkdir -p "$D"
+    # Repository source at FIL_REF (public repo): jobs/, src/ and configs/ come from one commit.
+    timeout 300 python3 - "$FIL_REF" "$D/repo" <<'PY' || { log "repo download failed"; exit 1; }
+import io, sys, tarfile, urllib.request
+ref, dest = sys.argv[1:]
+url = f"https://codeload.github.com/Hsiang-LinC/franka-imitation-learning/tar.gz/{ref}"
+with urllib.request.urlopen(url, timeout=120) as r:
+    data = r.read()
+with tarfile.open(fileobj=io.BytesIO(data)) as t:
+    root = t.getnames()[0].split("/")[0]
+    try:
+        t.extractall("/root/fil/data", filter="data")
+    except TypeError:  # Python without extraction filters; the archive is GitHub's own
+        t.extractall("/root/fil/data")
+import os; os.rename(f"/root/fil/data/{root}", dest)
+print("repo", ref, "->", dest)
+PY
+    # Inputs, each pinned: base model revision, adapter commit + SHA-256, raw dataset revision + SHA-256.
+    timeout 2400 python3 - "$D" <<'PY' > "$OUT/inputs.json" || { log "input download or check failed"; exit 1; }
+import hashlib, json, sys
+from pathlib import Path
+from huggingface_hub import hf_hub_download, snapshot_download
+d = Path(sys.argv[1])
+sha = lambda p: hashlib.file_digest(open(p, "rb"), "sha256").hexdigest()
+entry = next(c for c in json.load(open(d / "repo/configs/square/phase3_pi0_eval_checkpoints.json"))["checkpoints"]
+             if c["name"] == "pi0abs-006000")
+base_rev = "6e245399ad403ccf02b8112b73cfdc2633068f38"
+base = snapshot_download("lerobot/pi0_base", revision=base_rev, local_dir=d / "pi0_base")
+snapshot_download(entry["repo"], revision=entry["commit"], allow_patterns=[entry["folder"] + "/*"],
+                  local_dir=d / "ckpt")
+ckpt = d / "ckpt" / entry["folder"]
+adapter = sha(ckpt / "adapter_model.safetensors")
+if adapter != entry["adapter_sha256"]:
+    raise SystemExit(f"adapter SHA-256 {adapter} != manifest {entry['adapter_sha256']}")
+data_rev = "74fa018461f479cd9fd15b924a16103012096203"
+hdf5 = hf_hub_download("robomimic/robomimic_datasets", "v1.5/square/ph/low_dim_v15.hdf5", repo_type="dataset",
+                       revision=data_rev, local_dir=d / "robomimic")
+data_sha = sha(hdf5)
+if data_sha != "45d8cabb6d57a4c03e839aa5e4b3e58fb60fe8bd20e1951fec563a2abfd14951":  # Hub LFS hash, docs/BASELINE.md
+    raise SystemExit(f"low_dim_v15.hdf5 SHA-256 {data_sha} does not match docs/BASELINE.md")
+print(json.dumps(dict(base=dict(repo="lerobot/pi0_base", revision=base_rev, path=base),
+                      checkpoint=dict(entry, path=str(ckpt)),
+                      dataset=dict(repo="robomimic/robomimic_datasets", revision=data_rev, path=hdf5, sha256=data_sha)),
+                 indent=1))
+PY
+    cat "$OUT/inputs.json"
+    ( cd "$D/repo" && MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa PYTHONPATH="$D/repo/src" \
+        HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCHINDUCTOR_CACHE_DIR=/root/fil/inductor \
+        python3 jobs/pi0_latency.py --checkpoint "$D/ckpt/checkpoints/006000/pretrained_model" \
+        --base "$D/pi0_base" --dataset "$D/robomimic/v1.5/square/ph/low_dim_v15.hdf5" \
+        --out "$OUT/latency.json" ) 2>&1 | tee "$OUT/pi0_latency.log"
+    (( PIPESTATUS[0] == 0 )) || { log "pi0_latency.py failed"; exit 1; }
     ;;
 *)
     log "unknown FIL_MODE '$FIL_MODE'"

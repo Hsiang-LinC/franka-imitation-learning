@@ -1,0 +1,267 @@
+---
+pagetitle: "Imitation learning on robomimic Square: BC-RNN, ACT, Diffusion Policy and pi0"
+title-block-style: none
+toc-title: "On this page"
+---
+
+::: {.pp-header}
+# Imitation learning on robomimic Square: BC-RNN, ACT, Diffusion Policy and pi0 under one evaluation protocol {.unnumbered .unlisted}
+
+::: {.pp-author}
+Hsiang-Lin Chan · 2026
+:::
+
+::: {.pp-buttons}
+[Code](https://github.com/Hsiang-LinC/franka-imitation-learning)
+[Notebooks](notebooks/06_pi0_results.ipynb)
+[Models](https://huggingface.co/Hsiang-Lin)
+[Issues](https://github.com/Hsiang-LinC/franka-imitation-learning/issues)
+:::
+
+::: {.pp-teaser}
+![](docs/media/square_s1_ep08_pi0_act_dpabs.gif){fig-alt="pi0 + LoRA, ACT and Diffusion Policy with absolute actions on the same report initial state. All three place the nut on the peg. pi0 closes the gripper later and finishes at step 235, ACT at 138 and Diffusion Policy at 150."}
+
+::: {.pp-caption}
+Same initial state, three policies (report set, episode 8). All three succeed. pi0 + LoRA grasps later and takes 235 steps, ACT 138 and Diffusion Policy 150.
+:::
+:::
+:::
+
+## At a glance
+
+Four robot policies (BC-RNN, ACT, Diffusion Policy and a LoRA-fine-tuned pi0 VLA) go from 180 demonstrations of a simulated Franka nut-insertion task to closed-loop evaluation and GPU inference latency. Every comparison is paired on the same initial states, with decision rules written before each run. This catches what training curves hide: pi0's lowest-validation-loss checkpoint succeeds in 22 of 50 episodes, the checkpoint chosen by rollouts in 47.
+
+| Policy (inputs) | Report successes | Wilson 95% |
+|---|---|---|
+| BC-RNN, epoch 1100 (state only) | 37/50 | 60–84% |
+| ACT, chunk 8, 100k (RGB + proprioception) | 47/50 | 84–98% |
+| Diffusion Policy, delta actions, 160k | 40/50 | 67–89% |
+| Diffusion Policy, absolute actions, 160k | 47/50 | 84–98% |
+| pi0 + LoRA, absolute actions, 6k | 43/50 | 74–93% |
+
+One training seed per policy, simulation only, intervals about ±10 points wide: see [Limitations](#limitations).
+
+- [Confirmed]{.badge-ev .confirmed} **Validation loss picked the worst checkpoint.** pi0's held-out loss doubled from 2k to 6k steps while success rose from 22 to 47 of 50 (paired, p = 4e-7). → [F1](#f1)
+- [Exploratory]{.badge-ev .exploratory} **The three action-chunking policies show no evidence of a difference in success.** pi0 + LoRA 43/50, ACT and DP absolute 47/50 each (paired tests, p ≥ 0.34). Their few failures sit at different stages. → [F3](#f3)
+- [Not significant]{.badge-ev .notsig} **One flow step and merged LoRA cut pi0's latency per chunk from 181 to 38 ms, with no evidence of lower success.** Report set 43 vs 43 for 10 vs 1 steps (6 vs 6 discordant, p = 1), selection set 47 vs 46. [Exploratory]{.badge-ev .exploratory} The same count hides a shift: grasp failures fall from 4 to 1, insertion failures rise from 1 to 5. → [F4](#f4)
+
+## Results
+
+The four RGB policies reach 80–94% of the 50 report episodes, and the paired tests show no evidence of a difference between pi0, ACT and DP absolute.
+
+{{< embed notebooks/06_pi0_results.ipynb#report-all >}}
+
+Paired outcomes per initial state on the report set: each column is one initial state, so a failure shared by several policies lines up vertically.
+
+{{< embed notebooks/06_pi0_results.ipynb#report-grid >}}
+
+## Evaluation protocol
+
+Every success rate on this page comes from one frozen evaluator, and every comparison pairs two policies on the same initial states.
+
+![](site/figures/pipeline.png){fig-alt="Evaluation pipeline: data, training, selection on 50 initial states, report on 50 held-out initial states used once, paired analysis with failure stages. Ablations take the same path. Rules and predictions are fixed before each run."}
+
+*Figure 1. Evaluation pipeline behind every result on this page.* Checkpoints are selected on 50 initial states and reported once on 50 held-out initial states. Failure analysis assigns each failed episode to the task stage where it stopped. Comparisons use paired statistical tests and thresholds fixed before each run.
+
+1. **Fixed initial states, checked by hash.** Two sets of 50 initial states (nut pose and robot state): a selection set and a report set. Each episode records a fingerprint of its initial simulator state, and a mismatch fails the run.
+2. **Selection and report kept apart.** Checkpoints and settings are chosen on the selection set only. The chosen one runs on the report set once, and that is the number reported.
+3. **Closed-loop success, not loss.** An episode succeeds when the simulator's task check passes within 400 steps (20 s at 20 Hz). Validation loss is logged but never used to pick a checkpoint.
+4. **Uncertainty on every rate.** Each rate carries a Wilson 95% interval. At 50 episodes and about 85% success, the interval spans roughly ±10 points.
+5. **Paired tests, fixed wording.** Two policies are compared with an exact McNemar test on the discordant pairs (one succeeds, the other fails, on the same initial state). p ≥ 0.05 is reported as “no evidence of a difference”, never as “equal”.
+6. **Rules and predictions before the run.** The selection rule, any tolerance and a written prediction are recorded in the issue tracker before results are seen.
+7. **One stage per failure.** A frozen classifier labels each failed episode by the furthest stage it reached: grasp, transport, place or insert. Its thresholds are versioned by hash, and labels were spot-checked against clips.
+
+**How strongly each claim is supported.** Every finding carries one badge, set by the type of evidence:
+
+- [Confirmed]{.badge-ev .confirmed} the rule or test was recorded before the run, and p < 0.05.
+- [Not significant]{.badge-ev .notsig} the test was recorded before the run, and p ≥ 0.05.
+- [Exploratory]{.badge-ev .exploratory} found after looking at the data. It needs fresh initial states to confirm.
+
+## Findings
+
+Each finding opens with how strongly the data support it, then gives the numbers and one figure or clip.
+
+### F1. Lowest validation loss picked the worst checkpoint {#f1}
+
+[Confirmed]{.badge-ev .confirmed} Selection set, paired, p = 4e-7.
+
+pi0's 2k checkpoint had the lowest held-out loss (0.148) and the lowest success, 22 of 50. Success then rose to 47 of 50 at 6k while held-out loss more than doubled, to 0.331. On the same initial states, 26 episodes flipped from failure to success and 1 the other way.
+
+robomimic reports the same pattern for BC and BC-RNN on Square: the lowest-validation-loss checkpoint falls far below the best one, 7.3% vs 84.0% for BC-RNN on low-dimensional inputs [1]. Here the two were even inversely related. A checkpoint picked by loss would have failed more than half of its episodes.
+
+{{< embed notebooks/06_pi0_results.ipynb#pi0-selection >}}
+
+### F2. Absolute actions point to fewer Diffusion Policy failures {#f2}
+
+[Not significant]{.badge-ev .notsig} Same direction on both sets, p = 0.092.
+
+Diffusion Policy predicting absolute end-effector targets succeeded in 47 of 50 report episodes, against 40 with delta actions. The selection set points the same way, 44 vs 39. The pre-registered paired test gave 10 vs 3 discordant episodes, p = 0.092. At 50 episodes this test had about 0.29 power for a gain of this size, so a real effect could easily go undetected.
+
+The gain sits at the grasp. With delta actions, DP's most common failure is never getting hold of the nut. Over both sets, absolute actions rescue 8 of DP delta's 9 grasp failures and add 4 new failures at other stages. This agrees with the Diffusion Policy paper, which found position control better than velocity control.
+
+::: {.pp-teaser}
+![](docs/media/square_s1_ep34_act_dp_delta_abs.gif){fig-alt="Same initial state: DP delta presses on the nut with an open gripper, ACT and DP absolute succeed."}
+
+::: {.pp-caption}
+Same initial state: DP delta presses on the nut with an open gripper, ACT and DP absolute succeed (report set, episode 34).
+:::
+:::
+
+### F3. Grasp is pi0's hardest stage {#f3}
+
+[Exploratory]{.badge-ev .exploratory} The failure sub-types were defined after looking at the episodes.
+
+Grasp is pi0's most common failure stage at 2k and at the selected 6k checkpoint, on both sets. It is also the stage that training fixed most: 16 grasp failures of 50 at 2k, 2 at 6k (selection set).
+
+From 3k on, pi0 reaches the handle and closes the gripper there, as the demonstrations do. Its largest grasp sub-type is touching the nut with both finger pads without lifting it (17 of 35), often with repeated open-close switching. DP with absolute actions fails the same way (4 of 4). DP with delta actions instead closes away from the handle (5 of 9).
+
+The other policies show no shared pattern. On the report set ACT's 3 failures are at place and insert, but on the selection set they spread over grasp, place and insert.
+
+{{< embed notebooks/06_pi0_results.ipynb#pi0-grasp >}}
+
+### F4. Deployment: latency and fewer flow steps {#f4}
+
+[Not significant]{.badge-ev .notsig} Report set 43 vs 43 of 50 (6 vs 6 discordant, p = 1). [Exploratory]{.badge-ev .exploratory} The failure shift.
+
+With the same weights and no retraining, two inference settings cut pi0's latency per chunk from 181 ms to 38 ms on an RTX 4090. That is shorter than one 20 Hz control step (50 ms).
+
+- **Fewer flow steps.** One Euler step instead of ten showed no evidence of lower success (43 vs 43 of 50 on the report set).
+- **LoRA merged into the base weights.** This changes the actions by at most 0.044, within the agreed tolerance of 0.05.
+
+{{< embed notebooks/07_pi0_latency.ipynb#latency-table >}}
+
+*Table 1. pi0 inference latency per 50-action chunk.* One RTX 4090, batch 1, median of 200 calls. d is the inference delay in 20 Hz control steps, d = floor(latency / 50 ms). Success is out of 50 and was measured with the unmerged policy. A level is kept only if its actions stay within 0.05 of eager over the 8 executed steps. Compiled timings use `max-autotune`.
+
+**Latency breakdown.** A line through the eager timings at 10, 5 and 1 steps fits them within 0.1 ms: about 45 ms for the prefix and fixed overhead, plus 13.6 ms per Euler step.
+
+- **Merging LoRA saved 42 % at 10 steps.** The prediction recorded before the run was 10 %. Unmerged, each of the 252 adapted layers runs extra low-rank matrix products, and the action expert repeats them at every Euler step. Merging is a standard step when deploying a LoRA model. Here it cut the cost per step from 13.6 to about 7.4 ms.
+- **Compilation cut the cost per step to about 1.5 ms**, so the prefix became the larger part. It also moved the actions beyond the tolerance, so it is not part of the claim above.
+- **Eager timing depends on the host CPU.** On a slower host CPU, eager latency doubled while compiled latency rose by 8–10 %. Mean GPU use stayed at 12–25 %. This points to the eager policy spending much of its time launching GPU kernels one at a time, which compilation largely removes.
+
+{{< embed notebooks/07_pi0_latency.ipynb#latency-steps >}}
+
+*Figure 2. Latency per chunk against the number of Euler steps.* Points are medians of 200 calls on one RTX 4090. Lines are fits of a fixed part plus a cost per Euler step. The dashed level changed the actions beyond the tolerance.
+
+[Exploratory]{.badge-ev .exploratory} **The same count hides a shift.** On the report set, 12 of 50 episodes changed outcome: 6 succeeded only with ten steps and 6 only with one. Only one initial state failed under both settings.
+
+- **Report set:** grasp failures fell from 4 to 1, and insertion failures rose from 1 to 5.
+- **Both sets (100 initial states):** grasp failures fell from 6 to 3, and insertion failures rose from 1 to 6.
+
+One possible reading: one Euler step returns roughly the conditional mean action. This may smooth out the open/close switching seen in failed grasps (F3), but lose precision during insertion, where the demonstrated actions may vary more. This reading was formed after looking at the data and needs fresh initial states to confirm.
+
+**Next steps.**
+
+- **Ten steps at almost no extra cost.** Compiled, ten Euler steps take 41 ms and one step takes 27 ms, so the ten-step behaviour costs only 14 ms more. Compilation changed the actions beyond the tolerance, so a closed-loop run must first show that the compiled policy keeps its success.
+- **Different step counts per stage.** The shift above suggests one step during the grasp and ten during insertion. A first test needs no rollouts: compare the spread of ten-step samples between stages. If insertion shows the larger spread, the next test switches the step count at run time from the gripper state, on fresh initial states.
+
+{{< embed notebooks/07_pi0_latency.ipynb#chunk-timeline >}}
+
+*Figure 3. Chunk timeline at 20 Hz for the evaluated setting (eager, 10 Euler steps, 181 ms).* Each box is one executed action, numbered by its index in the chunk. Synchronous (as evaluated): after 8 actions the arm holds its last target until the next chunk arrives. Asynchronous (see Sim-to-real, Timing): the next chunk is computed while the arm moves, and its first 4 actions belong to ticks that have already passed. With the merged policy at one Euler step (38 ms), inference is shorter than one control step.
+
+## Question and setup
+
+The robot, task, data and evaluator stay fixed. Only the learned policy and its execution settings change.
+
+**Task.** robomimic Square: pick up a square nut by its handle and place it over a peg. A simulated Franka Panda runs operational-space control at 20 Hz, with 400 steps (20 s) per episode. The data are robomimic's 200 proficient-human demonstrations, split into 180 for training and 20 for validation.
+
+**Inputs.** ACT, Diffusion Policy and pi0 see two 84×84 RGB cameras (front and wrist) plus proprioception. BC-RNN reads the true object pose instead of images, so it is labelled state-only and is not a controlled comparison.
+
+**Policies.**
+
+| Policy | Code | Inputs | Actions | Training |
+|---|---|---|---|---|
+| BC-RNN | robomimic | object pose + proprioception | delta pose, 1 per step | from scratch, epoch 1100 selected |
+| ACT | LeRobot 0.7.0 | 2 cameras + proprioception | delta pose, chunk of 8 | from scratch, 100k steps |
+| Diffusion Policy | LeRobot 0.7.0 | 2 cameras + proprioception | delta or absolute pose, 16 predicted, 8 executed | from scratch, 160k steps |
+| pi0 + LoRA | LeRobot 0.7.0 | 2 cameras + proprioception + task text | absolute pose, 50 predicted, 8 executed | pi0_base + LoRA r = 32, 6k steps |
+
+The chunked policies all execute 8 actions (0.4 s) before predicting again.
+
+![](site/figures/pi0_lora.png){fig-alt="pi0 + LoRA as trained here. Two cameras and the task prompt form the prefix, computed once per chunk. The action expert reads it through the KV cache and runs N Euler steps to produce 50 actions, of which 8 are executed. Blue parts are trained in full. Hatched parts are frozen with LoRA r = 32."}
+
+*Figure 4. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8 (the pi0 paper executes 16 on its 20 Hz Franka setup). Layout after Black et al. 2024, Fig. 3 [2].
+
+## Limitations
+
+These are single-run, simulation-only results with intervals about ±10 points wide.
+
+- **One training seed per policy.** Run-to-run variance is not measured, so a difference between policies may partly be a difference between runs.
+- **50 initial states per set.** The paired test detects a 10-point difference with power of only about 0.3. Most comparisons here end in “no evidence of a difference” for that reason.
+- **One task, one robot, simulation only.** Nothing here is tested on hardware.
+- **Not a controlled method ranking.** The policies differ in code base, inputs, action space and training budget.
+- **Some findings are exploratory.** The grasp sub-types (F3) and the failure shift at one flow step (F4) were found by looking at the data. They need fresh initial states to confirm.
+- **Undertraining is possible.** Success was still rising at the last ACT and pi0 checkpoints.
+- **Desktop GPUs only.** Latency was measured with output-preserving speed-ups only. Quantization, TensorRT export and on-robot (edge) hardware were not tested.
+
+## From simulation to a real robot
+
+Nothing here was run on hardware. Each part names one gap between this simulation and a real Franka, and how it could be closed.
+
+### Timing
+
+In simulation the world waits for the policy, so inference time never affects success. On a real arm at 20 Hz, every 50 ms of inference is a control step without a fresh command. pi0 predicts 50 actions and executes 8, so it pays this delay every 0.4 s.
+
+Cutting the flow steps from 10 to 1 gave 43 vs 43 of 50 successes on the report set (47 vs 46 on the selection set), no evidence of a difference. One Euler step returns roughly the conditional mean action, so this suggests the Square demonstrations are close to unimodal given the observation. The latency saving is bounded, because the vision-language prefix runs once per chunk however many steps the action expert takes (45 ms of the 181 ms eager chunk, see F4).
+
+On hardware, the first measurement is the age of the observation when its action executes, from camera exposure to motor command. Inference can then run asynchronously: the next chunk is computed while the arm keeps executing the current one, and the new chunk's first d actions, which cover the steps executed during inference, are skipped (Figure 3, bottom row). The 42 unexecuted actions act as a buffer: if inference runs late, the arm continues on the old plan instead of pausing. The cost is a possible jump where the two chunks meet. Real-time chunking [3] reduces it by guiding the new chunk to agree with the part of the old chunk it overlaps.
+
+Future work: this can be tested in simulation before any hardware is involved. On the same paired initial states, the evaluator would compare synchronous execution, pausing d control steps before each chunk, with asynchronous execution, with and without real-time chunking. Each setting gives a success-versus-delay curve, so a latency measured on any hardware can be read as an expected success rate. The curves are optimistic, because real delays vary from step to step.
+
+### Evaluation on hardware
+
+In simulation an initial state is a seed, and a hash proves that both policies started from it. On hardware the pairing remains but the hash is lost. Following hardware evaluation practice [4, 5], both policies would start from the same fixed list of physical initial states (nut pose and robot configuration), reset by matching a live camera image to an overlay of a reference photo, or with marks in the scene. On each initial state the policies run back to back in random order, and the person resetting the scene does not know which runs next, so reset errors add noise but no bias. Pairing matters even more than in simulation, because each trial is expensive and paired comparisons need fewer trials for the same power.
+
+Real trials are expensive, so the smallest difference worth detecting should be fixed before running, accepting that a small trial count shows only large effects. At 17 of 20 successes the Wilson 95% interval spans 64–95%, which says more than a bare p-value. Without simulator state, failures cannot be classified automatically, so a person would score each episode from video against a progress rubric (grasp, transport, place, insert). This separates policies that fail at different stages. Simulation stays the screen: only settings that hold up there go to hardware.
+
+### Perception
+
+The policies here see 84 × 84 renders, which pi0 receives upscaled to 224 × 224. A real camera can supply the resolution pi0 was pre-trained at, and its pre-training mixture includes a two-camera Franka setup [2]. The adapter trained here would not transfer, however: its vision tower was trained in full on renders. A hardware version would be fine-tuned again from pi0_base on real demonstrations, with the same LoRA recipe and evaluation protocol.
+
+Rendered images are also cleaner than camera images. A real scene adds lighting changes, reflections, occlusion by the arm, motion blur and sensor noise. The wrist camera is affected most, because it moves and sits close to the scene. There are two remedies: augmenting the training images with these effects, or training on real images. Training on real images removes the gap but also the simulator as a test bed, because the policy would then be evaluated on renders it was not trained on. Real-to-sim evaluation narrows this by making the simulator look like the real scene, for example by overlaying real backgrounds and object textures [6].
+
+Before training, the camera poses would be fixed and the run-time images checked against the demonstrations (resolution, colour, crop). The grasp failures of the selected checkpoint (6 of 100 episodes) are too few and too mixed to say whether better images would remove them.
+
+### Control stack
+
+In simulation, robosuite's operational-space controller turns each 20 Hz target pose into joint torques using the simulator's own dynamics model, so targets are tracked almost exactly. On the real arm the same absolute target poses would go to a Cartesian impedance controller in Franka's 1 kHz real-time loop. Its dynamics model is approximate, so targets are tracked less closely. The 20 Hz targets would have to be interpolated into a smooth 1 kHz stream: commands that exceed the arm's velocity, acceleration or jerk limits stop the motion with an error, and if no command arrives for 20 consecutive cycles (20 ms) the loop is stopped.
+
+The impedance gains would be tuned on hardware, above all for the insertion, where a compliant arm can slide the nut onto the peg instead of jamming. Gains that are too stiff raise contact forces and can trip the arm's collision reflexes, which stop the motion with an error when estimated external forces or torques exceed configurable thresholds.
+
+The gripper adds a further gap. The simulated gripper takes a new command at every step. On the real Franka Hand, move and grasp are blocking commands that run until they finish or are stopped, so a new command waits for the previous one. pi0's failed grasps often switch between open and closed (F3), so on hardware a late open command could wait behind a grasp, or a grasp behind an open. One fix is to change the gripper command only after the policy's output has persisted for several steps, tested first in simulation.
+
+### What should transfer
+
+Methods transfer, numbers do not, and mechanisms need to be re-tested on hardware.
+
+| Result | On hardware | Why | How to test it |
+|---|---|---|---|
+| Evaluation protocol | Transfers. | It is a method, not a property of the simulator. | Apply the same rules to paired physical initial states (see Evaluation on hardware). |
+| F1: validation loss vs. success | The lesson transfers. The selected checkpoint does not. | Held-out loss measures how closely the policy imitates the demonstrations, not whether it completes the task. robomimic reports the same gap on Square [1]. | Select by rollouts again. Real rollouts are slow, so a cheaper selection signal becomes more valuable. |
+| Success rates | Do not transfer. | Physics, images and the controller all change. | — |
+| F2: absolute actions | The direction may transfer. | Absolute targets do not accumulate drift, but they tie the policy to the camera placement used in training. | Compare both action types on paired initial states. |
+| F3: grasp failures | Grasp may remain the weakest stage, and its sub-types need re-checking. The open/close switching may worsen with blocking gripper commands (see Control stack). | In the same simulator the demonstrations and pi0's successful episodes lift the nut, so the physics permits the grasp. The failures point to the policy: pi0 touches the nut with both finger pads but does not lift it, often switching between open and closed. | Score hardware episodes with the progress rubric (see Evaluation on hardware). |
+| F4: one flow step | The latency structure transfers. Equal success may not. | The prefix runs once per chunk on any hardware. One Euler step returns roughly the mean action chunk. Noisier real images and demonstrations from several operators may make the actions more multi-modal, and there a mean action fails more often. | First in simulation: compare the spread of 10-step samples between task stages, and the success-versus-delay curves (see Timing). Then compare 1 and 10 steps on hardware, and measure latency on the deployment GPU. |
+
+## Evidence and reproduction
+
+- **Analysis notebooks**, committed with their outputs: phase-1 BC-RNN ([02](notebooks/02_bc_rnn_baseline.ipynb)), ACT and Diffusion Policy ([05](notebooks/05_phase2_results.ipynb)), pi0 ([06](notebooks/06_pi0_results.ipynb)), latency ([07](notebooks/07_pi0_latency.ipynb)).
+- **Issue tracker**: every design card, prediction and run record, written before results.
+- **Model cards** on the Hugging Face Hub for the ACT and Diffusion Policy checkpoints, with commits and settings. The pi0 adapter card is still to be written.
+- **Pinned environment**: robosuite 1.5.1, MuJoCo 3.2.7, robomimic 0.5, LeRobot 0.7.0, one container image by digest.
+- **Reproduce one number**: one command runs the evaluator on a pinned checkpoint and checks the initial-state hashes.
+
+**How this was built.** The experiment design, decisions and analysis are mine. Claude Code assisted with the code, figures and writing.
+
+### References {.unnumbered}
+
+[1] A. Mandlekar, D. Xu, J. Wong, S. Nasiriany, C. Wang, R. Kulkarni, L. Fei-Fei, S. Savarese, Y. Zhu, R. Martín-Martín. *What Matters in Learning from Offline Human Demonstrations for Robot Manipulation.* CoRL 2021. [arXiv:2108.03298](https://arxiv.org/abs/2108.03298).
+
+[2] K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai, L. Groom, K. Hausman, B. Ichter, et al. *π0: A Vision-Language-Action Flow Model for General Robot Control.* RSS 2025. [arXiv:2410.24164](https://arxiv.org/abs/2410.24164).
+
+[3] K. Black, M. Y. Galliker, S. Levine. *Real-Time Execution of Action Chunking Flow Policies.* NeurIPS 2025. [arXiv:2506.07339](https://arxiv.org/abs/2506.07339).
+
+[4] TRI LBM Team. *A Careful Examination of Large Behavior Models for Multitask Dexterous Manipulation.* [arXiv:2507.05331](https://arxiv.org/abs/2507.05331), 2025.
+
+[5] H. Kress-Gazit, K. Hashimoto, N. Kuppuswamy, P. Shah, P. Horgan, G. Richardson, S. Feng, B. Burchfiel. *Robot Learning as an Empirical Science: Best Practices for Policy Evaluation.* [arXiv:2409.09491](https://arxiv.org/abs/2409.09491), 2024.
+
+[6] X. Li et al. *Evaluating Real-World Robot Manipulation Policies in Simulation.* CoRL 2024. [arXiv:2405.05941](https://arxiv.org/abs/2405.05941).

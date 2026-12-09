@@ -1,98 +1,123 @@
 # Franka Imitation Learning
 
-Hands-on imitation learning on simulated Franka Panda manipulation (robosuite + MuJoCo,
-robomimic data: Lift → Can → Square). Reproduce a BC-RNN baseline, then ACT and Diffusion
-Policy on the same evaluator, then demonstration budget, action execution horizon and a VLA.
-Progress is measured by closed-loop task success, not training loss.
+Four robot policies learn a simulated Franka nut-insertion task (robomimic Square) from 180
+demonstrations: BC-RNN, ACT, Diffusion Policy and a LoRA-fine-tuned pi0 vision-language-action
+model. All of them run through one frozen evaluator, and every comparison is paired on the same
+initial states. Progress is measured by closed-loop task success, not training loss.
 
-## Plan
+**[Project page](https://hsiang-linc.github.io/franka-imitation-learning/)** ·
+[Models on the Hub](https://huggingface.co/Hsiang-Lin) ·
+[Analysis notebooks](notebooks/README.md) ·
+[Issues](https://github.com/Hsiang-LinC/franka-imitation-learning/issues)
 
-1. **Baseline:** Lift warm-up, then BC-RNN on Square: replay, train, reload,
-   evaluate with metrics and video.
-2. **ACT and Diffusion Policy:** same data, observations, executed horizon and frozen
-   evaluator; DP with its paper settings, ACT with a small hyperparameter sweep (D13).
-3. **Controlled improvements:** one-factor sweeps, failure analysis, reproducible report.
+![pi0 + LoRA, ACT and Diffusion Policy (absolute actions) on the same report initial state. All three succeed. pi0 grasps later and takes 235 steps, ACT 138 and Diffusion Policy 150.](docs/media/square_s1_ep08_pi0_act_dpabs.gif)
 
-Two tracks run side by side: upstream code (robomimic) produces reported
-results; small from-scratch implementations explain how the methods work.
+*Same initial state, three policies (report set, episode 8). All three succeed. pi0 + LoRA
+grasps later and takes 235 steps, ACT 138 and Diffusion Policy 150.*
 
-## Results so far
+## Results
 
-Square (robomimic proficient-human demos, 180 for training), 50 held-out report resets
-(seed 1). Every policy runs in the same frozen evaluator: same initial states, 400-step horizon,
-robosuite success check, 8 executed steps per prediction. Checkpoints were chosen on a separate
-set of 50 selection resets (seed 0).
+Square, 50 held-out report initial states (seed 1), used once. Checkpoints were chosen on a
+separate set of 50 selection initial states (seed 0). Same evaluator for every policy:
+400-step horizon at 20 Hz, robosuite's success check, 8 executed actions per prediction.
 
-| Policy (inputs) | Successes | 95% Wilson |
+| Policy (inputs) | Report successes | Wilson 95% |
 |---|---|---|
-| BC-RNN, robomimic, epoch 1100 (state only: object pose + proprioception) | 37/50 (74%) | 60–84% |
-| ACT, LeRobot, chunk 8, 100k steps (RGB + proprioception) | 47/50 (94%) | 84–98% |
-| Diffusion Policy, LeRobot, delta actions, 160k (RGB + proprioception) | 40/50 (80%) | 67–89% |
-| Diffusion Policy, LeRobot, absolute actions, 160k (RGB + proprioception) | 47/50 (94%) | 84–98% |
+| BC-RNN, robomimic, epoch 1100 (state only) | 37/50 | 60–84% |
+| ACT, LeRobot, chunk 8, 100k steps (RGB + proprioception) | 47/50 | 84–98% |
+| Diffusion Policy, LeRobot, delta actions, 160k | 40/50 | 67–89% |
+| Diffusion Policy, LeRobot, absolute actions, 160k | 47/50 | 84–98% |
+| pi0 + LoRA (r = 32), absolute actions, 6k steps | 43/50 | 74–93% |
 
-![ACT, DP delta and DP absolute on the same report reset (seed 1, episode 8); all three succeed](docs/media/square_s1_ep08_act_dp_delta_abs.gif)
+Main findings. The evidence label says how far each one holds:
 
-*Same report reset for all three RGB policies (seed 1, episode 8), chosen as the reset where all
-three succeed with step counts closest to their medians. Label bar: step t and gripper command.*
+- **Validation loss picked the worst checkpoint** (confirmed). pi0's held-out loss doubled from
+  2k to 6k steps while success rose from 22 to 47 of 50 (paired, p = 4e-7).
+- **No evidence of a difference between the three action-chunking policies** (exploratory).
+  pi0 + LoRA 43/50, ACT and Diffusion Policy (absolute) 47/50 each, paired tests p ≥ 0.34.
+- **One flow step and merged LoRA cut pi0's latency per chunk from 181 to 38 ms** on an RTX 4090,
+  with no evidence of lower success (43 vs 43 on the report set, p = 1).
+- **Absolute actions help Diffusion Policy** (consistent, not significant): +14 points over delta
+  actions, p = 0.092 at n = 50.
 
-![Square report resets: success with 95% Wilson intervals](docs/figures/square_phase2_report.png)
+The [project page](https://hsiang-linc.github.io/franka-imitation-learning/) has the figures,
+failure analysis, latency breakdown and limitations. One training seed per policy, simulation
+only, intervals about ±10 points wide.
 
-Findings, with how far each one holds:
+## Reproduce
 
-1. **RGB policies match or beat the state-only baseline** (descriptive): ACT and DP with absolute
-   actions reach 94% from camera images vs 74% for BC-RNN with the true object pose. Inputs, code and
-   training budget differ, so this is not a controlled comparison.
-2. **Absolute actions help Diffusion Policy** (consistent, not confirmed): +14 percentage points over
-   delta actions, in the same direction on both reset sets and in line with the Diffusion Policy
-   paper's position-control result. The pre-registered paired test gave p = 0.092 (power ≈ 0.29
-   at n = 50), so it is not significant.
-   With delta actions DP's most common failure is never getting hold of the nut; absolute actions
-   halve these grasp failures (seeds 0 + 1: 8 of 9 rescued, 4 new elsewhere) and show no insertion
-   failures at the selected checkpoint (seeds 0 + 1).
+Everything runs from the public container image
+`ghcr.io/hsiang-linc/franka-il-lerobot-square@sha256:c15771e77b6332985f20a2f1f421cfa6700fce29d37ea739a8d6d7975316aa81`
+(LeRobot 0.7.0, robosuite 1.5.1, MuJoCo 3.2.7). The `jobs/` scripts are Slurm jobs for the
+RWTH CLAIX cluster (Apptainer, CPU). The paths in them assume `$HPCWORK/franka-il`.
 
-   ![Same reset: DP delta presses down on the nut with an open gripper and never lifts it; ACT and DP absolute succeed](docs/media/square_s1_ep34_act_dp_delta_abs.gif)
+### Reproduce the datasets
 
-   *Seed 1, episode 34, one of the 4 report resets (8 over both seeds) where DP delta fails at the grasp and
-   DP absolute succeeds.*
-3. **DDIM with 10 steps runs about 4× faster than DDPM with 100 steps** (exploratory, selection resets):
-   39 vs 40/50 successes, no visible change. Task time is the same for every policy (about 7.3 s simulated);
-   only the compute per step differs.
+The LeRobot datasets used for training are not published. They are derived from the robomimic
+Square ph data, which states no redistribution license (its MIT license covers the code).
+Rebuild them from the public robomimic files:
 
-   ![Task time vs compute cost per control step](docs/figures/square_phase2_compute.png)
+1. Download `v1.5/square/ph/low_dim_v15.hdf5` from the Hugging Face dataset
+   `robomimic/robomimic_datasets` at revision `74fa018461f479cd9fd15b924a16103012096203`.
+   Check its sha256 against `results/data_manifest.json`.
+2. Render the 84 × 84 camera images from the recorded states: `jobs/render_images.sh`
+   (upstream `dataset_states_to_obs.py`, about 1 h on one CPU).
+3. For absolute actions, convert the delta actions:
+   `PYTHONPATH=src python -m franka_il.abs_actions --dataset low_dim_v15.hdf5 --out abs_actions_10d.hdf5`.
+4. Convert to a LeRobotDataset and run the acceptance tests: `jobs/convert_lerobot.sh`
+   (add `ACTIONS=abs` for the absolute-action version). Normalization statistics come from the
+   180 training episodes only.
 
-Details: [phase-2 analysis notebook](notebooks/05_phase2_results.ipynb) (failure stages, paired
-tests, power) and [baseline evidence](docs/BASELINE.md). Clips are re-rendered from the saved evaluation states (`jobs/render_compare_gif.py`); the
-`docs/media/square_*.gif` clips without `s1` show the phase-1 BC-RNN policy. A project page (DECISIONS D12) follows after phase 3.
+`results/lerobot_dataset_manifest.json` and `results/lerobot_dataset_abs_manifest.json` list
+the episode split, features and checksums to compare against.
+
+### Train and evaluate
+
+- **Train:** ACT, Diffusion Policy and pi0 + LoRA were trained on rented GPUs with the launcher
+  in [cloud/](cloud/README.md) (modes `act`, `dp`, `pi0train`). BC-RNN trains on CPU with upstream
+  robomimic ([docs/BASELINE.md](docs/BASELINE.md)).
+- **Evaluate:** `bash jobs/fetch_checkpoints.sh <manifest>` downloads the pinned checkpoints
+  listed in `configs/square/`. Then `jobs/eval_square_policy.sh <group> <seed>` runs the frozen
+  evaluator as a job array. Each model card on the Hub gives the exact checkpoint and settings.
+- **Analyse:** the collectors in `jobs/collect_*.py` write per-episode CSVs to `results/`, and
+  notebooks 02 and 05–07 read them.
+
+## Documentation
 
 | Doc | Purpose |
 |---|---|
-| [Roadmap](docs/ROADMAP.md) | Phases, exit gates, issue mapping |
-| [Baseline](docs/BASELINE.md) | Version pins, upstream entry points, handoffs |
-| [Session context](docs/PROJECT_CONTEXT.md) | Current state and next step |
-| [Decisions](docs/DECISIONS.md) | Current design decisions and open questions |
-| [Research process](docs/RESEARCH_PROCESS.md) | How results are produced and checked, with example traces |
-| [Compute](docs/COMPUTE.md) | CPU simulation, H100 training, storage |
-| [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md) | Fair comparisons and run records |
+| [Roadmap](docs/ROADMAP.md) | Phases, exit gates, follow-up candidates |
+| [Decisions](docs/DECISIONS.md) | Design decisions with dates and reasons |
+| [Experiment protocol](docs/EXPERIMENT_PROTOCOL.md) | Selection and report sets, paired tests, run records |
+| [Baseline](docs/BASELINE.md) | Version pins, upstream entry points, evidence |
+| [Research process](docs/RESEARCH_PROCESS.md) | How results are produced and checked |
+| [Compute](docs/COMPUTE.md) | CLAIX CPU jobs, rented GPUs, storage |
 
 ## Layout
 
 ```text
-notebooks/     Inspection, from-scratch learning implementations, result analysis
-configs/       Experiment settings derived from pinned upstream configs
-jobs/          Slurm scripts calling upstream entry points
-requirements/  Tested dependency pins per environment
-exercises/     Optional supporting exercises
-docs/          Plan, decisions and evidence
+index.qmd      Project page (Quarto), with site/ for its styles and figures
+notebooks/     Data inspection and result analysis
+configs/       Experiment settings and pinned checkpoint manifests
+jobs/          Slurm jobs and analysis scripts
+cloud/         RunPod launcher for GPU training and latency runs
+src/franka_il/ Rollout, data conversion and statistics helpers
+results/       Small per-episode result files
+docs/          Plan, decisions, evidence, figures and clips
 ```
 
-Upstream checkouts, datasets, checkpoints and videos live outside this repository.
+Upstream checkouts, datasets, checkpoints and full run artifacts live outside this repository.
 
 ## Status
 
-**Phase 2 (ACT and Diffusion Policy on Square) reported**; see Results so far. Phase 1
-(Lift warm-up, Can and Square BC-RNN baselines) is complete. Next is phase 3: a VLA, demonstration
-budgets and the action execution horizon. See the [roadmap](docs/ROADMAP.md) and the
-[session context](docs/PROJECT_CONTEXT.md) for the current step.
+Complete. Phases 1–3 are reported: the BC-RNN baseline, ACT and Diffusion Policy, then pi0 +
+LoRA with deployment latency. Out-of-distribution evaluation, the execution-horizon sweep and
+demonstration-budget sweeps are follow-up candidates in the [roadmap](docs/ROADMAP.md).
 
-Track work in [Issues](https://github.com/Hsiang-LinC/franka-imitation-learning/issues)
-and the [Project](https://github.com/users/Hsiang-LinC/projects/3/views/1).
+## Acknowledgements
+
+Built on [robomimic](https://robomimic.github.io/) (Mandlekar et al., CoRL 2021),
+[robosuite](https://robosuite.ai/), [LeRobot](https://github.com/huggingface/lerobot) and
+[pi0](https://arxiv.org/abs/2410.24164) (Black et al., 2024, weights `lerobot/pi0_base`, Gemma
+license). The experiment design, decisions and analysis are mine. Claude Code assisted with the
+code, figures and writing.

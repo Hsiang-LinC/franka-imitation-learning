@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from franka_il.lerobot_convert import ACTION_NAMES, ACTION_NAMES_ABS, CAMERAS, IMAGE_SHAPE, STATE_KEYS
+from franka_il.lerobot_convert import ACTION_NAMES, ACTION_NAMES_ABS, CAMERAS, IMAGE_SHAPE, STATE_KEYS, TASK
 
 ACTION_MODES = {len(ACTION_NAMES): "delta", len(ACTION_NAMES_ABS): "absolute"}
 
@@ -70,12 +70,18 @@ def build_square_env(dataset_path, seed, *, rgb=False, absolute=False):
     return env
 
 
-def policy_observation(observation):
-    """Pack one Square observation as a batched LeRobot tensor dictionary."""
+def policy_observation(observation, task=None):
+    """Pack one Square observation as a batched LeRobot tensor dictionary.
+
+    ``task`` adds the language prompt that VLA preprocessors tokenize (pi0, D16); ACT and DP
+    ignore it, so it is passed only to policies that read it.
+    """
     import torch
 
     state = np.concatenate([observation[key] for key in STATE_KEYS], dtype=np.float32)
     batch = {"observation.state": torch.from_numpy(state).unsqueeze(0)}
+    if task is not None:
+        batch["task"] = [task]
     for source, target in CAMERAS.items():
         # robomimic already returns upright HWC uint8 pixels.
         image = torch.from_numpy(observation[source]).permute(2, 0, 1)
@@ -99,11 +105,46 @@ def initial_state_hash(state):
     return hashlib.sha1(np.round(values[1:], 6).tobytes()).hexdigest()[:12]
 
 
-def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
-    """Load local LeRobot weights and their saved processors for CPU evaluation.
+def merge_lora_layers(policy):
+    """Fold every LoRA layer of ``policy`` into its base layer, in place; return the count.
+
+    What PEFT's ``merge_and_unload`` does, on the policy object itself (PEFT injected the layers
+    in place): W <- W + scale * B @ A, then the wrapper is replaced by its base Linear. The
+    adapter's extra matmuls disappear; the function is unchanged up to rounding in the weight
+    dtype (bf16), which callers must check on outputs.
+    """
+    from peft.tuners.tuners_utils import BaseTunerLayer
+
+    layers = [(name, m) for name, m in policy.named_modules() if isinstance(m, BaseTunerLayer)]
+    for name, layer in layers:
+        layer.merge(safe_merge=True)  # raises if the merged weights are not finite
+        parent, _, child = name.rpartition(".")
+        setattr(policy.get_submodule(parent) if parent else policy, child, layer.get_base_layer())
+    left = [n for n, m in policy.named_modules() if isinstance(m, BaseTunerLayer)]
+    if left:
+        raise RuntimeError(f"LoRA layers left after merging: {left[:3]}")
+    return len(layers)
+
+
+def load_policy(checkpoint, *, ddim=False, ddim_steps=10, flow_steps=None, merge_lora=False,
+                processors_path=None, base_path=None, device="cpu"):
+    """Load local LeRobot weights and their saved processors (CPU evaluation by default).
+
+    ``device`` places the policy and the processors' device step, e.g. "cuda" for GPU latency
+    measurements; evaluation stays on CPU.
 
     ``ddim=True`` samples a Diffusion Policy with DDIM in ``ddim_steps`` steps instead of its
     trained DDPM schedule; weights and ``num_train_timesteps`` stay those of the checkpoint.
+
+    ``flow_steps`` (pi0 only) integrates the flow in that many Euler steps instead of the
+    checkpoint's ``num_inference_steps`` (10); the weights are the same (D16 latency, #22).
+    ``merge_lora=True`` folds a LoRA adapter into the base weights (``merge_lora_layers``).
+
+    A pi0 checkpoint trained with LoRA holds only the adapter (``adapter_config.json``). Its base
+    weights load from ``base_path``, a local snapshot of the adapter's base model (offline CLAIX
+    copy of ``lerobot/pi0_base``), with the checkpoint's own config (features, chunk, dtype); the
+    adapter is then applied as LeRobot's ``make_policy`` does. PEFT injects the LoRA layers in
+    place, so the returned policy is the base policy object with the adapter active.
     """
     from lerobot.configs.policies import PreTrainedConfig
     from lerobot.policies.factory import get_policy_class, make_pre_post_processors
@@ -111,8 +152,8 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
     checkpoint = Path(checkpoint)
     if not checkpoint.is_dir():
         raise FileNotFoundError(checkpoint)
-    config = PreTrainedConfig.from_pretrained(checkpoint, cli_overrides=["--device=cpu"])
-    if config.type not in ("act", "diffusion"):
+    config = PreTrainedConfig.from_pretrained(checkpoint, cli_overrides=[f"--device={device}"])
+    if config.type not in ("act", "diffusion", "pi0"):
         raise ValueError(f"Unsupported Square policy: {config.type}")
     if ddim:
         if config.type != "diffusion":
@@ -122,16 +163,42 @@ def load_policy(checkpoint, *, ddim=False, ddim_steps=10, processors_path=None):
         # Set the scheduler before construction. The saved weights are shared.
         config.noise_scheduler_type = "DDIM"
         config.num_inference_steps = ddim_steps
+    if flow_steps is not None:
+        if config.type != "pi0":
+            raise ValueError("flow_steps requires a pi0 checkpoint")
+        if flow_steps < 1:
+            raise ValueError(f"flow_steps must be >= 1, got {flow_steps}")
+        config.num_inference_steps = flow_steps
 
-    policy = get_policy_class(config.type).from_pretrained(
-        checkpoint, config=config, strict=True, local_files_only=True
-    )
-    cpu = {"device_processor": {"device": "cpu"}}
+    adapter = (checkpoint / "adapter_config.json").is_file()
+    if adapter:
+        from peft import PeftConfig, PeftModel
+
+        peft_config = PeftConfig.from_pretrained(checkpoint)
+        if base_path is None:
+            raise ValueError(f"{checkpoint} is a LoRA adapter of {peft_config.base_model_name_or_path}; "
+                             "pass base_path, a local snapshot of that base model")
+        policy = get_policy_class(config.type).from_pretrained(
+            base_path, config=config, strict=True, local_files_only=True
+        )
+        PeftModel.from_pretrained(policy, checkpoint, config=peft_config, is_trainable=False)
+        if merge_lora:
+            merge_lora_layers(policy)
+    else:
+        if merge_lora:
+            raise ValueError("merge_lora is only for LoRA adapter checkpoints")
+        if base_path is not None:
+            raise ValueError("base_path is only for LoRA adapter checkpoints")
+        policy = get_policy_class(config.type).from_pretrained(
+            checkpoint, config=config, strict=True, local_files_only=True
+        )
+    policy.eval()
+    place = {"device_processor": {"device": device}}
     preprocessor, postprocessor = make_pre_post_processors(
         policy_cfg=config,
         pretrained_path=processors_path if processors_path is not None else checkpoint,
-        preprocessor_overrides=cpu,
-        postprocessor_overrides=cpu,
+        preprocessor_overrides=place,
+        postprocessor_overrides=place,
     )
     return policy, preprocessor, postprocessor
 
@@ -154,12 +221,13 @@ def simulator_action(action, *, absolute=False):
     return action[0]
 
 
-def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolute=False):
+def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolute=False, task=None):
     """Execute up to one Square episode and return its outcome and replay states.
 
     ``absolute`` must match the policy's action mode (``action_mode``) and the env's OSC
     (``build_square_env(..., absolute=...)``). ``actions`` holds the executed 7-D simulator
     actions in both modes, so replay and failure classification stay in one action space.
+    ``task`` is the language prompt for VLA policies (``TASK`` for pi0); None for ACT and DP.
     """
     import torch
 
@@ -177,7 +245,7 @@ def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolu
     actions = []
     with torch.inference_mode():
         for _ in range(horizon):
-            batch = preprocessor(policy_observation(observation))
+            batch = preprocessor(policy_observation(observation, task))
             action = postprocessor(policy.select_action(batch)).detach().cpu().numpy()
             executed = simulator_action(action, absolute=absolute)
             observation, _, done, info = env.step(executed)

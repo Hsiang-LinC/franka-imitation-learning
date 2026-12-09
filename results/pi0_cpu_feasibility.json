@@ -1,0 +1,478 @@
+{
+ "versions": {
+  "lerobot": "0.7.0",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.22.2",
+  "python": "3.12.16"
+ },
+ "cpu": "Intel(R) Xeon(R) Platinum 8468",
+ "cpus_allowed": 16,
+ "hub_revisions": {
+  "lerobot/pi0_base": "6e245399ad403ccf02b8112b73cfdc2633068f38",
+  "lerobot/pi05_base": "22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0"
+ },
+ "setting": {
+  "cameras": [
+   "observation.images.agentview",
+   "observation.images.eye_in_hand"
+  ],
+  "img": 84,
+  "state": 9,
+  "action": 7,
+  "batch": 1,
+  "task": "Pick up the square nut and place it onto the square peg.",
+  "warmup_calls": 2,
+  "max_timed_calls": 5,
+  "note": "pretrained weights; random images/state; token ids fed directly (gated tokenizer), padded to tokenizer_max_length; normalization processors skipped; one predict_action_chunk = one chunk (10 flow-matching steps)"
+ },
+ "cases": [
+  {
+   "policy": "pi0",
+   "dtype": "float32",
+   "checkpoint": "lerobot/pi0_base",
+   "load_s": 262.2,
+   "params": 4028019472,
+   "param_dtypes": [
+    "torch.float32"
+   ],
+   "all_keys_loaded": true,
+   "load_log_tail": [
+    "Loading model from: /data/hf_models/pi0_base",
+    "\u2713 Loaded state dict from model.safetensors",
+    "Remapped 777 state dict keys",
+    "All keys loaded successfully!"
+   ],
+   "base_input_features": {
+    "observation.images.base_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.images.left_wrist_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.images.right_wrist_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.state": [
+     32
+    ]
+   },
+   "tokenizer_max_length": 48,
+   "chunk_size": 50,
+   "num_inference_steps": 10,
+   "image_resolution": [
+    224,
+    224
+   ],
+   "rss_after_load_gib": 27.26,
+   "timing": [
+    {
+     "threads": 8,
+     "median_s": 4.227,
+     "min_s": 4.189,
+     "max_s": 4.323,
+     "repeats_s": [
+      4.213,
+      4.227,
+      4.323,
+      4.189,
+      4.282
+     ],
+     "warmup": 2,
+     "chunk_shape": [
+      1,
+      50,
+      7
+     ],
+     "finite": true
+    },
+    {
+     "threads": 16,
+     "median_s": 2.932,
+     "min_s": 2.671,
+     "max_s": 3.014,
+     "repeats_s": [
+      2.943,
+      2.787,
+      2.932,
+      2.671,
+      3.014
+     ],
+     "warmup": 2,
+     "chunk_shape": [
+      1,
+      50,
+      7
+     ],
+     "finite": true
+    }
+   ],
+   "peak_rss_gib": 27.26
+  },
+  {
+   "policy": "pi0",
+   "dtype": "bfloat16",
+   "checkpoint": "lerobot/pi0_base",
+   "load_s": 87.0,
+   "params": 4028019472,
+   "param_dtypes": [
+    "torch.bfloat16",
+    "torch.float32"
+   ],
+   "all_keys_loaded": true,
+   "load_log_tail": [
+    "Loading model from: /data/hf_models/pi0_base",
+    "\u2713 Loaded state dict from model.safetensors",
+    "Remapped 777 state dict keys",
+    "All keys loaded successfully!"
+   ],
+   "base_input_features": {
+    "observation.images.base_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.images.left_wrist_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.images.right_wrist_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.state": [
+     32
+    ]
+   },
+   "tokenizer_max_length": 48,
+   "chunk_size": 50,
+   "num_inference_steps": 10,
+   "image_resolution": [
+    224,
+    224
+   ],
+   "rss_after_load_gib": 24.46,
+   "timing": [
+    {
+     "threads": 8,
+     "median_s": 1.776,
+     "min_s": 1.769,
+     "max_s": 1.791,
+     "repeats_s": [
+      1.771,
+      1.769,
+      1.776,
+      1.779,
+      1.791
+     ],
+     "warmup": 2,
+     "chunk_shape": [
+      1,
+      50,
+      7
+     ],
+     "finite": true
+    },
+    {
+     "threads": 16,
+     "median_s": 1.345,
+     "min_s": 1.336,
+     "max_s": 1.352,
+     "repeats_s": [
+      1.339,
+      1.351,
+      1.345,
+      1.352,
+      1.336
+     ],
+     "warmup": 2,
+     "chunk_shape": [
+      1,
+      50,
+      7
+     ],
+     "finite": true
+    }
+   ],
+   "peak_rss_gib": 24.46
+  },
+  {
+   "policy": "pi05",
+   "dtype": "float32",
+   "checkpoint": "lerobot/pi05_base",
+   "load_s": 263.4,
+   "params": 4143404816,
+   "param_dtypes": [
+    "torch.float32"
+   ],
+   "all_keys_loaded": true,
+   "load_log_tail": [
+    "Loading model from: /data/hf_models/pi05_base",
+    "\u2713 Loaded state dict from model.safetensors",
+    "Remapped 812 state dict keys",
+    "All keys loaded successfully!"
+   ],
+   "base_input_features": {
+    "observation.images.base_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.images.left_wrist_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.images.right_wrist_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.state": [
+     32
+    ]
+   },
+   "tokenizer_max_length": 200,
+   "chunk_size": 50,
+   "num_inference_steps": 10,
+   "image_resolution": [
+    224,
+    224
+   ],
+   "rss_after_load_gib": 26.52,
+   "timing": [
+    {
+     "threads": 8,
+     "median_s": 4.644,
+     "min_s": 4.593,
+     "max_s": 4.78,
+     "repeats_s": [
+      4.644,
+      4.71,
+      4.78,
+      4.604,
+      4.593
+     ],
+     "warmup": 2,
+     "chunk_shape": [
+      1,
+      50,
+      7
+     ],
+     "finite": true
+    },
+    {
+     "threads": 16,
+     "median_s": 2.969,
+     "min_s": 2.957,
+     "max_s": 3.844,
+     "repeats_s": [
+      3.844,
+      3.033,
+      2.961,
+      2.957,
+      2.969
+     ],
+     "warmup": 2,
+     "chunk_shape": [
+      1,
+      50,
+      7
+     ],
+     "finite": true
+    }
+   ],
+   "peak_rss_gib": 26.52
+  },
+  {
+   "policy": "pi05",
+   "dtype": "bfloat16",
+   "checkpoint": "lerobot/pi05_base",
+   "load_s": 161.2,
+   "params": 4143404816,
+   "param_dtypes": [
+    "torch.bfloat16",
+    "torch.float32"
+   ],
+   "all_keys_loaded": true,
+   "load_log_tail": [
+    "Loading model from: /data/hf_models/pi05_base",
+    "\u2713 Loaded state dict from model.safetensors",
+    "Remapped 812 state dict keys",
+    "All keys loaded successfully!"
+   ],
+   "base_input_features": {
+    "observation.images.base_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.images.left_wrist_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.images.right_wrist_0_rgb": [
+     3,
+     224,
+     224
+    ],
+    "observation.state": [
+     32
+    ]
+   },
+   "tokenizer_max_length": 200,
+   "chunk_size": 50,
+   "num_inference_steps": 10,
+   "image_resolution": [
+    224,
+    224
+   ],
+   "rss_after_load_gib": 25.28,
+   "timing": [
+    {
+     "threads": 8,
+     "median_s": 2.13,
+     "min_s": 2.11,
+     "max_s": 2.142,
+     "repeats_s": [
+      2.13,
+      2.135,
+      2.111,
+      2.142,
+      2.11
+     ],
+     "warmup": 2,
+     "chunk_shape": [
+      1,
+      50,
+      7
+     ],
+     "finite": true
+    },
+    {
+     "threads": 16,
+     "median_s": 1.586,
+     "min_s": 1.569,
+     "max_s": 1.601,
+     "repeats_s": [
+      1.601,
+      1.593,
+      1.586,
+      1.581,
+      1.569
+     ],
+     "warmup": 2,
+     "chunk_shape": [
+      1,
+      50,
+      7
+     ],
+     "finite": true
+    }
+   ],
+   "peak_rss_gib": 25.28
+  }
+ ],
+ "projection": {
+  "assumptions": {
+   "episodes": 100,
+   "steps_per_episode": 400,
+   "executed_steps_per_chunk": 8,
+   "inferences_per_episode": 50,
+   "env_step_s": 0.110209,
+   "env_reset_s": 0.9197,
+   "env_source": "results/inference_timing.json sim.render_84x84_2cams",
+   "core_h": "wall h x threads (cores billed = threads); memory-based billing not included; upper bound since episodes use full steps_per_episode"
+  },
+  "rows": [
+   {
+    "policy": "pi0",
+    "dtype": "float32",
+    "threads": 8,
+    "inference_median_s": 4.227,
+    "episode_wall_s": 256.4,
+    "inference_share": 0.824,
+    "eval_wall_h_one_job": 7.12,
+    "eval_core_h": 57.0
+   },
+   {
+    "policy": "pi0",
+    "dtype": "float32",
+    "threads": 16,
+    "inference_median_s": 2.932,
+    "episode_wall_s": 191.6,
+    "inference_share": 0.765,
+    "eval_wall_h_one_job": 5.32,
+    "eval_core_h": 85.2
+   },
+   {
+    "policy": "pi0",
+    "dtype": "bfloat16",
+    "threads": 8,
+    "inference_median_s": 1.776,
+    "episode_wall_s": 133.8,
+    "inference_share": 0.664,
+    "eval_wall_h_one_job": 3.72,
+    "eval_core_h": 29.7
+   },
+   {
+    "policy": "pi0",
+    "dtype": "bfloat16",
+    "threads": 16,
+    "inference_median_s": 1.345,
+    "episode_wall_s": 112.3,
+    "inference_share": 0.599,
+    "eval_wall_h_one_job": 3.12,
+    "eval_core_h": 49.9
+   },
+   {
+    "policy": "pi05",
+    "dtype": "float32",
+    "threads": 8,
+    "inference_median_s": 4.644,
+    "episode_wall_s": 277.2,
+    "inference_share": 0.838,
+    "eval_wall_h_one_job": 7.7,
+    "eval_core_h": 61.6
+   },
+   {
+    "policy": "pi05",
+    "dtype": "float32",
+    "threads": 16,
+    "inference_median_s": 2.969,
+    "episode_wall_s": 193.5,
+    "inference_share": 0.767,
+    "eval_wall_h_one_job": 5.37,
+    "eval_core_h": 86.0
+   },
+   {
+    "policy": "pi05",
+    "dtype": "bfloat16",
+    "threads": 8,
+    "inference_median_s": 2.13,
+    "episode_wall_s": 151.5,
+    "inference_share": 0.703,
+    "eval_wall_h_one_job": 4.21,
+    "eval_core_h": 33.7
+   },
+   {
+    "policy": "pi05",
+    "dtype": "bfloat16",
+    "threads": 16,
+    "inference_median_s": 1.586,
+    "episode_wall_s": 124.3,
+    "inference_share": 0.638,
+    "eval_wall_h_one_job": 3.45,
+    "eval_core_h": 55.2
+   }
+  ]
+ }
+}

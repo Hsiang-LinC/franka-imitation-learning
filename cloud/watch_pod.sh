@@ -5,17 +5,18 @@
 #   cloud/watch_pod.sh status <pod-id> [max-minutes]   pod state on change, every 30 s; exits when
 #                                                      the pod is gone (and prints the account's
 #                                                      spend/hr) or after max-minutes (default 75)
-#   cloud/watch_pod.sh logs <pod-id>                   follow container output and start/stop/error
+#   cloud/watch_pod.sh logs <pod-id> [steps]           follow container output and start/stop/error
 #                                                      system events; image-pull progress, repeated
 #                                                      "still fetching" lines and lerobot-train step
-#                                                      lines are dropped; token-like strings are masked
+#                                                      lines are dropped (kept with "steps");
+#                                                      token-like strings are masked
 #
 # Uses runpodctl with the key saved by `runpodctl doctor` (cloud/README.md). Read-only: it never
 # changes or deletes a pod.
 set -uo pipefail
 
 mode=${1:-}; pod=${2:-}
-[[ -n $mode && -n $pod ]] || { sed -n '5,12p' "$0"; exit 2; }
+[[ -n $mode && -n $pod ]] || { sed -n '5,13p' "$0"; exit 2; }
 
 case $mode in
 status)
@@ -40,8 +41,9 @@ except Exception as e:
     exit 1
     ;;
 logs)
-    runpodctl pod logs "$pod" --follow 2>&1 | python3 -u -c '
-import json, re, sys
+    runpodctl pod logs "$pod" --follow 2>&1 | KEEP_STEPS=${3:-} python3 -u -c '
+import json, os, re, sys
+keep_steps = os.environ.get("KEEP_STEPS") == "steps"
 skip = re.compile(r"Downloading|Extracting|Waiting|Verifying|Pulling fs layer|Download complete|"
                   r"Pull complete|Already exists|still fetching image|^create container \S+$")
 secret = re.compile(r"(hf_|rpa_)[A-Za-z0-9]{8,}")
@@ -52,7 +54,7 @@ for raw in sys.stdin:
         print("raw:", secret.sub(r"\1<redacted>", raw.strip())[:200], flush=True)
         continue
     src, line = d.get("source"), d.get("line", "")
-    if (src == "system" and skip.search(line)) or " step:" in line:
+    if (src == "system" and skip.search(line)) or (" step:" in line and not keep_steps):
         continue
     ts = d.get("ts", "")[11:19]
     print(ts, src + ":", secret.sub(r"\1<redacted>", line)[:220], flush=True)

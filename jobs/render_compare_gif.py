@@ -1,8 +1,10 @@
 """Side-by-side agentview GIF of several policies on one evaluation reset, re-rendered from the
 saved simulator states of jobs/eval_square_policy.py (no policy is run).
 
-Input:  ROOT/seed<S>/<checkpoint>/<block>/states/epNNN.npz for each LABEL=CHECKPOINT; every
-        panel must start from the same initial state (asserted by hash).
+Input:  ROOT/seed<S>/<checkpoint>/<block>/states/epNNN.npz for each LABEL=CHECKPOINT, or
+        LABEL=ROOT:CHECKPOINT for an arm under another root (pi0 is in square_eval_phase3, ACT
+        and DP in square_eval_phase2); every panel must start from the same initial state
+        (asserted by hash).
 Output: one GIF; each panel has a label bar with the method, the step t, the gripper command
         (executed action, index 6 > 0 = close) and "done" once the episode succeeds.
 Run in the accepted container (OSMesa), e.g.:
@@ -11,6 +13,9 @@ Run in the accepted container (OSMesa), e.g.:
         jobs/render_compare_gif.py --root /data/runs/square_eval_phase2 --seed 1 --episode 8 \
         --dataset /data/data/robomimic_v15/square/ph/low_dim_v15.hdf5 --out /data/.../ep08.gif \
         "ACT c08=act-c08-100000" "DP delta=dp-160000" "DP abs=dpabs-160000"
+    Phase-3 headline clip (report seed 1, episode 8): same command with --out
+        /data/.../square_s1_ep08_pi0_act_dpabs.gif and the arms
+        "pi0 + LoRA=/data/runs/square_eval_phase3:pi0abs-006000" "ACT c08=act-c08-100000" "DP abs=dpabs-160000"
 """
 import argparse
 import glob
@@ -22,8 +27,8 @@ from PIL import Image, ImageDraw
 import franka_il.rollout as R
 
 p = argparse.ArgumentParser()
-p.add_argument("arms", nargs="+", help="LABEL=CHECKPOINT")
-p.add_argument("--root", type=Path, required=True)
+p.add_argument("arms", nargs="+", help="LABEL=CHECKPOINT or LABEL=ROOT:CHECKPOINT")
+p.add_argument("--root", type=Path, required=True, help="default root for arms without ROOT:")
 p.add_argument("--seed", type=int, required=True)
 p.add_argument("--episode", type=int, required=True)
 p.add_argument("--dataset", required=True)
@@ -40,7 +45,8 @@ env = R.build_square_env(args.dataset, args.seed, rgb=True)
 panels, hashes = [], set()
 for arm in args.arms:
     label, checkpoint = arm.split("=", 1)
-    (path,) = glob.glob(f"{args.root}/seed{args.seed}/{checkpoint}/*/states/ep{args.episode:03d}.npz")
+    root, checkpoint = checkpoint.rsplit(":", 1) if ":" in checkpoint else (args.root, checkpoint)
+    (path,) = glob.glob(f"{root}/seed{args.seed}/{checkpoint}/*/states/ep{args.episode:03d}.npz")
     e = R.load_episode(path)
     hashes.add(R.initial_state_hash({"states": e["states"][0]}))
     frames = [np.ascontiguousarray(f) for t, f in
