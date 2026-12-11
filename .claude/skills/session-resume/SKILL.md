@@ -18,7 +18,6 @@ Follow `.claude/skills/_shared/COMMUNICATION.md`.
    - open PRs for the current branch (`gh pr list`, `gh pr checks`);
    - `git status`, `git log --oneline -5`, unpushed commits;
    - Slurm jobs (`squeue -u $USER`) and the newest run folders/logs named in the handoff;
-   - the status board of the notebook in progress (see COMMUNICATION.md, "Notebook whiteboard").
 
 ## Check for drift
 
