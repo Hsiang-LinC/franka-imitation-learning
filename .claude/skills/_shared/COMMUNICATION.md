@@ -72,20 +72,18 @@ Rules that make this work:
   `docs/` (table with sources), list the remaining items in order, then discuss only the
   current item and end with its decision.
 
-## Notebook whiteboard
+## Notebook text
 
-For lessons, analyses and any multi-step work, the relevant notebook is the shared whiteboard;
-chat is not where status lives.
+Notebooks are the user's own work and are published on the project page. Write their markdown as
+the author would: short, plain, first person where an opinion or prediction is recorded.
 
-- **Status board**: a markdown cell right after the notebook header, dated, with
-  Done / In progress / Next (ordered) / For the user / To discuss / Pending (unverified).
-  Move items as they land; for each open item say what closes it (job ID, decision, issue).
-- **Sections** open with what they do and what to look at.
-- **Predictions**: the prompt goes in a cell before the result cell; the user answers below it.
-- **Chat replies** stay short: which cells changed, what needs the user, the one open decision.
-- The board is a working view, not the record: verified evidence still goes to the issue,
-  facts and decisions to `docs/` (link, do not copy). Result-analysis notebooks keep their outputs;
-  lesson and working notebooks are committed without outputs (rule in `notebooks/README.md`).
+- **No status boards** or progress/to-do cells. Status lives in issues and `docs/`.
+- **No references to "the user", the chat, agents or lessons**; no "Intent:" or
+  "Reading the result" labels. A section opens with one or two sentences on what it shows.
+- **Predictions** are recorded as the author's own ("My prediction ...", "Predictions (date)").
+- Verified evidence goes to the issue, facts and decisions to `docs/` (link, do not copy).
+  Result-analysis notebooks keep their outputs; lesson and working notebooks are committed
+  without outputs (rule in `notebooks/README.md`).
 
 ## Delegated work
 
