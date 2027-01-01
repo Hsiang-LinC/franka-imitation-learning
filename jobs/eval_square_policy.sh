@@ -17,6 +17,10 @@
 # weights (D16 latency card, #22); outputs go to <name>-eulerN. Pass it like DDIM:
 #   sbatch --export=ALL,FLOW=5 --array=40-49 ... jobs/eval_square_policy.sh pi0abs 0 10 configs/square/phase3_pi0_eval_checkpoints.json
 #
+# METHOD=sync|async|rtc and DELAY=d (environment, pi0 only) simulate an inference delay of d control
+# steps with an 800-step limit (#39); outputs go to <name>-<method>-d<d>:
+#   sbatch --export=ALL,METHOD=async,DELAY=4 --array=40-49 ... jobs/eval_square_policy.sh pi0abs 0 10 configs/square/phase3_pi0_eval_checkpoints.json
+#
 # Args: GROUP (act|dp|dpabs|pi0abs) [SEED=0] [BLOCKS=1] [MANIFEST=configs/square/phase2_eval_checkpoints.json]
 #       (dpabs entries live in configs/square/phase2_eval_checkpoints_abs.json,
 #        pi0abs entries in configs/square/phase3_pi0_eval_checkpoints.json)
@@ -79,6 +83,10 @@ if [[ -n "${FLOW:-}" ]]; then
     [[ "$GROUP" == pi0abs ]] || { echo "FLOW is for group pi0abs only"; exit 1; }
     sampler=(--flow_steps "$FLOW") run_name="${name}-euler${FLOW}"
 fi
+horizon=400
+if [[ -n "${METHOD:-}" ]]; then
+    sampler+=(--method "$METHOD" --delay "$DELAY") run_name="${run_name}-${METHOD}-d${DELAY}" horizon=800
+fi
 out="runs/square_eval_${phase}/seed${SEED}/${run_name}/ep$(printf %03d "$FIRST")-${SLURM_ARRAY_JOB_ID}_${TASK}"
 mkdir -p "$root/$out"
 echo "$phase eval | $run_name @ ${commit:0:8} $folder | $mode actions | seed $SEED episodes $FIRST..$(( FIRST + COUNT - 1 )) | repo $(git rev-parse --short HEAD) | job ${SLURM_ARRAY_JOB_ID}_$TASK on $(hostname)"
@@ -88,5 +96,5 @@ apptainer exec --cleanenv \
     python3 jobs/eval_square_policy.py \
     --checkpoint "/data/checkpoints/$name/$folder" "${base[@]}" \
     --dataset /data/data/robomimic_v15/square/ph/low_dim_v15.hdf5 \
-    --seed "$SEED" --first "$FIRST" --count "$COUNT" --horizon 400 --n_action_steps 8 \
+    --seed "$SEED" --first "$FIRST" --count "$COUNT" --horizon "$horizon" --n_action_steps 8 \
     --threads "$SLURM_CPUS_PER_TASK" "${sampler[@]}" --provenance "$provenance" --out "/data/$out"

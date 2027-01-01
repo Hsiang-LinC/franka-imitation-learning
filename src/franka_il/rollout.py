@@ -264,6 +264,67 @@ def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolu
     }
 
 
+def next_cycle(method, delay, last, old, new, execute=8):
+    """Actions executed between two observations when inference takes ``delay`` control steps.
+
+    ``old`` is the unexecuted rest of the previous chunk and ``new`` the chunk predicted from the
+    latest observation, whose action 0 belongs to the time of that observation.
+    sync:       hold the last action while waiting, then execute the new chunk from action 0.
+    async, rtc: follow the old chunk while waiting, then skip the first ``delay`` new actions.
+    """
+    if method == "sync":
+        return [last] * delay + new[:execute]
+    return old[:delay] + new[delay:execute]
+
+
+def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, delay, horizon=800,
+                        task=None, execute=8):
+    """One pi0 episode (absolute actions) in which the simulation runs during inference (#39).
+
+    The first chunk of an episode has no delay. For ``rtc``, enable RTC on the policy first
+    (``enable_rtc``). Returns the same fields as ``run_episode``.
+    """
+    import torch
+
+    policy.reset()
+    observation, initial_state = reset_episode(env)
+    states, actions, success = [initial_state["states"]], [], False
+
+    def predict(old=None):
+        batch = preprocessor(policy_observation(observation, task))
+        guide = {"inference_delay": delay, "prev_chunk_left_over": old} if method == "rtc" else {}
+        return policy.predict_action_chunk(batch, **guide)
+
+    def commands(chunk):
+        return [simulator_action(postprocessor(chunk[:, i]).cpu().numpy(), absolute=True)
+                for i in range(chunk.shape[1])]
+
+    with torch.no_grad():  # not inference_mode: RTC needs autograd inside
+        chunk = predict()
+        cycle = commands(chunk)[:execute]
+        while True:
+            for action in cycle:
+                observation, _, _, info = env.step(action)
+                actions.append(action)
+                states.append(env.env.sim.get_state().flatten())
+                success = bool(info["is_success"]["task"])
+                if success or len(actions) == horizon:
+                    return {"success": success, "steps": len(actions), "initial_state": initial_state,
+                            "actions": np.stack(actions), "states": np.stack(states)}
+            old = chunk[:, execute:]
+            chunk = predict(old)
+            cycle = next_cycle(method, delay, actions[-1], commands(old), commands(chunk), execute)
+
+
+def enable_rtc(policy, delay, fade=6, max_guidance_weight=10.0):
+    """Guide new chunks towards the old one: fully for ``delay`` actions, then fading over ``fade``."""
+    from lerobot.policies.rtc.configuration_rtc import RTCConfig
+
+    policy.config.rtc_config = RTCConfig(execution_horizon=delay + fade,
+                                         max_guidance_weight=max_guidance_weight)
+    policy.init_rtc_processor()
+
+
 def render_episode(env, initial_state, states, *, camera_name="agentview"):
     """Yield RGB frames from a saved trajectory without evaluating a policy."""
     for step, state in enumerate(states):
