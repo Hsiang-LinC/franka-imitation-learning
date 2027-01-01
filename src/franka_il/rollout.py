@@ -284,18 +284,22 @@ def slide_nut(env, speed, low=0.11, high=0.225):
     the nut stays where it was seen in training. It starts towards the farther limit and stands
     still while the gripper touches it, like a part that is held back on a conveyor belt.
     """
+    from franka_il.failure_modes import TABLE_TOP_Z, load_thresholds
+
+    lifted_z = TABLE_TOP_Z + load_thresholds()["lift_height"]  # as in the failure classifier
     sim_env = env.env
     nut, gripper = sim_env.nuts[sim_env.nut_id], sim_env.robots[0].gripper["right"]
     y = sim_env.sim.model.get_joint_qpos_addr(nut.joints[0])[0] + 1
     qpos = lambda: sim_env.sim.data.qpos
-    rest_z = qpos()[y + 1]
     move = {"direction": 1 if qpos()[y] < (low + high) / 2 else -1, "lifted": False}
     control = type(sim_env)._pre_action.__get__(sim_env)  # robosuite's own per-physics-step control
 
     def pre_action(action, policy_step=False):
         control(action, policy_step)
-        move["lifted"] |= bool(qpos()[y + 1] > rest_z + 0.02)
-        if move["lifted"] or sim_env.check_contact(gripper, nut):
+        if sim_env.check_contact(gripper, nut):
+            move["lifted"] |= bool(qpos()[y + 1] > lifted_z)  # the nut also starts above the table
+            return
+        if move["lifted"]:
             return
         if not low < qpos()[y] + move["direction"] * speed * sim_env.model_timestep < high:
             move["direction"] *= -1
