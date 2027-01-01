@@ -1,7 +1,7 @@
 # Communication contract (shared by all project skills)
 
-The user is the learner and decision-maker: they own designs, predictions and interpretation;
-the agent writes code, runs checks and prepares decisions. Facts and decisions live in `docs/`
+The user is the scientist and decision-maker: they own designs, hypotheses and interpretation;
+the agent proposes options, writes code, monitors runs and prepares decisions. Facts and decisions live in `docs/`
 (single source); skills hold procedures only. Never copy a fact from `docs/` into a skill or a
 reply without saying where it comes from.
 
@@ -10,9 +10,7 @@ reply without saying where it comes from.
 When rules conflict, the higher one wins:
 
 1. **Never** rules about safety or spending (bottom of this file) override every other rule.
-2. **Predict before reveal** overrides **answer first**: when a result is about to be shown,
-   ask for the prediction instead of leading with the outcome.
-3. All other rules.
+2. All other rules.
 
 ## Every reply
 
@@ -25,9 +23,8 @@ When rules conflict, the higher one wins:
 2. **Tables for comparisons** (options, environments, results); short prose elsewhere.
 3. **Language.** Discussion with the user: Traditional Chinese, technical terms in English.
    Everything written to the repo, issues, PRs and commits: English.
-4. **Predict before reveal.** When a result is about to be shown, ask for the user's prediction
-   first and do not leak the outcome (not even "it passed"). When revealing, compare with the
-   prediction explicitly.
+4. **Hypotheses, not guesses.** Agree the hypothesis and its reason in the design card before a
+   run. Do not ask for numeric predictions; show results directly and compare with the hypothesis.
 5. **Units that mean something.** Express horizons in seconds and as a fraction of an episode
    (Square: 20 Hz, median demo 150 steps), errors relative to a tolerance, costs in time and money.
 6. **Polish the user's text** when asked or when it goes into the repo: fix grammar, remove
@@ -72,15 +69,15 @@ Rules that make this work:
   `docs/` (table with sources), list the remaining items in order, then discuss only the
   current item and end with its decision.
 
-## Notebook text
+## Public text
 
-Notebooks are the user's own work and are published on the project page. Write their markdown as
-the author would: short, plain, first person where an opinion or prediction is recorded.
+Issues, PRs, notebooks and the project page are the user's own work. Write them as the author
+would: short, plain, in the first person ("I expect", "I measured"). Notebooks also:
 
 - **No status boards** or progress/to-do cells. Status lives in issues and `docs/`.
 - **No references to "the user", the chat, agents or lessons**; no "Intent:" or
   "Reading the result" labels. A section opens with one or two sentences on what it shows.
-- **Predictions** are recorded as the author's own ("My prediction ...", "Predictions (date)").
+- **Hypotheses** are stated with their reason ("I expect ... because ..."); no guessed scores.
 - Verified evidence goes to the issue, facts and decisions to `docs/` (link, do not copy).
   Result-analysis notebooks keep their outputs; lesson and working notebooks are committed
   without outputs (rule in `notebooks/README.md`).

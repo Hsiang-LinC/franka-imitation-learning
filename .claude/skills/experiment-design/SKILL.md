@@ -20,7 +20,7 @@ seeing any data. Follow `.claude/skills/_shared/COMMUNICATION.md`.
 ## Work through, with the user
 
 1. **Question** in one sentence, and what decision it informs.
-2. **Hypothesis and prediction** — ask the user for theirs; record it.
+2. **Hypothesis** with its reason; no numeric guesses.
 3. **Variables**: the one manipulated variable; everything held fixed; known confounds and how
    they are removed. Check in particular:
    - executed action horizon and prediction length (convert to seconds at 20 Hz; D9);
@@ -40,12 +40,12 @@ seeing any data. Follow `.claude/skills/_shared/COMMUNICATION.md`.
 9. **Exploratory vs confirmatory**: anything decided after looking at data is exploratory and
    needs a fresh seed set to confirm.
 
-## Output: design card (also pasted into the experiment's issue, in English)
+## Output: design card (in the experiment's issue, English, first person)
 
 ```
 Question:        ...
 Decision it informs: ...
-Prediction (user): ...
+Hypothesis:      <I expect ... because ...>
 Manipulated:     <variable: levels>
 Held fixed:      <list, with sources (D-numbers, manifest revisions, image digest)>
 Confounds handled: ...
@@ -57,5 +57,6 @@ Would change our mind: <result patterns and what they would mean>
 Status:          draft | agreed <date> | frozen (#14)
 ```
 
-Present open choices one at a time with a recommendation. Nothing runs until the user agrees
+List every choice that affects the result as open, including upstream defaults. Present them one
+at a time with a recommendation. Nothing runs until the user agrees
 to the card; changes after results are seen are recorded as deviations.
