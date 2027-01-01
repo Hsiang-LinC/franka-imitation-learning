@@ -20,6 +20,7 @@
 # METHOD=sync|async|rtc and DELAY=d (environment, pi0 only) simulate an inference delay of d control
 # steps with an 800-step limit (#39); outputs go to <name>-<method>-d<d>:
 #   sbatch --export=ALL,METHOD=async,DELAY=4 --array=40-49 ... jobs/eval_square_policy.sh pi0abs 0 10 configs/square/phase3_pi0_eval_checkpoints.json
+# NUT=v adds a nut that slides at v cm/s until it is lifted (outputs <name>-<method>-d<d>-nut<v>).
 #
 # Args: GROUP (act|dp|dpabs|pi0abs) [SEED=0] [BLOCKS=1] [MANIFEST=configs/square/phase2_eval_checkpoints.json]
 #       (dpabs entries live in configs/square/phase2_eval_checkpoints_abs.json,
@@ -86,6 +87,7 @@ fi
 horizon=400
 if [[ -n "${METHOD:-}" ]]; then
     sampler+=(--method "$METHOD" --delay "$DELAY") run_name="${run_name}-${METHOD}-d${DELAY}" horizon=800
+    if [[ -n "${NUT:-}" ]]; then sampler+=(--nut_speed "$NUT") run_name="${run_name}-nut${NUT}"; fi
 fi
 out="runs/square_eval_${phase}/seed${SEED}/${run_name}/ep$(printf %03d "$FIRST")-${SLURM_ARRAY_JOB_ID}_${TASK}"
 mkdir -p "$root/$out"

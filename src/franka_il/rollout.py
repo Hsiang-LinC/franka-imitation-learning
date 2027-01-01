@@ -277,8 +277,35 @@ def next_cycle(method, delay, last, old, new, execute=8):
     return old[:delay] + new[delay:execute]
 
 
+def slide_nut(env, speed, low=0.11, high=0.225):
+    """Move the nut back and forth along y at ``speed`` (m/s) until it is first lifted (#39).
+
+    Call after every reset. ``low`` and ``high`` are the limits of robosuite's initial placement, so
+    the nut stays where it was seen in training. It starts towards the farther limit and stands
+    still while the gripper touches it, like a part that is held back on a conveyor belt.
+    """
+    sim_env = env.env
+    nut, gripper = sim_env.nuts[sim_env.nut_id], sim_env.robots[0].gripper["right"]
+    y = sim_env.sim.model.get_joint_qpos_addr(nut.joints[0])[0] + 1
+    qpos = lambda: sim_env.sim.data.qpos
+    rest_z = qpos()[y + 1]
+    move = {"direction": 1 if qpos()[y] < (low + high) / 2 else -1, "lifted": False}
+    control = type(sim_env)._pre_action.__get__(sim_env)  # robosuite's own per-physics-step control
+
+    def pre_action(action, policy_step=False):
+        control(action, policy_step)
+        move["lifted"] |= bool(qpos()[y + 1] > rest_z + 0.02)
+        if move["lifted"] or sim_env.check_contact(gripper, nut):
+            return
+        if not low < qpos()[y] + move["direction"] * speed * sim_env.model_timestep < high:
+            move["direction"] *= -1
+        qpos()[y] += move["direction"] * speed * sim_env.model_timestep
+
+    sim_env._pre_action = pre_action
+
+
 def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, delay, horizon=800,
-                        task=None, execute=8):
+                        task=None, execute=8, nut_speed=0.0):
     """One pi0 episode (absolute actions) in which the simulation runs during inference (#39).
 
     The first chunk of an episode has no delay. For ``rtc``, enable RTC on the policy first
@@ -288,6 +315,8 @@ def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, del
 
     policy.reset()
     observation, initial_state = reset_episode(env)
+    if nut_speed:
+        slide_nut(env, nut_speed)
     states, actions, success = [initial_state["states"]], [], False
 
     def predict(old=None):
