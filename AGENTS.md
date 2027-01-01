@@ -25,8 +25,8 @@ user decide; never adopt an upstream default silently. Explain concepts when ask
 workflow and scope before creating new abstractions. Keep scripts short and readable: state the
 purpose and the parameters, and include only what the experiment needs, no speculative guards. Do not jump from planning to installing or training without a user
 request to proceed. Carry out explicitly requested repository maintenance normally.
-Everything public (issues, PRs, notebooks, project page) is written in the first person as the
-user's own work (`.claude/skills/_shared/COMMUNICATION.md`, "Public text").
+Everything public (issues, PRs, notebooks, project page) reads as the user's own work, in
+academic style (`.claude/skills/_shared/COMMUNICATION.md`, "Public text").
 Every agent (Claude, Codex or other) follows `.claude/skills/_shared/COMMUNICATION.md` for
 every reply. Lead with the answer or status, use the reply markers where helpful, and ask
 for one decision at a time when the user needs to act ("Reply structure").

@@ -11,7 +11,7 @@ phases below define the order. M10 is new (#39). Live status:
 | 1 · BC-RNN baseline | M0 compute #2; M3 env/replay #8–9; M4 data #10–11; M5 BC-RNN #12 (state), #13 (vision, optional); report #15 | Own checkpoint reloads into the matching simulator; closed-loop success counts and success/failure videos with recorded settings |
 | 2 · ACT vs Diffusion Policy | M6 frozen benchmark #14; M7 data #16, ACT #17, Diffusion #21 | Both methods evaluated on Square with the same RGB + proprioception inputs (D7), data, executed horizon and held-out resets; DP checked against its paper's Square result; ACT sweep reported (D13) |
 | 3 · Improvements + portfolio | M8 ablations #18, analysis #19; pretrained VLA PEFT #22 (D16); M9 portfolio #20 | pi0 + LoRA on the frozen evaluator next to ACT and DP, inference latency and flow steps judged by closed-loop success (D16); failure analysis, project page and clips. Ablations #18 not planned (D16) |
-| Follow-up · Latency | M10 latency experiments #39 (design in progress) | Success-versus-delay curves on paired initial states for each way of joining chunks; project page updated ([steps](#m10-latency-experiments)) |
+| Follow-up · Latency | M10 latency experiments #39 (design fixed) | Success-versus-delay curves on paired initial states for each way of joining chunks; project page updated ([steps](#m10-latency-experiments)) |
 
 Follow-up candidates (not in the portfolio; OOD left out by D16, #18 closed as not planned 2026-12-09): execution-horizon sweep on the existing ACT and DP checkpoints (evaluation only, CPU; pairs with the latency result of #22), one or more lower demonstration budgets with per-budget normalization statistics (needs new training), OOD evaluation (initial poses outside the demo range, visual perturbation, mid-episode pushes for recovery; no new demos needed), RL fine-tuning of Diffusion Policy with robosuite's shaped reward (DPPO-style), robomimic Square mh (300 demos from 6 operators of three quality tiers; quality vs quantity with the built-in filter keys; whether its demos contain recoveries is unverified). Absolute vs delta actions for DP was tested in phase 2 (D15).
 
@@ -79,8 +79,8 @@ initial states, decision rule, cost) before any run.
 
 1. **Simulate the delay.** While the policy computes, the simulation keeps stepping and the arm
    keeps moving: it follows the rest of the current chunk, or holds its last target if none is
-   left. Delays of 0, 100 and 200 ms are d = 0, 2 and 4 control steps at 20 Hz; 200 ms is just
-   above pi0's measured 181 ms. Check: d = 0 reproduces the existing evaluator's results.
+   left. Delays of 0, 100, 200 and 400 ms are d = 0, 2, 4 and 8 control steps at 20 Hz; 200 ms is
+   just above pi0's measured 181 ms. Check: d = 0 reproduces the existing evaluator's results.
 2. **Compare ways of joining chunks** on the same paired initial states at each delay:
    - Synchronous: execute the whole executed chunk (8 actions), then hold for d steps until the
      next one arrives.

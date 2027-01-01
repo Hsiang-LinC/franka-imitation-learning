@@ -40,12 +40,12 @@ seeing any data. Follow `.claude/skills/_shared/COMMUNICATION.md`.
 9. **Exploratory vs confirmatory**: anything decided after looking at data is exploratory and
    needs a fresh seed set to confirm.
 
-## Output: design card (in the experiment's issue, English, first person)
+## Output: design card (in the experiment's issue, English)
 
 ```
 Question:        ...
 Decision it informs: ...
-Hypothesis:      <I expect ... because ...>
+Hypothesis:      <expected result> | Reason: ...
 Manipulated:     <variable: levels>
 Held fixed:      <list, with sources (D-numbers, manifest revisions, image digest)>
 Confounds handled: ...

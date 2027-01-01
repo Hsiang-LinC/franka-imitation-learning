@@ -72,12 +72,13 @@ Rules that make this work:
 ## Public text
 
 Issues, PRs, notebooks and the project page are the user's own work. Write them as the author
-would: short, plain, in the first person ("I expect", "I measured"). Notebooks also:
+would in a paper: state the thing directly and impersonally, "I" only where needed. Prefer labelled
+items and tables ("Hypothesis:", "Reason:") to prose. Notebooks also:
 
 - **No status boards** or progress/to-do cells. Status lives in issues and `docs/`.
 - **No references to "the user", the chat, agents or lessons**; no "Intent:" or
   "Reading the result" labels. A section opens with one or two sentences on what it shows.
-- **Hypotheses** are stated with their reason ("I expect ... because ..."); no guessed scores.
+- **Hypotheses** are stated with their reason; no guessed scores.
 - Verified evidence goes to the issue, facts and decisions to `docs/` (link, do not copy).
   Result-analysis notebooks keep their outputs; lesson and working notebooks are committed
   without outputs (rule in `notebooks/README.md`).
