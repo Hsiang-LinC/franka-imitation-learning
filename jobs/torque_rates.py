@@ -29,7 +29,8 @@ def replay(env, episode, interpolate):
     env.reset()
     env.reset_to(dict(episode["initial_state"], states=episode["states"][0]))
     arm = sim_env.robots[0].part_controllers["right"]
-    arm.update(force=True)  # after a reset, the controller still holds the pose from before it
+    if interpolate:
+        arm.update(force=True)  # after a reset, the controller still holds the pose from before it
     control = type(sim_env)._pre_action.__get__(sim_env)
     compute_torques = arm.run_controller
     old = {"pos": arm.ref_pos.copy(), "rot": Rotation.from_matrix(arm.ref_ori_mat)}
