@@ -1,6 +1,6 @@
 ---
 name: result-analysis
-description: Analyze and report results in franka-imitation-learning (rollout evaluations, replay or pixel checks, training runs, data checks) together with the user. Asks for the user's prediction before revealing, computes Wilson intervals and paired McNemar tests, explains every failure or flip, separates confirmatory from exploratory findings, and writes evidence to the issue and notebook. Use when a job or run finishes and its result needs to be read, interpreted or written up.
+description: Analyze and report results in franka-imitation-learning (rollout evaluations, replay or pixel checks, training runs, data checks) together with the user. Compares with the hypothesis in the design card, computes Wilson intervals and paired McNemar tests, explains every failure or flip, separates confirmatory from exploratory findings, and writes evidence to the issue and notebook. Use when a job or run finishes and its result needs to be read, interpreted or written up.
 ---
 
 # Result analysis
@@ -14,7 +14,7 @@ can verify. Follow `.claude/skills/_shared/COMMUNICATION.md`.
    only that, not the outcome.
 2. Find the design card or acceptance criterion the result is judged against (issue, DECISIONS,
    PROTOCOL). If none exists, say so: the analysis is then exploratory.
-3. Ask the user for their prediction (numbers, direction, which items fail). Wait.
+3. Recall the hypothesis in the design card; the result is compared with it.
 
 ## Analyze
 
@@ -37,7 +37,7 @@ can verify. Follow `.claude/skills/_shared/COMMUNICATION.md`.
 
 ## Output to the user (Traditional Chinese)
 
-1. One-sentence verdict against the criterion, compared with their prediction.
+1. One-sentence verdict against the criterion, compared with the hypothesis.
 2. Result table(s).
 3. Interpretation, each claim labelled `verified` / `estimate` / `exploratory`.
 4. Limitations (sample size, host/CPU type, single seed, ...).

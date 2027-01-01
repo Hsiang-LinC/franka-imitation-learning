@@ -37,6 +37,9 @@ Main findings. The evidence label says how far each one holds:
   pi0 + LoRA 43/50, ACT and Diffusion Policy (absolute) 47/50 each, paired tests p ≥ 0.34.
 - **One flow step and merged LoRA cut pi0's latency per chunk from 181 to 38 ms** on an RTX 4090,
   with no evidence of lower success (43 vs 43 on the report set, p = 1).
+- **Waiting for inference costs time, not detectable success** (exploratory). With a simulated 400 ms
+  delay, synchronous execution took 1.85 times as long. Asynchronous execution and real-time
+  chunking kept the original duration (45, 44 and 42 of 50 successes).
 - **Absolute actions help Diffusion Policy** (consistent, not significant): +14 points over delta
   actions, p = 0.092 at n = 50.
 

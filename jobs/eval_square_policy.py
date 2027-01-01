@@ -41,8 +41,8 @@ import torch
 from franka_il.failure_modes import CAUSES, STAGES, THRESHOLDS_PATH, load_thresholds
 from franka_il.lerobot_convert import TASK
 from franka_il.rollout import (
-    action_mode, build_square_env, controller_input_type, episode_record, initial_state_hash,
-    load_episode, load_policy, reset_episode, run_episode, save_episode,
+    action_mode, build_square_env, controller_input_type, enable_rtc, episode_record, initial_state_hash,
+    load_episode, load_policy, reset_episode, run_delayed_episode, run_episode, save_episode,
 )
 
 PHASE1 = Path(__file__).resolve().parents[1] / "results/square_eval_episodes.csv"
@@ -86,6 +86,11 @@ def main():
                         help="DP only: DDIM with STEPS inference steps (default 10) on the same weights")
     parser.add_argument("--flow_steps", type=int, default=None, metavar="STEPS",
                         help="pi0 only: Euler steps of the flow (default: the checkpoint's 10; D16 latency)")
+    parser.add_argument("--method", choices=("sync", "async", "rtc"), default=None,
+                        help="pi0 only: simulate inference delay with this way of joining chunks (#39)")
+    parser.add_argument("--delay", type=int, default=0, help="inference delay in 50 ms control steps")
+    parser.add_argument("--nut_speed", type=float, default=0.0, metavar="CM_PER_S",
+                        help="with --method: slide the nut along y at this speed until it is lifted (#39)")
     parser.add_argument("--n_action_steps", type=int, default=8,
                         help="required executed steps per prediction (checked against the config)")
     parser.add_argument("--threads", type=int, default=4)
@@ -111,6 +116,8 @@ def main():
     task = TASK if config["type"] == "pi0" else None  # language prompt, as in the dataset (D16)
     if action_mode(policy.config) != mode:
         raise SystemExit("config.json and the loaded policy disagree on the action shape")
+    if args.method == "rtc":
+        enable_rtc(policy, args.delay)
     env = build_square_env(args.dataset, args.seed, rgb=True, absolute=absolute)
     print(f"action mode {mode}: policy {policy.config.output_features['action'].shape[0]}-D, "
           f"OSC input_type {controller_input_type(env)}", flush=True)
@@ -122,7 +129,11 @@ def main():
     for i in episodes:
         torch.manual_seed(args.seed * 1000 + i)
         t0 = time.time()
-        episode = run_episode(env, policy, pre, post, horizon=args.horizon, absolute=absolute, task=task)
+        if args.method:
+            episode = run_delayed_episode(env, policy, pre, post, method=args.method, delay=args.delay,
+                                          horizon=args.horizon, task=task, nut_speed=args.nut_speed / 100)
+        else:
+            episode = run_episode(env, policy, pre, post, horizon=args.horizon, absolute=absolute, task=task)
         seconds = round(time.time() - t0, 1)
         sha = initial_state_hash(episode["initial_state"])
         if sha != expected[i]:
@@ -157,6 +168,7 @@ def main():
                                  f"{config.get('noise_scheduler_type')} {config.get('num_inference_steps')}")
                      if config["type"] == "diffusion" else
                      f"Euler {policy.config.num_inference_steps}" if config["type"] == "pi0" else None,
+                     "method": args.method, "delay": args.delay, "nut_speed_cm_s": args.nut_speed,
                      "threads": args.threads, "torch_seed": "seed * 1000 + episode"},
         "failure_thresholds": {"file": THRESHOLDS_PATH.name,
                                "sha256": sha256(THRESHOLDS_PATH)},

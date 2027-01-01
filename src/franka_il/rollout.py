@@ -264,6 +264,100 @@ def run_episode(env, policy, preprocessor, postprocessor, *, horizon=400, absolu
     }
 
 
+def next_cycle(method, delay, last, old, new, execute=8):
+    """Actions executed between two observations when inference takes ``delay`` control steps.
+
+    ``old`` is the unexecuted rest of the previous chunk and ``new`` the chunk predicted from the
+    latest observation, whose action 0 belongs to the time of that observation.
+    sync:       hold the last action while waiting, then execute the new chunk from action 0.
+    async, rtc: follow the old chunk while waiting, then skip the first ``delay`` new actions.
+    """
+    if method == "sync":
+        return [last] * delay + new[:execute]
+    return old[:delay] + new[delay:execute]
+
+
+def slide_nut(env, speed, low=0.11, high=0.225):
+    """Move the nut back and forth along y at ``speed`` (m/s) until it is first lifted (#39).
+
+    Call after every reset. ``low`` and ``high`` are the limits of robosuite's initial placement, so
+    the nut stays where it was seen in training. It starts towards the farther limit and stands
+    still while the gripper touches it, like a part that is held back on a conveyor belt.
+    """
+    from franka_il.failure_modes import TABLE_TOP_Z, load_thresholds
+
+    lifted_z = TABLE_TOP_Z + load_thresholds()["lift_height"]  # as in the failure classifier
+    sim_env = env.env
+    nut, gripper = sim_env.nuts[sim_env.nut_id], sim_env.robots[0].gripper["right"]
+    y = sim_env.sim.model.get_joint_qpos_addr(nut.joints[0])[0] + 1
+    qpos = lambda: sim_env.sim.data.qpos
+    move = {"direction": 1 if qpos()[y] < (low + high) / 2 else -1, "lifted": False}
+    control = type(sim_env)._pre_action.__get__(sim_env)  # robosuite's own per-physics-step control
+
+    def pre_action(action, policy_step=False):
+        control(action, policy_step)
+        if sim_env.check_contact(gripper, nut):
+            move["lifted"] |= bool(qpos()[y + 1] > lifted_z)  # the nut also starts above the table
+            return
+        if move["lifted"]:
+            return
+        if not low < qpos()[y] + move["direction"] * speed * sim_env.model_timestep < high:
+            move["direction"] *= -1
+        qpos()[y] += move["direction"] * speed * sim_env.model_timestep
+
+    sim_env._pre_action = pre_action
+
+
+def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, delay, horizon=800,
+                        task=None, execute=8, nut_speed=0.0):
+    """One pi0 episode (absolute actions) in which the simulation runs during inference (#39).
+
+    The first chunk of an episode has no delay. For ``rtc``, enable RTC on the policy first
+    (``enable_rtc``). Returns the same fields as ``run_episode``.
+    """
+    import torch
+
+    policy.reset()
+    observation, initial_state = reset_episode(env)
+    if nut_speed:
+        slide_nut(env, nut_speed)
+    states, actions, success = [initial_state["states"]], [], False
+
+    def predict(old=None):
+        batch = preprocessor(policy_observation(observation, task))
+        guide = {"inference_delay": delay, "prev_chunk_left_over": old} if method == "rtc" else {}
+        return policy.predict_action_chunk(batch, **guide)
+
+    def commands(chunk):
+        return [simulator_action(postprocessor(chunk[:, i]).cpu().numpy(), absolute=True)
+                for i in range(chunk.shape[1])]
+
+    with torch.no_grad():  # not inference_mode: RTC needs autograd inside
+        chunk = predict()
+        cycle = commands(chunk)[:execute]
+        while True:
+            for action in cycle:
+                observation, _, _, info = env.step(action)
+                actions.append(action)
+                states.append(env.env.sim.get_state().flatten())
+                success = bool(info["is_success"]["task"])
+                if success or len(actions) == horizon:
+                    return {"success": success, "steps": len(actions), "initial_state": initial_state,
+                            "actions": np.stack(actions), "states": np.stack(states)}
+            old = chunk[:, execute:]
+            chunk = predict(old)
+            cycle = next_cycle(method, delay, actions[-1], commands(old), commands(chunk), execute)
+
+
+def enable_rtc(policy, delay, fade=6, max_guidance_weight=10.0):
+    """Guide new chunks towards the old one: fully for ``delay`` actions, then fading over ``fade``."""
+    from lerobot.policies.rtc.configuration_rtc import RTCConfig
+
+    policy.config.rtc_config = RTCConfig(execution_horizon=delay + fade,
+                                         max_guidance_weight=max_guidance_weight)
+    policy.init_rtc_processor()
+
+
 def render_episode(env, initial_state, states, *, camera_name="agentview"):
     """Yield RGB frames from a saved trajectory without evaluating a policy."""
     for step, state in enumerate(states):

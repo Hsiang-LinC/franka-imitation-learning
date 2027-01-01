@@ -1,6 +1,6 @@
 # Project guidance
 
-## Goal and teaching workflow
+## Goal and working mode
 
 Build an end-to-end imitation-learning project on fixed simulated Franka manipulation
 (robomimic Lift → Can → Square; docs/DECISIONS.md D1). Show a working progression of policy
@@ -18,12 +18,15 @@ Two tracks (D5): Track A uses upstream code for all reported results. Track B is
 learner's small from-scratch implementations (e.g. diffusion, action chunking) for
 understanding; these are intended learning code, not forbidden upstream copies.
 
-The user is the learner and main implementer. Explain purpose, inputs, outputs and
-success checks before each hands-on step. Discuss workflow and scope before creating
-new abstractions. Do not jump from planning to installing or training without a user
+This is the user's own project, shown in interviews. The user designs the experiments and makes
+the decisions; the agent proposes options, writes code, monitors runs and prepares analyses.
+Raise every choice that affects a result (settings, defaults, metrics, comparisons) and let the
+user decide; never adopt an upstream default silently. Explain concepts when asked. Discuss
+workflow and scope before creating new abstractions. Keep scripts short and readable: state the
+purpose and the parameters, and include only what the experiment needs, no speculative guards. Do not jump from planning to installing or training without a user
 request to proceed. Carry out explicitly requested repository maintenance normally.
-Notebook markdown reads as the author's own notes: no status boards, no "the user", no
-agent workflow text (`.claude/skills/_shared/COMMUNICATION.md`, "Notebook text").
+Everything public (issues, PRs, notebooks, project page) reads as the user's own work, in
+academic style (`.claude/skills/_shared/COMMUNICATION.md`, "Public text").
 Every agent (Claude, Codex or other) follows `.claude/skills/_shared/COMMUNICATION.md` for
 every reply. Lead with the answer or status, use the reply markers where helpful, and ask
 for one decision at a time when the user needs to act ("Reply structure").

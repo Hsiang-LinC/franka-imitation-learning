@@ -44,6 +44,7 @@ One training seed per policy, simulation only, intervals about ±10 points wide:
 - [Confirmed]{.badge-ev .confirmed} **Validation loss picked the worst checkpoint.** pi0's held-out loss doubled from 2k to 6k steps while success rose from 22 to 47 of 50 (paired, p = 4e-7). → [F1](#f1)
 - [Exploratory]{.badge-ev .exploratory} **The three action-chunking policies show no evidence of a difference in success.** pi0 + LoRA 43/50, ACT and DP absolute 47/50 each (paired tests, p ≥ 0.34). Their few failures sit at different stages. → [F3](#f3)
 - [Not significant]{.badge-ev .notsig} **One flow step and merged LoRA cut pi0's latency per chunk from 181 to 38 ms, with no evidence of lower success.** Report set 43 vs 43 for 10 vs 1 steps (6 vs 6 discordant, p = 1), selection set 47 vs 46. [Exploratory]{.badge-ev .exploratory} The same count hides a shift: grasp failures fall from 4 to 1, insertion failures rise from 1 to 5. → [F4](#f4)
+- [Exploratory]{.badge-ev .exploratory} **Waiting for inference costs time, not detectable success.** With a simulated 400 ms delay, synchronous execution took 1.85 times as long. Asynchronous execution and real-time chunking kept the original duration. Success was 45, 44 and 42 of 50. → [F5](#f5)
 
 ## Results
 
@@ -158,6 +159,41 @@ One possible reading: one Euler step returns roughly the conditional mean action
 
 *Figure 3. Chunk timeline at 20 Hz for the evaluated setting (eager, 10 Euler steps, 181 ms).* Each box is one executed action, numbered by its index in the chunk. Synchronous (as evaluated): after 8 actions the arm holds its last target until the next chunk arrives. Asynchronous (see Sim-to-real, Timing): the next chunk is computed while the arm moves, and its first 4 actions belong to ticks that have already passed. With the merged policy at one Euler step (38 ms), inference is shorter than one control step.
 
+### F5. Inference delay costs time, not detectable success {#f5}
+
+[Not significant]{.badge-ev .notsig} Success at 400 ms: synchronous 45, asynchronous 44, RTC 42 of 50, against 47 without delay. [Exploratory]{.badge-ev .exploratory} The cost in time.
+
+The simulator normally waits for the policy. Here it keeps running for d control steps of 50 ms while the next chunk is computed. Three ways of joining the chunks were compared with pi0 on the same 50 initial states (selection set), with a limit of 40 s per episode.
+
+| Method | While the next chunk is computed | When it arrives |
+|---|---|---|
+| Synchronous | hold the last target | start at its first action |
+| Asynchronous | continue the old chunk | skip the first d actions |
+| Real-time chunking (RTC) [3] | continue the old chunk | skip the first d actions of a chunk that was guided towards the old one |
+
+{{< embed notebooks/08_inference_delay.ipynb#delay-outcome >}}
+
+*Figure 4. Success and duration against inference delay.* Left: Wilson 95% intervals. Right: median duration relative to no delay, on initial states solved by both. The measured 181 ms corresponds to 200 ms here, because the simulation switches chunks only at whole control steps.
+
+- **Success.** No difference was detected at 400 ms: asynchronous vs synchronous p = 1.00, RTC vs asynchronous p = 0.77 (exact McNemar; 1.00 for both after Holm correction). With 50 pairs, only differences of about 25 points are likely to be detected.
+- **Time.** Synchronous execution took 1.85 times as long at 400 ms. The arm moved at 6.6 cm/s on average, against 12.0 in the demonstrations, and stopped 5 times per episode instead of twice. Asynchronous execution and RTC kept the original duration.
+- **Smoothness.** At 400 ms the target jumped by 26 mm (median) where two asynchronous chunks meet. RTC reduced this to 5 mm, the same as inside a chunk.
+
+{{< embed notebooks/08_inference_delay.ipynb#delay-time >}}
+
+*Figure 5. Successful episodes within a given time, at 400 ms delay.* Within 10 s, synchronous execution completed none of the 50 episodes, asynchronous execution 40 and RTC 42.
+
+![](docs/media/square_latency_d8_ep20.gif){fig-alt="Four rollouts from the same initial state: no delay, and synchronous, asynchronous and RTC execution at 400 ms delay. The synchronous arm pauses repeatedly and finishes at 285 steps, the others at 152 to 155."}
+
+*Same initial state at 400 ms delay, in real time.* Synchronous execution needs 285 steps, the others 152–155.
+
+**Reading.** The expected order of success was RTC, then asynchronous, then synchronous. It did not appear. Two properties of this setup may explain why:
+
+- **The scene is static.** Nothing moves while the arm waits, so an old image and an old plan stay nearly correct.
+- **The simulated arm accepts any target.** A jump is smoothed by the compliant controller. A real arm has acceleration and jerk limits, so smoother transitions may matter more there.
+
+All three methods tolerate delay, and none makes the observation newer. When objects move, only faster inference (F4) shortens the reaction time.
+
 ## Question and setup
 
 The robot, task, data and evaluator stay fixed. Only the learned policy and its execution settings change.
@@ -179,7 +215,7 @@ The chunked policies all execute 8 actions (0.4 s) before predicting again.
 
 ![](site/figures/pi0_lora.png){fig-alt="pi0 + LoRA as trained here. Two cameras and the task prompt form the prefix, computed once per chunk. The action expert reads it through the KV cache and runs N Euler steps to produce 50 actions, of which 8 are executed. Blue parts are trained in full. Hatched parts are frozen with LoRA r = 32."}
 
-*Figure 4. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8 (the pi0 paper executes 16 on its 20 Hz Franka setup). Layout after Black et al. 2024, Fig. 3 [2].
+*Figure 6. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8 (the pi0 paper executes 16 on its 20 Hz Franka setup). Layout after Black et al. 2024, Fig. 3 [2].
 
 ## Limitations
 
@@ -199,13 +235,13 @@ Nothing here was run on hardware. Each part names one gap between this simulatio
 
 ### Timing
 
-In simulation the world waits for the policy, so inference time never affects success. On a real arm at 20 Hz, every 50 ms of inference is a control step without a fresh command. pi0 predicts 50 actions and executes 8, so it pays this delay every 0.4 s.
+The main evaluation waits for the policy, so inference time never affects its success rates. On a real arm at 20 Hz, every 50 ms of inference is a control step without a fresh command. pi0 predicts 50 actions and executes 8, so it pays this delay every 0.4 s. F5 simulates this delay.
 
 Cutting the flow steps from 10 to 1 gave 43 vs 43 of 50 successes on the report set (47 vs 46 on the selection set), no evidence of a difference. One Euler step returns roughly the conditional mean action, so this suggests the Square demonstrations are close to unimodal given the observation. The latency saving is bounded, because the vision-language prefix runs once per chunk however many steps the action expert takes (45 ms of the 181 ms eager chunk, see F4).
 
 On hardware, the first measurement is the age of the observation when its action executes, from camera exposure to motor command. Inference can then run asynchronously: the next chunk is computed while the arm keeps executing the current one, and the new chunk's first d actions, which cover the steps executed during inference, are skipped (Figure 3, bottom row). The 42 unexecuted actions act as a buffer: if inference runs late, the arm continues on the old plan instead of pausing. The cost is a possible jump where the two chunks meet. Real-time chunking [3] reduces it by guiding the new chunk to agree with the part of the old chunk it overlaps.
 
-Future work: this can be tested in simulation before any hardware is involved. On the same paired initial states, the evaluator would compare synchronous execution, pausing d control steps before each chunk, with asynchronous execution, with and without real-time chunking. Each setting gives a success-versus-delay curve, so a latency measured on any hardware can be read as an expected success rate. The curves are optimistic, because real delays vary from step to step.
+In simulation, asynchronous execution removed the pauses at no detectable cost in success, and RTC also removed most of the jump (F5). The simulated delay is constant, while a real one varies from step to step. On hardware, d would therefore be computed for every chunk from the image timestamp.
 
 ### Evaluation on hardware
 
@@ -223,7 +259,7 @@ Before training, the camera poses would be fixed and the run-time images checked
 
 ### Control stack
 
-In simulation, robosuite's operational-space controller turns each 20 Hz target pose into joint torques using the simulator's own dynamics model, so targets are tracked almost exactly. On the real arm the same absolute target poses would go to a Cartesian impedance controller in Franka's 1 kHz real-time loop. Its dynamics model is approximate, so targets are tracked less closely. The 20 Hz targets would have to be interpolated into a smooth 1 kHz stream: commands that exceed the arm's velocity, acceleration or jerk limits stop the motion with an error, and if no command arrives for 20 consecutive cycles (20 ms) the loop is stopped.
+In simulation, robosuite's operational-space controller turns each 20 Hz target pose into joint torques using the simulator's own dynamics model. The arm follows these targets with a lag: in both the demonstrations and pi0's rollouts, its position comes closest to a target about 200 ms after the target is set. The policies learn from demonstrations recorded with this lag, so their targets already account for it. On the real arm the same absolute target poses would go to a Cartesian impedance controller in Franka's 1 kHz real-time loop. Its gains and friction differ and its dynamics model is approximate, so the lag would change, and with it the motion that the same targets produce. The 20 Hz targets would have to be interpolated into a smooth 1 kHz stream: commands that exceed the arm's velocity, acceleration or jerk limits stop the motion with an error, and if no command arrives for 20 consecutive cycles (20 ms) the loop is stopped.
 
 The impedance gains would be tuned on hardware, above all for the insertion, where a compliant arm can slide the nut onto the peg instead of jamming. Gains that are too stiff raise contact forces and can trip the arm's collision reflexes, which stop the motion with an error when estimated external forces or torques exceed configurable thresholds.
 
@@ -240,11 +276,12 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 | Success rates | Do not transfer. | Physics, images and the controller all change. | — |
 | F2: absolute actions | The direction may transfer. | Absolute targets do not accumulate drift, but they tie the policy to the camera placement used in training. | Compare both action types on paired initial states. |
 | F3: grasp failures | Grasp may remain the weakest stage, and its sub-types need re-checking. The open/close switching may worsen with blocking gripper commands (see Control stack). | In the same simulator the demonstrations and pi0's successful episodes lift the nut, so the physics permits the grasp. The failures point to the policy: pi0 touches the nut with both finger pads but does not lift it, often switching between open and closed. | Score hardware episodes with the progress rubric (see Evaluation on hardware). |
-| F4: one flow step | The latency structure transfers. Equal success may not. | The prefix runs once per chunk on any hardware. One Euler step returns roughly the mean action chunk. Noisier real images and demonstrations from several operators may make the actions more multi-modal, and there a mean action fails more often. | First in simulation: compare the spread of 10-step samples between task stages, and the success-versus-delay curves (see Timing). Then compare 1 and 10 steps on hardware, and measure latency on the deployment GPU. |
+| F4: one flow step | The latency structure transfers. Equal success may not. | The prefix runs once per chunk on any hardware. One Euler step returns roughly the mean action chunk. Noisier real images and demonstrations from several operators may make the actions more multi-modal, and there a mean action fails more often. | First in simulation: compare the spread of 10-step samples between task stages, and the success-versus-delay curves (F5). Then compare 1 and 10 steps on hardware, and measure latency on the deployment GPU. |
+| F5: delay and chunk joining | The time lost by pausing transfers. Equal success may not. | The pause follows from the timing alone. A moving scene or limits on acceleration and jerk could separate the methods. | Add controller limits and moving objects in simulation, then measure the delay per chunk on hardware. |
 
 ## Evidence and reproduction
 
-- **Analysis notebooks**, committed with their outputs: phase-1 BC-RNN ([02](notebooks/02_bc_rnn_baseline.ipynb)), ACT and Diffusion Policy ([05](notebooks/05_phase2_results.ipynb)), pi0 ([06](notebooks/06_pi0_results.ipynb)), latency ([07](notebooks/07_pi0_latency.ipynb)).
+- **Analysis notebooks**, committed with their outputs: phase-1 BC-RNN ([02](notebooks/02_bc_rnn_baseline.ipynb)), ACT and Diffusion Policy ([05](notebooks/05_phase2_results.ipynb)), pi0 ([06](notebooks/06_pi0_results.ipynb)), latency ([07](notebooks/07_pi0_latency.ipynb)), inference delay ([08](notebooks/08_inference_delay.ipynb)).
 - **Issue tracker**: every design card, prediction and run record, written before results.
 - **Model cards** on the Hugging Face Hub for the ACT and Diffusion Policy checkpoints, with commits and settings. The pi0 adapter card is still to be written.
 - **Pinned environment**: robosuite 1.5.1, MuJoCo 3.2.7, robomimic 0.5, LeRobot 0.7.0, one container image by digest.
