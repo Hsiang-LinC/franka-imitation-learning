@@ -24,7 +24,8 @@ COLUMNS = ["source", "delay", "episode", "success", "t", "phase",  # phase: step
            "step_mm", "along_mm", "step_deg",    # change of the target since the previous step
            "gap_mm", "gap_deg",                  # target minus arm pose when the target is set
            "moved_mm",                           # arm motion during this step
-           "covered_pos", "covered_rot"]         # share of the gap closed during this step
+           "covered_pos", "covered_rot",         # share of the gap closed during this step
+           "net7_mm"]                            # straight distance to the target 7 steps earlier
 
 
 def arm_poses(model, states):
@@ -52,7 +53,8 @@ def rows(pos, rot, goal_pos, goal_rot, phase):
                np.degrees((goal_rot[t] * goal_rot[t - 1].inv()).magnitude()),
                1e3 * np.linalg.norm(gap), np.degrees(np.linalg.norm(gap_rot)),
                1e3 * np.linalg.norm(moved),
-               gap @ moved / max(gap @ gap, 1e-12), gap_rot @ moved_rot / max(gap_rot @ gap_rot, 1e-12)]
+               gap @ moved / max(gap @ gap, 1e-12), gap_rot @ moved_rot / max(gap_rot @ gap_rot, 1e-12),
+               1e3 * np.linalg.norm(goal_pos[t] - goal_pos[max(t - 7, 0)])]
 
 
 def switch_phase(method, delay):
