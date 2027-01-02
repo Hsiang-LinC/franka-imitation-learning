@@ -368,6 +368,8 @@ def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, del
     """
     import torch
 
+    if nut_speed and limited:
+        raise ValueError("nut_speed and limited replace the same robosuite hook and cannot be combined")
     policy.reset()
     observation, initial_state = reset_episode(env)
     if nut_speed:
