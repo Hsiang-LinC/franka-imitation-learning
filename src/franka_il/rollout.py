@@ -348,8 +348,18 @@ def limit_motion(env, max_rate=1000.0):
     return log
 
 
+def set_stiffness(env, kp):
+    """Change the stiffness of the arm controller, critically damped as in the dataset (#45).
+
+    Call after every reset. The demonstrations were recorded with kp = 150.
+    """
+    arm = env.env.robots[0].part_controllers["right"]
+    arm.kp = np.full(6, float(kp))
+    arm.kd = 2 * np.sqrt(arm.kp)
+
+
 def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, delay, horizon=800,
-                        task=None, execute=8, nut_speed=0.0, limited=False):
+                        task=None, execute=8, nut_speed=0.0, limited=False, kp=None):
     """One pi0 episode (absolute actions) in which the simulation runs during inference (#39).
 
     The first chunk of an episode has no delay. For ``rtc``, enable RTC on the policy first
@@ -362,6 +372,8 @@ def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, del
     observation, initial_state = reset_episode(env)
     if nut_speed:
         slide_nut(env, nut_speed)
+    if kp:
+        set_stiffness(env, kp)
     torques = limit_motion(env) if limited else []
     states, actions, success = [initial_state["states"]], [], False
 

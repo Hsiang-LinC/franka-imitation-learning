@@ -93,6 +93,8 @@ def main():
                         help="with --method: slide the nut along y at this speed until it is lifted (#39)")
     parser.add_argument("--limited", action="store_true",
                         help="with --method: interpolate the targets and limit the torque rate (#44)")
+    parser.add_argument("--kp", type=float, default=None,
+                        help="with --method: controller stiffness instead of the dataset's 150 (#45)")
     parser.add_argument("--n_action_steps", type=int, default=8,
                         help="required executed steps per prediction (checked against the config)")
     parser.add_argument("--threads", type=int, default=4)
@@ -134,7 +136,7 @@ def main():
         if args.method:
             episode = run_delayed_episode(env, policy, pre, post, method=args.method, delay=args.delay,
                                           horizon=args.horizon, task=task, nut_speed=args.nut_speed / 100,
-                                          limited=args.limited)
+                                          limited=args.limited, kp=args.kp)
         else:
             episode = run_episode(env, policy, pre, post, horizon=args.horizon, absolute=absolute, task=task)
         seconds = round(time.time() - t0, 1)
@@ -172,7 +174,7 @@ def main():
                      if config["type"] == "diffusion" else
                      f"Euler {policy.config.num_inference_steps}" if config["type"] == "pi0" else None,
                      "method": args.method, "delay": args.delay, "nut_speed_cm_s": args.nut_speed,
-                     "limited": args.limited,
+                     "limited": args.limited, "kp": args.kp,
                      "threads": args.threads, "torch_seed": "seed * 1000 + episode"},
         "failure_thresholds": {"file": THRESHOLDS_PATH.name,
                                "sha256": sha256(THRESHOLDS_PATH)},
