@@ -56,3 +56,8 @@ def test_async_follows_the_old_chunk_then_skips(monkeypatch, method):
 def test_delay_equal_to_the_executed_horizon(monkeypatch):
     steps, _ = executed(monkeypatch, "async", 8)
     assert steps == [*range(8), *range(8, 16), *range(108, 116)]
+
+
+def test_moving_nut_with_limits_is_rejected():
+    with pytest.raises(ValueError, match="cannot be combined"):
+        R.run_delayed_episode(None, Policy(), None, None, method="async", delay=0, nut_speed=0.01, limited=True)

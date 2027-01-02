@@ -308,19 +308,75 @@ def slide_nut(env, speed, low=0.11, high=0.225):
     sim_env._pre_action = pre_action
 
 
+def limit_motion(env, max_rate=1000.0):
+    """Send the arm only commands that respect the Franka torque-rate limit (Nm/s) (#44).
+
+    The target moves evenly from the previous to the new pose during each control step (position:
+    linear, rotation: Slerp). Then no joint torque may change faster than ``max_rate``. Call after
+    every reset. Returns a list that receives the requested and the sent torques of every physics step.
+    """
+    from scipy.spatial.transform import Rotation, Slerp
+
+    sim_env = env.env
+    robot = sim_env.robots[0]
+    arm, joints = robot.part_controllers["right"], robot._ref_actuators_indexes_dict["right"]
+    control = type(sim_env)._pre_action.__get__(sim_env)  # robosuite's own per-physics-step control
+    substeps = round(sim_env.control_timestep / sim_env.model_timestep)
+    max_change = max_rate * sim_env.model_timestep
+    arm.update(force=True)  # after a reset, the controller still holds the pose from before it
+    path = {"new": (arm.ref_pos.copy(), Rotation.from_matrix(arm.ref_ori_mat))}
+    log = []
+
+    def pre_action(action, policy_step=False):
+        if policy_step:
+            path.update(old=path["new"], new=(action[:3], Rotation.from_rotvec(action[3:6])), step=0)
+        path["step"] += 1
+        share = path["step"] / substeps
+        (old_pos, old_rot), (new_pos, new_rot) = path["old"], path["new"]
+        arm.goal_pos = old_pos + share * (new_pos - old_pos)
+        rotation = Slerp([0, 1], Rotation.concatenate([old_rot, new_rot]))(share)
+        arm.goal_ori = rotation.as_matrix()
+        # robosuite reads the goal from the action on a policy step, and from the controller otherwise
+        control(np.concatenate([arm.goal_pos, rotation.as_rotvec(), action[6:]]), policy_step)
+
+        requested = sim_env.sim.data.ctrl[joints].copy()
+        sent = requested if not log else np.clip(requested, log[-1][1] - max_change, log[-1][1] + max_change)
+        sim_env.sim.data.ctrl[joints] = sent
+        log.append((requested, sent))
+
+    sim_env._pre_action = pre_action
+    return log
+
+
+def set_stiffness(env, kp):
+    """Change the stiffness of the arm controller, critically damped as in the dataset (#45).
+
+    Call after every reset. The demonstrations were recorded with kp = 150.
+    """
+    arm = env.env.robots[0].part_controllers["right"]
+    arm.kp = np.full(6, float(kp))
+    arm.kd = 2 * np.sqrt(arm.kp)
+
+
 def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, delay, horizon=800,
-                        task=None, execute=8, nut_speed=0.0):
+                        task=None, execute=8, nut_speed=0.0, limited=False, kp=None):
     """One pi0 episode (absolute actions) in which the simulation runs during inference (#39).
 
     The first chunk of an episode has no delay. For ``rtc``, enable RTC on the policy first
-    (``enable_rtc``). Returns the same fields as ``run_episode``.
+    (``enable_rtc``). Returns the same fields as ``run_episode``, and with ``limited`` also the
+    torques of every physics step (``limit_motion``): (physics step, requested or sent, joint).
     """
     import torch
 
+    if nut_speed and limited:
+        raise ValueError("nut_speed and limited replace the same robosuite hook and cannot be combined")
     policy.reset()
     observation, initial_state = reset_episode(env)
     if nut_speed:
         slide_nut(env, nut_speed)
+    if kp:
+        set_stiffness(env, kp)
+    torques = limit_motion(env) if limited else []
     states, actions, success = [initial_state["states"]], [], False
 
     def predict(old=None):
@@ -343,7 +399,8 @@ def run_delayed_episode(env, policy, preprocessor, postprocessor, *, method, del
                 success = bool(info["is_success"]["task"])
                 if success or len(actions) == horizon:
                     return {"success": success, "steps": len(actions), "initial_state": initial_state,
-                            "actions": np.stack(actions), "states": np.stack(states)}
+                            "actions": np.stack(actions), "states": np.stack(states),
+                            **({"torques": np.array(torques, dtype=np.float32)} if limited else {})}
             old = chunk[:, execute:]
             chunk = predict(old)
             cycle = next_cycle(method, delay, actions[-1], commands(old), commands(chunk), execute)
@@ -372,9 +429,10 @@ def save_episode(path, episode):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     initial_state = episode["initial_state"]
+    torques = {"torques": episode["torques"]} if "torques" in episode else {}
     np.savez_compressed(path, states=episode["states"], actions=episode["actions"],
                         success=bool(episode["success"]), model=initial_state.get("model", ""),
-                        ep_meta=initial_state.get("ep_meta", ""))
+                        ep_meta=initial_state.get("ep_meta", ""), **torques)
 
 
 def load_episode(path):
