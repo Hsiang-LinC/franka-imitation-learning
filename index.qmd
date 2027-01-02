@@ -45,6 +45,7 @@ One training seed per policy, simulation only, intervals about ±10 points wide:
 - [Exploratory]{.badge-ev .exploratory} **The three action-chunking policies show no evidence of a difference in success.** pi0 + LoRA 43/50, ACT and DP absolute 47/50 each (paired tests, p ≥ 0.34). Their few failures sit at different stages. → [F3](#f3)
 - [Not significant]{.badge-ev .notsig} **One flow step and merged LoRA cut pi0's latency per chunk from 181 to 38 ms, with no evidence of lower success.** Report set 43 vs 43 for 10 vs 1 steps (6 vs 6 discordant, p = 1), selection set 47 vs 46. [Exploratory]{.badge-ev .exploratory} The same count hides a shift: grasp failures fall from 4 to 1, insertion failures rise from 1 to 5. → [F4](#f4)
 - [Exploratory]{.badge-ev .exploratory} **Waiting for inference costs time, not detectable success.** With a simulated 400 ms delay, synchronous execution took 1.85 times as long. Asynchronous execution and real-time chunking kept the original duration. Success was 45, 44 and 42 of 50. → [F5](#f5)
+- [Not significant]{.badge-ev .notsig} **Commands that respect the Franka torque-rate limit cost no detectable success.** Sent directly, 88–100 % of the chunk switches would stop the real arm. With interpolated targets and a rate limiter, pi0 solved 47, 43 and 42 of 50 (no delay, asynchronous, RTC), against 47, 44 and 42 without limits. Half or double the controller stiffness gave 45 of 50 each. → [F6](#f6)
 
 ## Results
 
@@ -190,9 +191,51 @@ The simulator normally waits for the policy. Here it keeps running for d control
 **Reading.** The expected order of success was RTC, then asynchronous, then synchronous. It did not appear. Two properties of this setup may explain why:
 
 - **The scene is static.** Nothing moves while the arm waits, so an old image and an old plan stay nearly correct.
-- **The simulated arm accepts any target.** A jump is smoothed by the compliant controller. A real arm has acceleration and jerk limits, so smoother transitions may matter more there.
+- **The simulated arm accepts any target.** A jump is smoothed by the compliant controller. A real arm has acceleration and jerk limits, so smoother transitions may matter more there (tested for the torque rate in F6).
 
 All three methods tolerate delay, and none makes the observation newer. When objects move, only faster inference (F4) shortens the reaction time.
+
+### F6. Commands within the Franka torque-rate limit cost no detectable success {#f6}
+
+[Not significant]{.badge-ev .notsig} With vs without limits: 47 vs 47 of 50 without delay, 43 vs 44 asynchronous, 42 vs 42 RTC (p = 1.00 each). Stiffness 75 and 300 vs 150: 45 and 45 vs 47 (p ≥ 0.69). [Exploratory]{.badge-ev .exploratory} How often the limit acts, and the change in speed.
+
+A Franka under torque control stops as soon as any joint torque changes faster than 1000 Nm/s [7]. The simulated arm accepts any command, so this part checks the commands first and then runs pi0 again with commands that respect the limit.
+
+**Why a jump of the target matters.** The controller works like a spring between arm and target. When the target jumps, the pose error jumps, and with it the commanded acceleration and the joint torques. The change happens within one controller update.
+
+{{< embed notebooks/09_controller_limits.ipynb#torque-chain-short >}}
+
+*Figure 6. Target jump and torque change at one typical chunk switch, 400 ms delay.* Every new target causes a peak, the first one of an asynchronous chunk the largest. Spreading the change over 50 ms lowers the peaks by a factor of 20 to 30. The two switches come from different episodes.
+
+**Would the existing rollouts run on a real Franka?** Replaying the saved targets of 50 episodes per setting gives the share of chunk switches above the limit:
+
+| Setting | Target applied at once | Target interpolated over 50 ms |
+|---|---|---|
+| No delay | 100.0 % | 4.7 % |
+| Synchronous, 400 ms | 99.8 % | 1.8 % |
+| Asynchronous, 400 ms | 99.9 % | 20.7 % |
+| RTC, 400 ms | 87.6 % | 1.9 % |
+
+Interpolation alone is not enough: one violation stops the arm, and 37 to 49 of 50 episodes still contain at least one. A limiter therefore also caps the change of every joint torque at 1000 Nm/s.
+
+**pi0 with both additions.**
+
+{{< embed notebooks/09_controller_limits.ipynb#limits-outcome >}}
+
+*Figure 7. Success with and without limits, and how often the limiter acts at a chunk switch.* Same 50 initial states (selection set). Wilson 95% intervals.
+
+- **Cost.** No loss of success was detected, and successful episodes took 2–5 % longer. Only drops of about 25 points are likely to be detected with 50 pairs.
+- **RTC needs the limiter less.** It acted at 2.7 % of the switches with RTC and at 26.0 % in asynchronous execution. This did not change success.
+
+**A softer or stiffer arm.** All demonstrations were recorded with one controller stiffness (kp = 150), and the policy does not see it. The same policy was run with half and double the stiffness, without retraining:
+
+| Stiffness kp | Success | Duration | Arm speed |
+|---|---|---|---|
+| 75 (half) | 45/50 | ×1.20 | 8.7 cm/s |
+| 150 (demonstrations) | 47/50 | ×1.00 | 10.3 cm/s |
+| 300 (double) | 45/50 | ×0.93 | 12.0 cm/s |
+
+**Reading.** The same targets produce a slower or faster motion, but pi0 observes the arm again every 0.4 s and still completes the task. This covers stiffness only. Friction, payload and sensor errors were not changed, and joint speed limits and collision reflexes are not modelled.
 
 ## Question and setup
 
@@ -215,7 +258,7 @@ The chunked policies all execute 8 actions (0.4 s) before predicting again.
 
 ![](site/figures/pi0_lora.png){fig-alt="pi0 + LoRA as trained here. Two cameras and the task prompt form the prefix, computed once per chunk. The action expert reads it through the KV cache and runs N Euler steps to produce 50 actions, of which 8 are executed. Blue parts are trained in full. Hatched parts are frozen with LoRA r = 32."}
 
-*Figure 6. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8 (the pi0 paper executes 16 on its 20 Hz Franka setup). Layout after Black et al. 2024, Fig. 3 [2].
+*Figure 8. pi0 architecture as adapted to this task.* The inputs follow the Square dataset: one fixed task prompt and two 84 × 84 cameras, resized to 224 × 224. pi0 was pre-trained with three cameras, and the unused third slot is removed rather than masked. LoRA (r = 32) is attached to the attention and MLP layers of both Gemma stacks. The vision tower and all input and output projections are trained in full. For each chunk the prefix runs once and the action expert runs N times. It predicts 50 actions, and the robot executes 8 (the pi0 paper executes 16 on its 20 Hz Franka setup). Layout after Black et al. 2024, Fig. 3 [2].
 
 ## Limitations
 
@@ -259,7 +302,7 @@ Before training, the camera poses would be fixed and the run-time images checked
 
 ### Control stack
 
-In simulation, robosuite's operational-space controller turns each 20 Hz target pose into joint torques using the simulator's own dynamics model. The arm follows these targets with a lag: in both the demonstrations and pi0's rollouts, its position comes closest to a target about 200 ms after the target is set. The policies learn from demonstrations recorded with this lag, so their targets already account for it. On the real arm the same absolute target poses would go to a Cartesian impedance controller in Franka's 1 kHz real-time loop. Its gains and friction differ and its dynamics model is approximate, so the lag would change, and with it the motion that the same targets produce. The 20 Hz targets would have to be interpolated into a smooth 1 kHz stream: commands that exceed the arm's velocity, acceleration or jerk limits stop the motion with an error, and if no command arrives for 20 consecutive cycles (20 ms) the loop is stopped.
+In simulation, robosuite's operational-space controller turns each 20 Hz target pose into joint torques using the simulator's own dynamics model. The arm follows these targets with a lag: in both the demonstrations and pi0's rollouts, its position comes closest to a target about 200 ms after the target is set. The policies learn from demonstrations recorded with this lag, so their targets already account for it. On the real arm the same absolute target poses would go to a Cartesian impedance controller in Franka's 1 kHz real-time loop. Its gains and friction differ and its dynamics model is approximate, so the lag would change, and with it the motion that the same targets produce. In simulation, half or double the stiffness changed the speed but not detectably the success (F6). The 20 Hz targets would have to be interpolated into a smooth 1 kHz stream, as tested in F6: commands that exceed the arm's velocity, acceleration or jerk limits stop the motion with an error, and if no command arrives for 20 consecutive cycles (20 ms) the loop is stopped.
 
 The impedance gains would be tuned on hardware, above all for the insertion, where a compliant arm can slide the nut onto the peg instead of jamming. Gains that are too stiff raise contact forces and can trip the arm's collision reflexes, which stop the motion with an error when estimated external forces or torques exceed configurable thresholds.
 
@@ -277,11 +320,12 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 | F2: absolute actions | The direction may transfer. | Absolute targets do not accumulate drift, but they tie the policy to the camera placement used in training. | Compare both action types on paired initial states. |
 | F3: grasp failures | Grasp may remain the weakest stage, and its sub-types need re-checking. The open/close switching may worsen with blocking gripper commands (see Control stack). | In the same simulator the demonstrations and pi0's successful episodes lift the nut, so the physics permits the grasp. The failures point to the policy: pi0 touches the nut with both finger pads but does not lift it, often switching between open and closed. | Score hardware episodes with the progress rubric (see Evaluation on hardware). |
 | F4: one flow step | The latency structure transfers. Equal success may not. | The prefix runs once per chunk on any hardware. One Euler step returns roughly the mean action chunk. Noisier real images and demonstrations from several operators may make the actions more multi-modal, and there a mean action fails more often. | First in simulation: compare the spread of 10-step samples between task stages, and the success-versus-delay curves (F5). Then compare 1 and 10 steps on hardware, and measure latency on the deployment GPU. |
-| F5: delay and chunk joining | The time lost by pausing transfers. Equal success may not. | The pause follows from the timing alone. A moving scene or limits on acceleration and jerk could separate the methods. | Add controller limits and moving objects in simulation, then measure the delay per chunk on hardware. |
+| F5: delay and chunk joining | The time lost by pausing transfers. Equal success may not. | The pause follows from the timing alone. A torque-rate limit did not separate the methods (F6). A moving scene still could. | Add moving objects in simulation, then measure the delay per chunk on hardware. |
+| F6: controller limits | The need for interpolation and rate limiting transfers. The share of violations may not. | The limit is a property of the robot. Contacts, friction and the 1 kHz loop differ from the simulation. | Log requested and sent torques on hardware, first in free motion, then in contact. |
 
 ## Evidence and reproduction
 
-- **Analysis notebooks**, committed with their outputs: phase-1 BC-RNN ([02](notebooks/02_bc_rnn_baseline.ipynb)), ACT and Diffusion Policy ([05](notebooks/05_phase2_results.ipynb)), pi0 ([06](notebooks/06_pi0_results.ipynb)), latency ([07](notebooks/07_pi0_latency.ipynb)), inference delay ([08](notebooks/08_inference_delay.ipynb)).
+- **Analysis notebooks**, committed with their outputs: phase-1 BC-RNN ([02](notebooks/02_bc_rnn_baseline.ipynb)), ACT and Diffusion Policy ([05](notebooks/05_phase2_results.ipynb)), pi0 ([06](notebooks/06_pi0_results.ipynb)), latency ([07](notebooks/07_pi0_latency.ipynb)), inference delay ([08](notebooks/08_inference_delay.ipynb)), controller limits ([09](notebooks/09_controller_limits.ipynb)).
 - **Issue tracker**: every design card, prediction and run record, written before results.
 - **Model cards** on the Hugging Face Hub for the ACT and Diffusion Policy checkpoints, with commits and settings. The pi0 adapter card is still to be written.
 - **Pinned environment**: robosuite 1.5.1, MuJoCo 3.2.7, robomimic 0.5, LeRobot 0.7.0, one container image by digest.
@@ -302,3 +346,5 @@ Methods transfer, numbers do not, and mechanisms need to be re-tested on hardwar
 [5] H. Kress-Gazit, K. Hashimoto, N. Kuppuswamy, P. Shah, P. Horgan, G. Richardson, S. Feng, B. Burchfiel. *Robot Learning as an Empirical Science: Best Practices for Policy Evaluation.* [arXiv:2409.09491](https://arxiv.org/abs/2409.09491), 2024.
 
 [6] X. Li et al. *Evaluating Real-World Robot Manipulation Policies in Simulation.* CoRL 2024. [arXiv:2405.05941](https://arxiv.org/abs/2405.05941).
+
+[7] Franka Robotics. *Robot and interface specifications.* Franka Control Interface documentation. [frankarobotics.github.io](https://frankarobotics.github.io/docs/robot_specifications.html).

@@ -8,6 +8,7 @@ project:
     - notebooks/06_pi0_results.ipynb
     - notebooks/07_pi0_latency.ipynb
     - notebooks/08_inference_delay.ipynb
+    - notebooks/09_controller_limits.ipynb
 
 website:
   title: "Imitation learning on robomimic Square"
@@ -28,6 +29,8 @@ website:
             text: "07 · pi0 latency"
           - href: notebooks/08_inference_delay.ipynb
             text: "08 · Inference delay"
+          - href: notebooks/09_controller_limits.ipynb
+            text: "09 · Controller limits"
     right:
       - icon: github
         href: https://github.com/Hsiang-LinC/franka-imitation-learning

@@ -79,8 +79,11 @@ or with real-time chunking. No difference in success was detected. Synchronous e
 On hold: delay with a moving nut (#42). All three methods act on equally old observations, so it
 would test the delay itself rather than separate the methods. Code and design card are ready.
 
-Next: controller mismatch and motion limits with the existing checkpoints, then a ROS 2 setup with
-the policy and the simulator as separate nodes. Each needs a design card first.
+Done 2027-01-02 (#44, #45, `notebooks/09_controller_limits.ipynb`, project page F6). Target
+interpolation plus the Franka torque-rate limit cost no detectable success. Half and double the
+controller stiffness gave 45 of 50 each, against 47.
+
+Next: a ROS 2 setup with the policy and the simulator as separate nodes. It needs a design card first.
 
 The execution-horizon sweep stays a separate follow-up candidate.
 
