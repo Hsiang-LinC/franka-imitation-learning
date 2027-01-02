@@ -235,6 +235,18 @@ Interpolation alone is not enough: one violation stops the arm, and 37 to 49 of 
 | 150 (demonstrations) | 47/50 | ×1.00 | 10.3 cm/s |
 | 300 (double) | 45/50 | ×0.93 | 12.0 cm/s |
 
+**The three methods compared on time and commands.** F5 and F6 together, at 400 ms delay:
+
+| Method | Duration vs no delay | Target jump at a switch | Switches above the limit, interpolated | Success |
+|---|---|---|---|---|
+| Synchronous | ×1.85 | 16 mm | 1.8 % | 45/50 |
+| Asynchronous | ×0.97 | 26 mm | 20.7 % | 44/50 |
+| RTC | ×0.94 | 5 mm | 1.9 % | 42/50 |
+
+*Duration, jump and success are from the rollouts without limits (F5). Duration and jump are medians. The share of switches is from the replay above.*
+
+Synchronous execution pauses. Asynchronous execution removes the pauses but enlarges the jump. RTC removes the pauses and most of the jump. Success did not separate the methods, while the commands did. RTC does not replace interpolation: with targets applied at once, 87.6 % of its switches still exceed the limit.
+
 **Reading.** The same targets produce a slower or faster motion, but pi0 observes the arm again every 0.4 s and still completes the task. This covers stiffness only. Friction, payload and sensor errors were not changed, and joint speed limits and collision reflexes are not modelled.
 
 ## Question and setup
